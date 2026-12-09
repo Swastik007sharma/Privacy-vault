@@ -12,9 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Copied third-party worker bundles:
+    // Copied third-party worker bundles & generated service worker artifacts:
     "public/pdf.worker.min.mjs",
     "public/browser-image-compression.js",
+    "public/sw.js*",
+    "public/swe-worker-*.js*",
   ]),
 ]);
 

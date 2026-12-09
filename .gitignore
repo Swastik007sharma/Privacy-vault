@@ -40,6 +40,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# generated service worker artifacts
+public/sw.js*
+public/swe-worker-*.js*
+
 # local AI context & agent instruction files (kept local, never committed)
 AI_CONTEXT.md
 GEMINI.md

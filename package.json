@@ -7,11 +7,12 @@
     "predev": "node scripts/copy-pdf-worker.mjs",
     "prebuild": "node scripts/copy-pdf-worker.mjs",
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@serwist/next": "^9.6.0",
     "browser-image-compression": "^2.0.2",
     "jszip": "^3.10.2",
     "lucide-react": "^1.89.0",
@@ -21,9 +22,11 @@
     "pdfjs-dist": "^6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-easy-crop": "^6.2.5"
+    "react-easy-crop": "^6.2.5",
+    "serwist": "^9.6.0"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
