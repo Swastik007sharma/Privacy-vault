@@ -83,12 +83,42 @@ export function FileDropzone({
     [acceptedExtensions, maxFiles, multiple, onFilesSelected]
   );
 
+  const handleDragEnter = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!disabled) setIsDragging(true);
+  };
+
+  const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!disabled) {
+      event.dataTransfer.dropEffect = "copy";
+      if (!isDragging) setIsDragging(true);
+    }
+  };
+
+  const handleDragLeave = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (
+      event.relatedTarget instanceof Node &&
+      event.currentTarget.contains(event.relatedTarget)
+    ) {
+      return;
+    }
+    setIsDragging(false);
+  };
+
   const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     event.stopPropagation();
     setIsDragging(false);
     if (disabled) return;
-    validateAndEmit(event.dataTransfer.files);
+    const dropped = Array.from(event.dataTransfer.files ?? []);
+    if (dropped.length > 0) {
+      validateAndEmit(dropped);
+    }
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -110,21 +140,16 @@ export function FileDropzone({
           if (!disabled) inputRef.current?.click();
         }}
         onKeyDown={handleKeyDown}
-        onDragOver={(e) => {
-          e.preventDefault();
-          if (!disabled) setIsDragging(true);
-        }}
-        onDragLeave={(e) => {
-          e.preventDefault();
-          setIsDragging(false);
-        }}
+        onDragEnter={handleDragEnter}
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         className={`group flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
           disabled
             ? "cursor-not-allowed border-slate-200 bg-slate-100 opacity-60"
             : isDragging
-              ? "border-sky-500 bg-sky-50/80 shadow-xs"
-              : "border-slate-300 bg-slate-50/60 hover:border-sky-400 hover:bg-sky-50/40"
+              ? "cursor-copy border-sky-500 bg-sky-50/80 shadow-xs"
+              : "cursor-pointer border-slate-300 bg-slate-50/60 hover:border-sky-400 hover:bg-sky-50/40"
         }`}
       >
         <input
@@ -134,20 +159,26 @@ export function FileDropzone({
           accept={accept}
           multiple={multiple}
           disabled={disabled}
+          tabIndex={-1}
+          aria-hidden="true"
           className="sr-only"
+          onClick={(e) => e.stopPropagation()}
           onChange={(e) => {
-            if (e.target.files) {
-              validateAndEmit(e.target.files);
-              e.target.value = "";
+            const selected = Array.from(e.target.files ?? []);
+            e.target.value = "";
+            if (selected.length > 0) {
+              validateAndEmit(selected);
             }
           }}
         />
 
-        <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-sky-700 transition-transform group-hover:scale-105">
+        <span className="pointer-events-none mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-sky-700 transition-transform group-hover:scale-105">
           <UploadCloud className="h-6 w-6" aria-hidden="true" />
         </span>
-        <p className="text-base font-semibold text-slate-900">{title}</p>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="pointer-events-none text-base font-semibold text-slate-900">
+          {title}
+        </p>
+        <p className="pointer-events-none mt-1 text-sm text-slate-500">
           {subtitle ??
             `Supports ${acceptedExtensions.map((e) => e.toUpperCase()).join(", ")} • Processed locally in your browser`}
         </p>

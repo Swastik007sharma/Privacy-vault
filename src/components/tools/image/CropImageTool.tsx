@@ -179,7 +179,7 @@ export function CropImageTool() {
   return (
     <div className="space-y-6">
       <FileDropzone
-        accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+        accept="image/jpeg,image/png,image/webp"
         acceptedExtensions={["jpg", "jpeg", "png", "webp"]}
         multiple={false}
         title="Drop a JPG, PNG, or WebP image to crop"

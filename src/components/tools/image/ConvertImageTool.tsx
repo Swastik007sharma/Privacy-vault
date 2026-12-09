@@ -125,7 +125,7 @@ export function ConvertImageTool() {
   return (
     <div className="space-y-6">
       <FileDropzone
-        accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+        accept="image/jpeg,image/png,image/webp"
         acceptedExtensions={["jpg", "jpeg", "png", "webp"]}
         multiple
         title="Drop PNG, JPG, or WebP images to convert"
