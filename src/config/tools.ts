@@ -11,7 +11,8 @@ export const TOOLS: readonly ToolDefinition[] = [
     route: "/tools/merge-pdf",
     name: "Merge PDF",
     shortTitle: "Merge PDF",
-    tagline: "Combine multiple PDF documents into one file in your preferred order.",
+    tagline:
+      "Combine multiple PDFs sequentially or switch to Pages View to interleave, rotate, and reorder individual pages.",
     category: "pdf",
     icon: "combine",
     acceptedTypesLabel: "PDF (.pdf)",
@@ -33,20 +34,20 @@ export const TOOLS: readonly ToolDefinition[] = [
           "Add two or more PDF documents into the dropzone. Everything stays inside browser memory with zero network transfer.",
       },
       {
-        title: "Reorder your document queue",
+        title: "Reorder whole files or interleave pages",
         description:
-          "Arrange the PDFs in the exact sequence you want them to appear in the final combined document.",
+          "Stay in Files View for quick sequential merging, or switch to Pages View to drag, rotate, duplicate, or interleave pages across source PDFs.",
       },
       {
         title: "Merge and download locally",
         description:
-          "Click Merge PDFs to assemble the document inside a Web Worker and save your merged PDF immediately.",
+          "Click Merge to assemble your document inside a Web Worker, preview the output, and save your merged PDF immediately.",
       },
     ],
     benefits: [
-      "100% client-side assembly using WebAssembly/JS—sensitive contracts never leave your device.",
-      "Offloaded to a Web Worker so large multi-page PDFs merge without freezing the tab.",
-      "Preserves vector text, embedded fonts, and original page dimensions cleanly.",
+      "Dual-mode workflow: fast sequential file merge or visual page-level drag-and-drop interleaving across PDFs.",
+      "Offloaded to a Web Worker so multi-page PDFs merge cleanly without freezing the browser tab.",
+      "Preserves vector text, embedded fonts, and original page dimensions cleanly with zero uploads.",
     ],
     faqs: [
       {
@@ -60,9 +61,9 @@ export const TOOLS: readonly ToolDefinition[] = [
           "There are no artificial limits or paywalls. Performance depends only on your device's available RAM.",
       },
       {
-        question: "Can I change the order of PDFs before merging?",
+        question: "Can I reorder or interleave individual pages from different PDFs?",
         answer:
-          "Yes. Use the reorder controls in the file queue to move any PDF up or down before generating the merged file.",
+          "Yes. Switch to Pages View to expand uploaded PDFs into color-coded page thumbnails, then drag and drop, rotate, duplicate, or remove pages before merging.",
       },
       {
         question: "Does merging PDFs reduce document quality?",
@@ -70,7 +71,7 @@ export const TOOLS: readonly ToolDefinition[] = [
           "No. Pages are copied losslessly at the PDF object level, keeping text crisp and images intact.",
       },
     ],
-    relatedSlugs: ["split-pdf", "pdf-to-image", "image-to-pdf"],
+    relatedSlugs: ["organize-pdf", "split-pdf", "pdf-to-image"],
   },
   {
     slug: "split-pdf",
