@@ -1,7 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDown, ArrowUp, Eye, FileText, ImageIcon, Trash2 } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  Eye,
+  FileText,
+  Film,
+  ImageIcon,
+  Music,
+  Trash2,
+} from "lucide-react";
 import { FilePreviewModal } from "@/components/shared/FilePreviewModal";
 import { formatBytes } from "@/lib/format";
 import type { PreviewTarget } from "@/types/tools";
@@ -54,9 +63,16 @@ export function FileQueueList({
 
         <ul className="divide-y divide-slate-100 dark:divide-slate-800">
           {items.map((item, index) => {
+            const lowerName = item.file.name.toLowerCase();
             const isPdf =
               item.file.type === "application/pdf" ||
-              item.file.name.toLowerCase().endsWith(".pdf");
+              lowerName.endsWith(".pdf");
+            const isVideo =
+              item.file.type.startsWith("video/") ||
+              /\.(mp4|mov|webm|mkv|m4v)$/.test(lowerName);
+            const isAudio =
+              item.file.type.startsWith("audio/") ||
+              /\.(mp3|wav|ogg|m4a)$/.test(lowerName);
 
             return (
               <li
@@ -76,6 +92,16 @@ export function FileQueueList({
                       {isPdf ? (
                         <FileText
                           className="h-5 w-5 text-rose-600 dark:text-rose-400"
+                          aria-hidden="true"
+                        />
+                      ) : isVideo ? (
+                        <Film
+                          className="h-5 w-5 text-violet-600 dark:text-violet-400"
+                          aria-hidden="true"
+                        />
+                      ) : isAudio ? (
+                        <Music
+                          className="h-5 w-5 text-emerald-600 dark:text-emerald-400"
                           aria-hidden="true"
                         />
                       ) : (
@@ -107,7 +133,13 @@ export function FileQueueList({
                           fileName: item.file.name,
                           mimeType:
                             item.file.type ||
-                            (isPdf ? "application/pdf" : "image/png"),
+                            (isPdf
+                              ? "application/pdf"
+                              : isVideo
+                                ? "video/mp4"
+                                : isAudio
+                                  ? "audio/mpeg"
+                                  : "image/png"),
                           sizeBytes: item.file.size,
                           blob: item.file,
                         })

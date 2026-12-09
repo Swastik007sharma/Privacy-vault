@@ -1,12 +1,16 @@
 import {
+  AudioLines,
+  Clapperboard,
   Combine,
   Crop,
   FileImage,
+  Film,
   ImagePlus,
   Maximize2,
   Minimize2,
   RefreshCw,
   Scissors,
+  VolumeX,
 } from "lucide-react";
 import type { ToolIconName } from "@/types/tools";
 
@@ -33,5 +37,13 @@ export function ToolIcon({ name, className = "h-5 w-5" }: ToolIconProps) {
       return <Crop className={className} aria-hidden="true" />;
     case "refresh-cw":
       return <RefreshCw className={className} aria-hidden="true" />;
+    case "clapperboard":
+      return <Clapperboard className={className} aria-hidden="true" />;
+    case "audio-lines":
+      return <AudioLines className={className} aria-hidden="true" />;
+    case "volume-x":
+      return <VolumeX className={className} aria-hidden="true" />;
+    case "film":
+      return <Film className={className} aria-hidden="true" />;
   }
 }

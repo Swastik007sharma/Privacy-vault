@@ -50,6 +50,10 @@ const OFFLINE_ROUTES = [
   "/tools/resize-image",
   "/tools/crop-image",
   "/tools/convert-image",
+  "/tools/trim-video",
+  "/tools/video-to-audio",
+  "/tools/mute-video",
+  "/tools/video-to-gif",
 ] as const;
 
 const withSerwist = withSerwistInit({

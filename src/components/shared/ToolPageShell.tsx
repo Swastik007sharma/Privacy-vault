@@ -24,10 +24,20 @@ export function ToolPageShell({ tool, children }: ToolPageShellProps) {
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
         <Link
-          href={tool.category === "pdf" ? "/#pdf-tools" : "/#image-tools"}
+          href={
+            tool.category === "pdf"
+              ? "/#pdf-tools"
+              : tool.category === "video"
+                ? "/#video-tools"
+                : "/#image-tools"
+          }
           className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
         >
-          {tool.category === "pdf" ? "PDF Tools" : "Image Tools"}
+          {tool.category === "pdf"
+            ? "PDF Tools"
+            : tool.category === "video"
+              ? "Video Tools"
+              : "Image Tools"}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
         <span className="text-slate-800 dark:text-slate-200">{tool.name}</span>
@@ -39,7 +49,9 @@ export function ToolPageShell({ tool, children }: ToolPageShellProps) {
             className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${
               tool.category === "pdf"
                 ? "bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-400"
-                : "bg-sky-100 text-sky-700 dark:bg-sky-950/70 dark:text-sky-400"
+                : tool.category === "video"
+                  ? "bg-violet-100 text-violet-700 dark:bg-violet-950/70 dark:text-violet-400"
+                  : "bg-sky-100 text-sky-700 dark:bg-sky-950/70 dark:text-sky-400"
             }`}
           >
             <ToolIcon name={tool.icon} className="h-6 w-6" />

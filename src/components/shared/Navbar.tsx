@@ -38,6 +38,12 @@ export function Navbar() {
             Image Tools
           </Link>
           <Link
+            href="/#video-tools"
+            className="transition-colors hover:text-slate-900 dark:hover:text-white"
+          >
+            Video Tools
+          </Link>
+          <Link
             href="/tools/merge-pdf"
             className="transition-colors hover:text-slate-900 dark:hover:text-white"
           >

@@ -6,8 +6,10 @@ import {
   ChevronRight,
   Download,
   FileText,
+  Film,
   ImageIcon,
   Loader2,
+  Music,
   RotateCcw,
   X,
   ZoomIn,
@@ -59,9 +61,15 @@ function FilePreviewDialogBody({
   onClose: () => void;
 }) {
   const titleId = useId();
+  const lowerName = target.fileName.toLowerCase();
   const isPdf =
-    target.mimeType === "application/pdf" ||
-    target.fileName.toLowerCase().endsWith(".pdf");
+    target.mimeType === "application/pdf" || lowerName.endsWith(".pdf");
+  const isVideo =
+    target.mimeType.startsWith("video/") ||
+    /\.(mp4|mov|webm|mkv|m4v)$/.test(lowerName);
+  const isAudio =
+    target.mimeType.startsWith("audio/") ||
+    /\.(mp3|wav|ogg|m4a)$/.test(lowerName);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -100,11 +108,19 @@ function FilePreviewDialogBody({
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                 isPdf
                   ? "bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400"
-                  : "bg-sky-50 text-sky-600 dark:bg-sky-950/70 dark:text-sky-400"
+                  : isVideo
+                    ? "bg-violet-50 text-violet-600 dark:bg-violet-950/70 dark:text-violet-400"
+                    : isAudio
+                      ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400"
+                      : "bg-sky-50 text-sky-600 dark:bg-sky-950/70 dark:text-sky-400"
               }`}
             >
               {isPdf ? (
                 <FileText className="h-4.5 w-4.5" aria-hidden="true" />
+              ) : isVideo ? (
+                <Film className="h-4.5 w-4.5" aria-hidden="true" />
+              ) : isAudio ? (
+                <Music className="h-4.5 w-4.5" aria-hidden="true" />
               ) : (
                 <ImageIcon className="h-4.5 w-4.5" aria-hidden="true" />
               )}
@@ -118,8 +134,14 @@ function FilePreviewDialogBody({
                 {target.fileName}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                {isPdf ? "PDF Document" : target.mimeType || "Image"} •{" "}
-                {formatBytes(target.sizeBytes)}
+                {isPdf
+                  ? "PDF Document"
+                  : isVideo
+                    ? target.mimeType || "Video"
+                    : isAudio
+                      ? target.mimeType || "Audio"
+                      : target.mimeType || "Image"}{" "}
+                • {formatBytes(target.sizeBytes)}
                 {typeof target.originalSizeBytes === "number" &&
                 target.originalSizeBytes > 0
                   ? ` (${formatSavingsPercent(target.originalSizeBytes, target.sizeBytes)})`
@@ -150,6 +172,10 @@ function FilePreviewDialogBody({
 
         {isPdf ? (
           <PdfPreviewViewport blob={target.blob} />
+        ) : isVideo ? (
+          <VideoPreviewViewport target={target} />
+        ) : isAudio ? (
+          <AudioPreviewViewport target={target} />
         ) : (
           <ImagePreviewViewport target={target} />
         )}
@@ -638,6 +664,58 @@ function PdfPreviewViewport({ blob }: { blob: Blob }) {
             </div>
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+function VideoPreviewViewport({ target }: { target: PreviewTarget }) {
+  const videoUrl = useMemo(() => URL.createObjectURL(target.blob), [target.blob]);
+
+  useEffect(() => {
+    return () => {
+      URL.revokeObjectURL(videoUrl);
+    };
+  }, [videoUrl]);
+
+  return (
+    <div className="flex min-h-[300px] flex-1 flex-col items-center justify-center overflow-auto bg-slate-950 p-4 sm:p-6">
+      <video
+        src={videoUrl}
+        controls
+        playsInline
+        className="max-h-[68vh] w-full max-w-4xl rounded-xl bg-black shadow-lg"
+      />
+    </div>
+  );
+}
+
+function AudioPreviewViewport({ target }: { target: PreviewTarget }) {
+  const audioUrl = useMemo(() => URL.createObjectURL(target.blob), [target.blob]);
+
+  useEffect(() => {
+    return () => {
+      URL.revokeObjectURL(audioUrl);
+    };
+  }, [audioUrl]);
+
+  return (
+    <div className="flex min-h-[240px] flex-1 flex-col items-center justify-center bg-slate-100 p-6 dark:bg-slate-950">
+      <div className="w-full max-w-xl space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400">
+            <Music className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+              {target.fileName}
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {target.mimeType || "Audio"} • {formatBytes(target.sizeBytes)}
+            </p>
+          </div>
+        </div>
+        <audio src={audioUrl} controls className="w-full" />
       </div>
     </div>
   );

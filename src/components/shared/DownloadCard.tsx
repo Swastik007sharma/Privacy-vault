@@ -7,7 +7,9 @@ import {
   Download,
   Eye,
   FileText,
+  Film,
   ImageIcon,
+  Music,
   RotateCcw,
 } from "lucide-react";
 import { FilePreviewModal } from "@/components/shared/FilePreviewModal";
@@ -118,9 +120,16 @@ export function DownloadCard({
 
         <ul className="mt-4 divide-y divide-emerald-100 rounded-xl border border-emerald-200/80 bg-white dark:divide-slate-800 dark:border-emerald-900/50 dark:bg-slate-900">
           {results.map((item) => {
+            const lowerName = item.fileName.toLowerCase();
             const isPdf =
               item.mimeType === "application/pdf" ||
-              item.fileName.toLowerCase().endsWith(".pdf");
+              lowerName.endsWith(".pdf");
+            const isVideo =
+              item.mimeType.startsWith("video/") ||
+              /\.(mp4|mov|webm|mkv|m4v)$/.test(lowerName);
+            const isAudio =
+              item.mimeType.startsWith("audio/") ||
+              /\.(mp3|wav|ogg|m4a)$/.test(lowerName);
 
             return (
               <li
@@ -140,6 +149,16 @@ export function DownloadCard({
                       {isPdf ? (
                         <FileText
                           className="h-5 w-5 text-rose-600 dark:text-rose-400"
+                          aria-hidden="true"
+                        />
+                      ) : isVideo ? (
+                        <Film
+                          className="h-5 w-5 text-violet-600 dark:text-violet-400"
+                          aria-hidden="true"
+                        />
+                      ) : isAudio ? (
+                        <Music
+                          className="h-5 w-5 text-emerald-600 dark:text-emerald-400"
                           aria-hidden="true"
                         />
                       ) : (

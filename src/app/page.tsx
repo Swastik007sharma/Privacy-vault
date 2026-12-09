@@ -15,12 +15,12 @@ export default function HomePage() {
           <div className="max-w-3xl space-y-4">
             <PrivacyBadge />
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
-              Private PDF &amp; Image tools that never leave your browser.
+              Private PDF, Image &amp; Video tools that never leave your browser.
             </h1>
             <p className="text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-              Merge, split, and convert PDFs or compress, resize, crop, and
-              convert images right on your device. Powered by Web Workers and
-              HTML5 Canvas—zero server uploads, zero file limits.
+              Merge, split, and convert PDFs, optimize images, or trim and
+              convert videos right on your device. Powered by WebAssembly, Web
+              Workers, and HTML5 Canvas—zero server uploads, zero file limits.
             </p>
           </div>
 

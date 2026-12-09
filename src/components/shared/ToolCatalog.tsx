@@ -34,6 +34,7 @@ export function ToolCatalog({ tools }: ToolCatalogProps) {
 
   const pdfTools = filteredTools.filter((t) => t.category === "pdf");
   const imageTools = filteredTools.filter((t) => t.category === "image");
+  const videoTools = filteredTools.filter((t) => t.category === "video");
 
   return (
     <div className="space-y-10">
@@ -63,6 +64,7 @@ export function ToolCatalog({ tools }: ToolCatalogProps) {
               { id: "all", label: "All Tools" },
               { id: "pdf", label: "PDF Tools" },
               { id: "image", label: "Image Tools" },
+              { id: "video", label: "Video Tools" },
             ] as const
           ).map((tab) => (
             <button
@@ -143,12 +145,39 @@ export function ToolCatalog({ tools }: ToolCatalogProps) {
           </div>
         </section>
       ) : null}
+
+      {videoTools.length > 0 ? (
+        <section id="video-tools" aria-labelledby="video-tools-heading">
+          <div className="mb-4 flex items-center justify-between">
+            <h2
+              id="video-tools-heading"
+              className="text-xl font-bold tracking-tight text-slate-900 dark:text-white"
+            >
+              Video Tools
+            </h2>
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              {videoTools.length} offline tool{videoTools.length > 1 ? "s" : ""}
+            </span>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {videoTools.map((tool) => (
+              <ToolCard key={tool.slug} tool={tool} />
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }
 
 function ToolCard({ tool }: { tool: ToolDefinition }) {
-  const isPdf = tool.category === "pdf";
+  const iconStyle =
+    tool.category === "pdf"
+      ? "bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400"
+      : tool.category === "video"
+        ? "bg-violet-50 text-violet-600 dark:bg-violet-950/70 dark:text-violet-400"
+        : "bg-sky-50 text-sky-600 dark:bg-sky-950/70 dark:text-sky-400";
 
   return (
     <Link
@@ -158,11 +187,7 @@ function ToolCard({ tool }: { tool: ToolDefinition }) {
       <div>
         <div className="mb-4 flex items-center justify-between">
           <span
-            className={`flex h-11 w-11 items-center justify-center rounded-xl ${
-              isPdf
-                ? "bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400"
-                : "bg-sky-50 text-sky-600 dark:bg-sky-950/70 dark:text-sky-400"
-            }`}
+            className={`flex h-11 w-11 items-center justify-center rounded-xl ${iconStyle}`}
           >
             <ToolIcon name={tool.icon} className="h-5 w-5" />
           </span>

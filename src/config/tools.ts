@@ -534,6 +534,270 @@ export const TOOLS: readonly ToolDefinition[] = [
     ],
     relatedSlugs: ["compress-image", "resize-image", "image-to-pdf"],
   },
+  {
+    slug: "trim-video",
+    route: "/tools/trim-video",
+    name: "Trim Video",
+    shortTitle: "Trim Video",
+    tagline: "Cut video clips locally with instant stream copy or exact re-encoding.",
+    category: "video",
+    icon: "clapperboard",
+    acceptedTypesLabel: "MP4, MOV, WebM",
+    seo: {
+      title: "Trim & Cut Video Offline — Free & Private",
+      description:
+        "Trim and cut MP4, MOV, WebM, and MKV videos directly in your browser using FFmpeg WebAssembly. Zero uploads, interactive preview, and instant export.",
+      keywords: [
+        "trim video offline",
+        "cut mp4 in browser",
+        "client side video trimmer",
+        "private video cutter",
+      ],
+    },
+    steps: [
+      {
+        title: "Load a video clip locally",
+        description:
+          "Select an MP4, MOV, WebM, or MKV video (under 250 MB recommended) to preview it inside browser memory.",
+      },
+      {
+        title: "Set start and end timestamps",
+        description:
+          "Drag the start/end sliders or type exact seconds, and choose fast stream copy or frame-accurate re-encoding.",
+      },
+      {
+        title: "Trim and download locally",
+        description:
+          "Run local FFmpeg WebAssembly processing and save your trimmed clip without uploading a single byte.",
+      },
+    ],
+    benefits: [
+      "Default stream copy (-c copy) cuts clips in seconds without degrading video quality.",
+      "Optional accurate re-encode toggle supports frame-exact cuts when keyframes don't align.",
+      "Single-threaded self-hosted FFmpeg.wasm runs offline with zero external CDN requests.",
+    ],
+    faqs: [
+      {
+        question: "What is the difference between fast stream copy and Accurate Re-encode?",
+        answer:
+          "Stream copy slices video at the nearest keyframe in seconds with zero quality loss, while Accurate Re-encode re-encodes frames for exact millisecond start/end cuts.",
+      },
+      {
+        question: "What video file size works best in the browser?",
+        answer:
+          "We recommend clips under 250 MB because all decoding and muxing runs locally inside your browser tab's memory.",
+      },
+      {
+        question: "Are my private recordings uploaded anywhere?",
+        answer:
+          "Never. FFmpeg WebAssembly executes strictly inside your local browser with zero server uploads.",
+      },
+      {
+        question: "Which video formats are supported?",
+        answer:
+          "You can trim MP4, MOV, WebM, and MKV videos directly in modern Chromium, Firefox, and Safari browsers.",
+      },
+    ],
+    relatedSlugs: ["mute-video", "video-to-audio", "video-to-gif"],
+  },
+  {
+    slug: "video-to-audio",
+    route: "/tools/video-to-audio",
+    name: "Video to Audio",
+    shortTitle: "Video to Audio",
+    tagline: "Extract clean MP3 or WAV audio tracks from video files offline.",
+    category: "video",
+    icon: "audio-lines",
+    acceptedTypesLabel: "MP4, MOV, WebM",
+    seo: {
+      title: "Extract MP3 & WAV from Video Offline",
+      description:
+        "Extract MP3 or lossless WAV audio from MP4, MOV, WebM, and MKV videos offline in your browser. Preview audio instantly and download with zero uploads.",
+      keywords: [
+        "video to mp3 offline",
+        "extract audio from video browser",
+        "mp4 to wav client side",
+        "private audio extractor",
+      ],
+    },
+    steps: [
+      {
+        title: "Select a video file",
+        description:
+          "Drop any MP4, MOV, WebM, or MKV recording into the workspace locally.",
+      },
+      {
+        title: "Choose MP3 or WAV output",
+        description:
+          "Pick compact MP3 (libmp3lame) for sharing or uncompressed WAV (PCM 16-bit) for editing.",
+      },
+      {
+        title: "Listen and save locally",
+        description:
+          "Preview the extracted audio directly in the browser player and download it immediately.",
+      },
+    ],
+    benefits: [
+      "Supports both high-quality VBR MP3 and uncompressed 44.1 kHz stereo WAV output.",
+      "Built-in inline audio player lets you verify extracted sound before saving.",
+      "Zero server queues or file upload delays—ideal for meetings, lectures, and voice memos.",
+    ],
+    faqs: [
+      {
+        question: "Should I export MP3 or WAV?",
+        answer:
+          "Choose MP3 for smaller files suitable for sharing and playback, or WAV for uncompressed studio-grade editing.",
+      },
+      {
+        question: "Can I preview the extracted audio before downloading?",
+        answer:
+          "Yes. An inline audio player appears right below the controls as soon as extraction finishes.",
+      },
+      {
+        question: "Does extraction work without an internet connection?",
+        answer:
+          "Yes. Once the local FFmpeg WebAssembly core is cached, audio extraction works completely offline.",
+      },
+      {
+        question: "What happens if my video has no audio stream?",
+        answer:
+          "FFmpeg will report that no audio track exists in the source file without modifying your original clip.",
+      },
+    ],
+    relatedSlugs: ["trim-video", "mute-video", "video-to-gif"],
+  },
+  {
+    slug: "mute-video",
+    route: "/tools/mute-video",
+    name: "Mute Video",
+    shortTitle: "Mute Video",
+    tagline: "Strip audio tracks losslessly from videos in seconds.",
+    category: "video",
+    icon: "volume-x",
+    acceptedTypesLabel: "MP4, MOV, WebM",
+    seo: {
+      title: "Mute & Remove Audio from Video Offline",
+      description:
+        "Remove background noise or private audio from MP4, MOV, WebM, and MKV videos locally in your browser with instant lossless stream copy.",
+      keywords: [
+        "mute video offline",
+        "remove audio from video browser",
+        "strip video sound private",
+        "silent mp4 client side",
+      ],
+    },
+    steps: [
+      {
+        title: "Drop your video file",
+        description:
+          "Choose any MP4, MOV, WebM, or MKV file locally inside your browser.",
+      },
+      {
+        title: "Strip audio losslessly",
+        description:
+          "Click Remove Audio Track to copy the video stream without re-encoding (-c:v copy -an).",
+      },
+      {
+        title: "Preview and download",
+        description:
+          "Verify the muted video in the local preview modal and save it to your device.",
+      },
+    ],
+    benefits: [
+      "Zero video re-encoding keeps 100% original resolution, frame rate, and sharpness.",
+      "Completes rapidly using local FFmpeg stream copy.",
+      "Protects sensitive background speech by never uploading raw footage to the cloud.",
+    ],
+    faqs: [
+      {
+        question: "Does muting a video reduce its visual quality?",
+        answer:
+          "No. Mute Video uses stream copy (-c:v copy -an), which copies video frames untouched while removing only the audio stream.",
+      },
+      {
+        question: "Why is Mute Video so fast compared to online converters?",
+        answer:
+          "Because there is no file upload and no video re-encoding—your browser simply remuxes the existing video track.",
+      },
+      {
+        question: "Can I preview the muted file before saving?",
+        answer:
+          "Yes. Click Preview in the result card to play back the muted video right inside the modal.",
+      },
+      {
+        question: "Will this work on screen recordings with mic noise?",
+        answer:
+          "Yes. All audio tracks are stripped cleanly, leaving a silent video ready for sharing.",
+      },
+    ],
+    relatedSlugs: ["trim-video", "video-to-audio", "video-to-gif"],
+  },
+  {
+    slug: "video-to-gif",
+    route: "/tools/video-to-gif",
+    name: "Video to GIF",
+    shortTitle: "Video to GIF",
+    tagline: "Turn short video clips into sharp, palette-optimized animated GIFs.",
+    category: "video",
+    icon: "film",
+    acceptedTypesLabel: "MP4, MOV, WebM",
+    seo: {
+      title: "Convert Video to Animated GIF Offline",
+      description:
+        "Convert short MP4, MOV, and WebM clips (up to 30s) into crisp animated GIFs locally in your browser using FFmpeg palette optimization.",
+      keywords: [
+        "video to gif offline",
+        "mp4 to gif browser",
+        "convert clip to gif private",
+        "ffmpeg wasm gif maker",
+      ],
+    },
+    steps: [
+      {
+        title: "Select a video clip",
+        description:
+          "Drop an MP4, MOV, WebM, or MKV video and scrub to find the clip you want to loop.",
+      },
+      {
+        title: "Pick timing, FPS, and width",
+        description:
+          "Set start time and duration (up to 30s), frame rate (10, 15, or 24 FPS), and width (320, 480, or 640 px).",
+      },
+      {
+        title: "Generate and download GIF",
+        description:
+          "Build a custom color palette locally via FFmpeg WebAssembly, preview the animation, and download.",
+      },
+    ],
+    benefits: [
+      "Custom FFmpeg palettegen/paletteuse filter avoids grainy 256-color banding.",
+      "Flexible FPS (10/15/24) and width (320/480/640 px) presets balance smoothness and file size.",
+      "Instant animated GIF preview right inside the results card and modal.",
+    ],
+    faqs: [
+      {
+        question: "Why is clip duration capped at 30 seconds?",
+        answer:
+          "Animated GIFs store uncompressed frame sequences and grow rapidly in size; capping at 30 seconds keeps browser memory usage fast and predictable.",
+      },
+      {
+        question: "Which FPS and width settings work best?",
+        answer:
+          "15 FPS at 480 px width gives a great balance of smooth motion and compact file size for documentation and chat.",
+      },
+      {
+        question: "Why do these GIFs look sharper than basic converters?",
+        answer:
+          "LocalVault generates a per-clip optimal 256-color palette with Lanczos scaling before encoding frames.",
+      },
+      {
+        question: "Can I compress the generated GIF further or extract frames?",
+        answer:
+          "You can adjust FPS to 10 or width to 320 px right here to shrink the output GIF instantaneously.",
+      },
+    ],
+    relatedSlugs: ["trim-video", "mute-video", "compress-image"],
+  },
 ] as const;
 
 export function getToolBySlug(slug: ToolSlug): ToolDefinition {

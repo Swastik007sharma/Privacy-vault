@@ -133,7 +133,9 @@ export function ToolSeoSection({ tool }: ToolSeoSectionProps) {
                     className={`flex h-9 w-9 items-center justify-center rounded-xl ${
                       related.category === "pdf"
                         ? "bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400"
-                        : "bg-sky-50 text-sky-600 dark:bg-sky-950/70 dark:text-sky-400"
+                        : related.category === "video"
+                          ? "bg-violet-50 text-violet-600 dark:bg-violet-950/70 dark:text-violet-400"
+                          : "bg-sky-50 text-sky-600 dark:bg-sky-950/70 dark:text-sky-400"
                     }`}
                   >
                     <ToolIcon name={related.icon} className="h-4 w-4" />
