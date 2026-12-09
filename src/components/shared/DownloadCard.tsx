@@ -47,22 +47,22 @@ export function DownloadCard({
   };
 
   return (
-    <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5">
+    <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 dark:border-emerald-900/60 dark:bg-emerald-950/25">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <CheckCircle2 className="h-5 w-5 text-emerald-600" aria-hidden="true" />
+          <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-white">
               {summaryTitle}
             </h2>
             {hasSavingsComparison ? (
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-slate-600 dark:text-slate-300">
                 Before: <span className="font-medium">{formatBytes(totalOriginal)}</span>{" "}
-                → After: <span className="font-semibold text-emerald-700">{formatBytes(totalProcessed)}</span>{" "}
+                → After: <span className="font-semibold text-emerald-700 dark:text-emerald-400">{formatBytes(totalProcessed)}</span>{" "}
                 ({formatSavingsPercent(totalOriginal, totalProcessed)})
               </p>
             ) : (
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-slate-600 dark:text-slate-300">
                 {results.length} file{results.length > 1 ? "s" : ""} • Total{" "}
                 {formatBytes(totalProcessed)}
               </p>
@@ -76,7 +76,7 @@ export function DownloadCard({
               type="button"
               onClick={handleDownloadAllZip}
               disabled={isZipping}
-              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-slate-800 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-slate-800 disabled:opacity-50 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
             >
               <Archive className="h-4 w-4" aria-hidden="true" />
               {isZipping ? "Creating ZIP..." : "Download All (ZIP)"}
@@ -87,7 +87,7 @@ export function DownloadCard({
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               Start Over
@@ -96,7 +96,7 @@ export function DownloadCard({
         </div>
       </div>
 
-      <ul className="mt-4 divide-y divide-emerald-100 rounded-xl border border-emerald-200/80 bg-white">
+      <ul className="mt-4 divide-y divide-emerald-100 rounded-xl border border-emerald-200/80 bg-white dark:divide-slate-800 dark:border-emerald-900/50 dark:bg-slate-900">
         {results.map((item) => (
           <li
             key={item.id}
@@ -108,19 +108,19 @@ export function DownloadCard({
                 <img
                   src={item.previewUrl}
                   alt={item.fileName}
-                  className="h-11 w-11 shrink-0 rounded-lg border border-slate-200 object-cover"
+                  className="h-11 w-11 shrink-0 rounded-lg border border-slate-200 object-cover dark:border-slate-700"
                 />
               ) : null}
               <div className="min-w-0">
-                <p className="truncate text-sm font-medium text-slate-900">
+                <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
                   {item.fileName}
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {item.originalSizeBytes ? (
                     <>
                       <span>{formatBytes(item.originalSizeBytes)}</span>
                       {" → "}
-                      <span className="font-semibold text-emerald-700">
+                      <span className="font-semibold text-emerald-700 dark:text-emerald-400">
                         {formatBytes(item.sizeBytes)}
                       </span>{" "}
                       <span>
@@ -137,7 +137,7 @@ export function DownloadCard({
             <button
               type="button"
               onClick={() => triggerBlobDownload(item.blob, item.fileName)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-700"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               Download

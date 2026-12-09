@@ -190,7 +190,7 @@ export function CropImageTool() {
 
       {imageUrl && originalFile ? (
         <div className="space-y-5">
-          <div className="relative h-80 w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 sm:h-[26rem]">
+          <div className="relative h-80 w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 sm:h-[26rem] dark:border-slate-700">
             <Cropper
               image={imageUrl}
               crop={crop}
@@ -204,9 +204,9 @@ export function CropImageTool() {
             />
           </div>
 
-          <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+          <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-950/60">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-1 text-xs font-semibold text-slate-700">
+              <span className="mr-1 text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Aspect Ratio:
               </span>
               {(["free", "1:1", "16:9", "4:3", "9:16"] as const).map((preset) => (
@@ -217,8 +217,8 @@ export function CropImageTool() {
                   aria-pressed={aspectPreset === preset}
                   className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
                     aspectPreset === preset
-                      ? "bg-slate-900 text-white"
-                      : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                      ? "bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950"
+                      : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                   }`}
                 >
                   {preset === "free" ? "Free / Custom" : preset}
@@ -228,7 +228,7 @@ export function CropImageTool() {
 
             {aspectPreset === "free" ? (
               <div className="flex flex-wrap items-center gap-3">
-                <label className="flex items-center gap-1.5 text-xs font-medium text-slate-700">
+                <label className="flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300">
                   Ratio W
                   <input
                     type="number"
@@ -238,10 +238,10 @@ export function CropImageTool() {
                     onChange={(e) =>
                       setFreeRatioW(Math.max(1, Number(e.target.value) || 1))
                     }
-                    className="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs"
+                    className="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   />
                 </label>
-                <label className="flex items-center gap-1.5 text-xs font-medium text-slate-700">
+                <label className="flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300">
                   Ratio H
                   <input
                     type="number"
@@ -251,7 +251,7 @@ export function CropImageTool() {
                     onChange={(e) =>
                       setFreeRatioH(Math.max(1, Number(e.target.value) || 1))
                     }
-                    className="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs"
+                    className="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   />
                 </label>
               </div>
@@ -259,9 +259,9 @@ export function CropImageTool() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <div className="mb-1 flex justify-between text-xs font-semibold text-slate-700">
+                <div className="mb-1 flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                   <label htmlFor="crop-zoom">Zoom</label>
-                  <span className="font-mono text-sky-700">
+                  <span className="font-mono text-sky-700 dark:text-sky-400">
                     {zoom.toFixed(1)}x
                   </span>
                 </div>
@@ -273,14 +273,16 @@ export function CropImageTool() {
                   step={0.05}
                   value={zoom}
                   onChange={(e) => setZoom(Number(e.target.value))}
-                  className="w-full accent-sky-600"
+                  className="w-full accent-sky-600 dark:accent-sky-400"
                 />
               </div>
 
               <div>
-                <div className="mb-1 flex justify-between text-xs font-semibold text-slate-700">
+                <div className="mb-1 flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                   <label htmlFor="crop-rotation">Fine Rotation</label>
-                  <span className="font-mono text-sky-700">{rotation}°</span>
+                  <span className="font-mono text-sky-700 dark:text-sky-400">
+                    {rotation}°
+                  </span>
                 </div>
                 <input
                   id="crop-rotation"
@@ -290,7 +292,7 @@ export function CropImageTool() {
                   step={1}
                   value={rotation}
                   onChange={(e) => setRotation(Number(e.target.value))}
-                  className="w-full accent-sky-600"
+                  className="w-full accent-sky-600 dark:accent-sky-400"
                 />
               </div>
             </div>
@@ -300,7 +302,7 @@ export function CropImageTool() {
                 <button
                   type="button"
                   onClick={() => setRotation((r) => (r - 90 + 360) % 360)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   -90°
@@ -308,7 +310,7 @@ export function CropImageTool() {
                 <button
                   type="button"
                   onClick={() => setRotation((r) => (r + 90) % 360)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
                   +90°
@@ -319,8 +321,8 @@ export function CropImageTool() {
                   aria-pressed={flipH}
                   className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${
                     flipH
-                      ? "border-sky-500 bg-sky-50 text-sky-800"
-                      : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                      ? "border-sky-500 bg-sky-50 text-sky-800 dark:border-sky-400 dark:bg-sky-950/50 dark:text-sky-300"
+                      : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                   }`}
                 >
                   <FlipHorizontal2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -332,8 +334,8 @@ export function CropImageTool() {
                   aria-pressed={flipV}
                   className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${
                     flipV
-                      ? "border-sky-500 bg-sky-50 text-sky-800"
-                      : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                      ? "border-sky-500 bg-sky-50 text-sky-800 dark:border-sky-400 dark:bg-sky-950/50 dark:text-sky-300"
+                      : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                   }`}
                 >
                   <FlipVertical2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -348,7 +350,7 @@ export function CropImageTool() {
                   onChange={(e) =>
                     setOutputFormat(e.target.value as ImageMimeType)
                   }
-                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-sky-500 focus:outline-none"
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                 >
                   <option value="image/png">Export PNG</option>
                   <option value="image/jpeg">Export JPG</option>
@@ -359,7 +361,7 @@ export function CropImageTool() {
                   type="button"
                   onClick={handleExportCrop}
                   disabled={isProcessing || !croppedAreaPixels}
-                  className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-slate-800 disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-slate-800 disabled:opacity-50 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
                 >
                   {isProcessing ? (
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -377,7 +379,7 @@ export function CropImageTool() {
       {error ? (
         <p
           role="alert"
-          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300"
         >
           {error}
         </p>

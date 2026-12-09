@@ -91,7 +91,7 @@ export function SplitPdfTool() {
             onClearAll={handleReset}
           />
 
-          <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+          <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-950/60">
             <div className="grid gap-3 sm:grid-cols-2">
               <button
                 type="button"
@@ -99,12 +99,12 @@ export function SplitPdfTool() {
                 aria-pressed={mode === "extract-range"}
                 className={`rounded-xl border p-3.5 text-left transition-colors ${
                   mode === "extract-range"
-                    ? "border-sky-500 bg-sky-50 text-slate-900"
-                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                    ? "border-sky-500 bg-sky-50 text-slate-900 dark:border-sky-400 dark:bg-sky-950/45 dark:text-white"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600"
                 }`}
               >
                 <p className="text-sm font-semibold">Extract Page Range</p>
-                <p className="mt-0.5 text-xs text-slate-500">
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                   Save selected pages (e.g. 1-3, 5) into one new PDF
                 </p>
               </button>
@@ -115,12 +115,12 @@ export function SplitPdfTool() {
                 aria-pressed={mode === "split-all"}
                 className={`rounded-xl border p-3.5 text-left transition-colors ${
                   mode === "split-all"
-                    ? "border-sky-500 bg-sky-50 text-slate-900"
-                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                    ? "border-sky-500 bg-sky-50 text-slate-900 dark:border-sky-400 dark:bg-sky-950/45 dark:text-white"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600"
                 }`}
               >
                 <p className="text-sm font-semibold">Split Every Page</p>
-                <p className="mt-0.5 text-xs text-slate-500">
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                   Burst all {totalPages} pages into individual PDFs (ZIP export)
                 </p>
               </button>
@@ -130,7 +130,7 @@ export function SplitPdfTool() {
               <div>
                 <label
                   htmlFor="split-range-input"
-                  className="mb-1.5 block text-xs font-semibold text-slate-700"
+                  className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300"
                 >
                   Pages to extract (1–{totalPages})
                 </label>
@@ -140,7 +140,7 @@ export function SplitPdfTool() {
                   value={rangeInput}
                   onChange={(e) => setRangeInput(e.target.value)}
                   placeholder="e.g. 1-3, 5, 7-9"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                 />
               </div>
             ) : null}
@@ -150,7 +150,7 @@ export function SplitPdfTool() {
                 type="button"
                 onClick={handleSplit}
                 disabled={isProcessing}
-                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-slate-800 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-slate-800 disabled:opacity-50 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
               >
                 {isProcessing ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -171,7 +171,7 @@ export function SplitPdfTool() {
       {error ? (
         <p
           role="alert"
-          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300"
         >
           {error}
         </p>

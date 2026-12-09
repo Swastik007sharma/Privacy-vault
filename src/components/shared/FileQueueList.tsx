@@ -28,23 +28,23 @@ export function FileQueueList({
   if (items.length === 0) return null;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white">
-      <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-        <span className="text-sm font-semibold text-slate-800">
+    <div className="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950/60">
+      <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-slate-800">
+        <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">
           Queued Files ({items.length})
         </span>
         {onClearAll ? (
           <button
             type="button"
             onClick={onClearAll}
-            className="text-xs font-medium text-slate-500 transition-colors hover:text-rose-600"
+            className="text-xs font-medium text-slate-500 transition-colors hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400"
           >
             Clear all
           </button>
         ) : null}
       </div>
 
-      <ul className="divide-y divide-slate-100">
+      <ul className="divide-y divide-slate-100 dark:divide-slate-800">
         {items.map((item, index) => {
           const isPdf =
             item.file.type === "application/pdf" ||
@@ -61,23 +61,23 @@ export function FileQueueList({
                   <img
                     src={item.previewUrl}
                     alt={item.file.name}
-                    className="h-10 w-10 shrink-0 rounded-lg border border-slate-200 object-cover"
+                    className="h-10 w-10 shrink-0 rounded-lg border border-slate-200 object-cover dark:border-slate-700"
                   />
                 ) : (
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                     {isPdf ? (
-                      <FileText className="h-5 w-5 text-rose-600" aria-hidden="true" />
+                      <FileText className="h-5 w-5 text-rose-600 dark:text-rose-400" aria-hidden="true" />
                     ) : (
-                      <ImageIcon className="h-5 w-5 text-sky-600" aria-hidden="true" />
+                      <ImageIcon className="h-5 w-5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
                     )}
                   </span>
                 )}
 
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-slate-900">
+                  <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
                     {item.file.name}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     {formatBytes(item.file.size)}
                     {item.meta ? ` • ${item.meta}` : ""}
                   </p>
@@ -92,7 +92,7 @@ export function FileQueueList({
                       onClick={() => onMove(index, -1)}
                       disabled={index === 0}
                       aria-label={`Move ${item.file.name} up`}
-                      className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-35"
+                      className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-35 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                     >
                       <ArrowUp className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -101,7 +101,7 @@ export function FileQueueList({
                       onClick={() => onMove(index, 1)}
                       disabled={index === items.length - 1}
                       aria-label={`Move ${item.file.name} down`}
-                      className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-35"
+                      className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-35 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                     >
                       <ArrowDown className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -112,7 +112,7 @@ export function FileQueueList({
                   type="button"
                   onClick={() => onRemove(item.id)}
                   aria-label={`Remove ${item.file.name}`}
-                  className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                  className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:text-slate-400 dark:hover:bg-rose-950/60 dark:hover:text-rose-400"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>
