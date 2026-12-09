@@ -53,7 +53,11 @@ export function FileDropzone({
               (ext) =>
                 file.type === `image/${ext === "jpg" ? "jpeg" : ext}` ||
                 nameExt === ext
-            ));
+            )) ||
+          (normalizedExts.some((e) =>
+            ["mp4", "mov", "webm", "mkv", "m4v"].includes(e)
+          ) &&
+            file.type.startsWith("video/"));
 
         if (normalizedExts.includes(nameExt) || mimeMatch) {
           validFiles.push(file);
