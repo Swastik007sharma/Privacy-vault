@@ -1,0 +1,246 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Loader2, RefreshCw } from "lucide-react";
+import { DownloadCard } from "@/components/shared/DownloadCard";
+import { FileDropzone } from "@/components/shared/FileDropzone";
+import {
+  FileQueueList,
+  type QueuedFileItem,
+} from "@/components/shared/FileQueueList";
+import { convertImageFile } from "@/lib/image/convertImage";
+import type { ImageMimeType } from "@/lib/image/utils";
+import type { ProcessedFileResult } from "@/types/tools";
+
+export function ConvertImageTool() {
+  const [queue, setQueue] = useState<QueuedFileItem[]>([]);
+  const [targetFormat, setTargetFormat] =
+    useState<ImageMimeType>("image/webp");
+  const [qualityPercent, setQualityPercent] = useState(90);
+  const [jpgBackgroundColor, setJpgBackgroundColor] = useState("#ffffff");
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [results, setResults] = useState<ProcessedFileResult[]>([]);
+
+  const queueRef = useRef<QueuedFileItem[]>([]);
+  const resultsRef = useRef<ProcessedFileResult[]>([]);
+
+  const revokeQueueUrls = (items: QueuedFileItem[]) => {
+    for (const item of items) {
+      if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+    }
+  };
+
+  const revokeResultUrls = (items: ProcessedFileResult[]) => {
+    for (const item of items) {
+      if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+    }
+  };
+
+  useEffect(() => {
+    queueRef.current = queue;
+  }, [queue]);
+
+  useEffect(() => {
+    resultsRef.current = results;
+  }, [results]);
+
+  useEffect(() => {
+    return () => {
+      revokeQueueUrls(queueRef.current);
+      revokeResultUrls(resultsRef.current);
+    };
+  }, []);
+
+  const handleFilesSelected = useCallback((files: File[]) => {
+    setError(null);
+    setResults((prev) => {
+      revokeResultUrls(prev);
+      return [];
+    });
+
+    const added: QueuedFileItem[] = files.map((file) => ({
+      id: crypto.randomUUID(),
+      file,
+      meta: file.type.replace("image/", "").toUpperCase() || "Image",
+      previewUrl: URL.createObjectURL(file),
+    }));
+
+    setQueue((prev) => [...prev, ...added]);
+  }, []);
+
+  const handleRemove = useCallback((id: string) => {
+    setQueue((prev) => {
+      const target = prev.find((item) => item.id === id);
+      if (target?.previewUrl) URL.revokeObjectURL(target.previewUrl);
+      return prev.filter((item) => item.id !== id);
+    });
+    setResults((prev) => {
+      revokeResultUrls(prev);
+      return [];
+    });
+  }, []);
+
+  const handleReset = useCallback(() => {
+    setQueue((prev) => {
+      revokeQueueUrls(prev);
+      return [];
+    });
+    setResults((prev) => {
+      revokeResultUrls(prev);
+      return [];
+    });
+    setError(null);
+  }, []);
+
+  const handleConvert = async () => {
+    if (queue.length === 0) return;
+    setIsProcessing(true);
+    setError(null);
+    setResults((prev) => {
+      revokeResultUrls(prev);
+      return [];
+    });
+
+    try {
+      const converted = await Promise.all(
+        queue.map((item) =>
+          convertImageFile(item.file, {
+            targetFormat,
+            qualityPercent,
+            jpgBackgroundColor,
+          })
+        )
+      );
+      setResults(converted);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Failed to convert images."
+      );
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <FileDropzone
+        accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+        acceptedExtensions={["jpg", "jpeg", "png", "webp"]}
+        multiple
+        title="Drop PNG, JPG, or WebP images to convert"
+        subtitle="Fast batch conversion between PNG, JPG, and WebP in browser memory"
+        disabled={isProcessing}
+        onFilesSelected={handleFilesSelected}
+      />
+
+      <FileQueueList
+        items={queue}
+        onRemove={handleRemove}
+        onClearAll={handleReset}
+      />
+
+      {queue.length > 0 ? (
+        <div className="grid gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-4 sm:items-end">
+          <div>
+            <label
+              htmlFor="convert-target-format"
+              className="mb-1.5 block text-xs font-semibold text-slate-700"
+            >
+              Convert To
+            </label>
+            <select
+              id="convert-target-format"
+              value={targetFormat}
+              onChange={(e) => setTargetFormat(e.target.value as ImageMimeType)}
+              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none"
+            >
+              <option value="image/webp">WebP (.webp)</option>
+              <option value="image/png">PNG (.png)</option>
+              <option value="image/jpeg">JPG (.jpg)</option>
+            </select>
+          </div>
+
+          <div>
+            <div className="mb-1.5 flex items-center justify-between">
+              <label
+                htmlFor="convert-quality"
+                className="text-xs font-semibold text-slate-700"
+              >
+                Quality
+              </label>
+              <span className="font-mono text-xs font-semibold text-sky-700">
+                {targetFormat === "image/png" ? "Lossless" : `${qualityPercent}%`}
+              </span>
+            </div>
+            <input
+              id="convert-quality"
+              type="range"
+              min={10}
+              max={100}
+              step={1}
+              disabled={targetFormat === "image/png"}
+              value={qualityPercent}
+              onChange={(e) => setQualityPercent(Number(e.target.value))}
+              className="w-full accent-sky-600 disabled:opacity-40"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="convert-jpg-bg"
+              className="mb-1.5 block text-xs font-semibold text-slate-700"
+            >
+              JPG Matte Fill
+            </label>
+            <div className="flex items-center gap-2">
+              <input
+                id="convert-jpg-bg"
+                type="color"
+                disabled={targetFormat !== "image/jpeg"}
+                value={jpgBackgroundColor}
+                onChange={(e) => setJpgBackgroundColor(e.target.value)}
+                className="h-9 w-12 cursor-pointer rounded-lg border border-slate-300 bg-white p-0.5 disabled:opacity-40"
+              />
+              <span className="font-mono text-xs text-slate-600">
+                {targetFormat === "image/jpeg" ? jpgBackgroundColor : "N/A"}
+              </span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleConvert}
+            disabled={isProcessing}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-slate-800 disabled:opacity-50"
+          >
+            {isProcessing ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <RefreshCw className="h-4 w-4" aria-hidden="true" />
+            )}
+            {isProcessing
+              ? "Converting..."
+              : `Convert ${queue.length} Image${queue.length > 1 ? "s" : ""}`}
+          </button>
+        </div>
+      ) : null}
+
+      {error ? (
+        <p
+          role="alert"
+          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+        >
+          {error}
+        </p>
+      ) : null}
+
+      <DownloadCard
+        results={results}
+        zipFileName="converted-images.zip"
+        summaryTitle="Converted images ready"
+        onReset={handleReset}
+      />
+    </div>
+  );
+}
