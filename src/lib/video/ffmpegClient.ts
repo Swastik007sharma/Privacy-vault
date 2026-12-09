@@ -1,5 +1,3 @@
-import type { FFmpeg } from "@ffmpeg/ffmpeg";
-
 export const RECOMMENDED_VIDEO_MAX_BYTES = 250 * 1024 * 1024; // 250 MB
 export const WARNING_VIDEO_MAX_BYTES = 300 * 1024 * 1024; // 300 MB
 
@@ -66,12 +64,201 @@ function pickDiagnosticLog(lines: string[]): string | undefined {
   return lines[lines.length - 1];
 }
 
-let ffmpegInstance: FFmpeg | null = null;
-let loadingPromise: Promise<FFmpeg> | null = null;
+type FfmpegMessageType =
+  | "LOAD"
+  | "EXEC"
+  | "WRITE_FILE"
+  | "READ_FILE"
+  | "DELETE_FILE"
+  | "CREATE_DIR"
+  | "LOG"
+  | "PROGRESS"
+  | "ERROR";
+
+interface FfmpegLogEvent {
+  type?: string;
+  message: string;
+}
+
+interface FfmpegProgressEvent {
+  progress: number;
+  time?: number;
+}
+
+interface WorkerMessageEnvelope {
+  id?: number;
+  type: FfmpegMessageType;
+  data?: unknown;
+}
+
+/**
+ * Lightweight browser worker client for self-hosted `public/ffmpeg/worker.js`.
+ * Avoids `@ffmpeg/ffmpeg`'s `new Worker(new URL(classWorkerURL, import.meta.url))`
+ * pattern, which causes Turbopack dev builds to fail resolving dynamic worker URLs.
+ */
+class FfmpegWorkerClient {
+  private worker: Worker | null = null;
+  private nextMessageId = 0;
+  private resolves = new Map<number, (value: unknown) => void>();
+  private rejects = new Map<number, (reason: unknown) => void>();
+  private logCallbacks = new Set<(event: FfmpegLogEvent) => void>();
+  private progressCallbacks = new Set<(event: FfmpegProgressEvent) => void>();
+  loaded = false;
+
+  private rejectAllPending(reason: unknown): void {
+    for (const [id, reject] of this.rejects.entries()) {
+      reject(reason);
+      this.rejects.delete(id);
+      this.resolves.delete(id);
+    }
+  }
+
+  private send<T>(
+    type: FfmpegMessageType,
+    data?: Record<string, unknown>,
+    transferables: Transferable[] = []
+  ): Promise<T> {
+    if (!this.worker) {
+      return Promise.reject(new Error("FFmpeg worker is not initialized."));
+    }
+    const id = this.nextMessageId++;
+    return new Promise<T>((resolve, reject) => {
+      this.resolves.set(id, (value) => resolve(value as T));
+      this.rejects.set(id, reject);
+      this.worker?.postMessage({ id, type, data }, transferables);
+    });
+  }
+
+  on(event: "log", callback: (event: FfmpegLogEvent) => void): void;
+  on(event: "progress", callback: (event: FfmpegProgressEvent) => void): void;
+  on(
+    event: "log" | "progress",
+    callback:
+      | ((event: FfmpegLogEvent) => void)
+      | ((event: FfmpegProgressEvent) => void)
+  ): void {
+    if (event === "log") {
+      this.logCallbacks.add(callback as (event: FfmpegLogEvent) => void);
+    } else {
+      this.progressCallbacks.add(
+        callback as (event: FfmpegProgressEvent) => void
+      );
+    }
+  }
+
+  off(event: "log", callback: (event: FfmpegLogEvent) => void): void;
+  off(event: "progress", callback: (event: FfmpegProgressEvent) => void): void;
+  off(
+    event: "log" | "progress",
+    callback:
+      | ((event: FfmpegLogEvent) => void)
+      | ((event: FfmpegProgressEvent) => void)
+  ): void {
+    if (event === "log") {
+      this.logCallbacks.delete(callback as (event: FfmpegLogEvent) => void);
+    } else {
+      this.progressCallbacks.delete(
+        callback as (event: FfmpegProgressEvent) => void
+      );
+    }
+  }
+
+  async load(config: {
+    coreURL: string;
+    wasmURL: string;
+    classWorkerURL: string;
+  }): Promise<boolean> {
+    if (!this.worker) {
+      const worker = new Worker(config.classWorkerURL, { type: "module" });
+      worker.onmessage = (event: MessageEvent<WorkerMessageEnvelope>) => {
+        const { id, type, data } = event.data ?? {};
+        if (type === "LOG") {
+          const payload = data as FfmpegLogEvent | undefined;
+          if (payload && typeof payload.message === "string") {
+            this.logCallbacks.forEach((cb) => cb(payload));
+          }
+          return;
+        }
+        if (type === "PROGRESS") {
+          const payload = data as FfmpegProgressEvent | undefined;
+          if (payload && typeof payload.progress === "number") {
+            this.progressCallbacks.forEach((cb) => cb(payload));
+          }
+          return;
+        }
+        if (typeof id !== "number") return;
+
+        if (type === "ERROR") {
+          const reject = this.rejects.get(id);
+          this.rejects.delete(id);
+          this.resolves.delete(id);
+          reject?.(data);
+          return;
+        }
+
+        if (type === "LOAD") {
+          this.loaded = true;
+        }
+        const resolve = this.resolves.get(id);
+        this.resolves.delete(id);
+        this.rejects.delete(id);
+        resolve?.(data);
+      };
+      worker.onerror = (event: ErrorEvent) => {
+        const message = event.message || "FFmpeg Web Worker failed to execute.";
+        this.loaded = false;
+        this.worker = null;
+        this.rejectAllPending(new Error(message));
+      };
+      worker.onmessageerror = () => {
+        this.loaded = false;
+        this.rejectAllPending(
+          new Error("FFmpeg Web Worker returned an unreadable message.")
+        );
+      };
+      this.worker = worker;
+    }
+
+    return this.send<boolean>("LOAD", {
+      coreURL: config.coreURL,
+      wasmURL: config.wasmURL,
+    });
+  }
+
+  exec(args: string[], timeout = -1): Promise<number> {
+    return this.send<number>("EXEC", { args, timeout });
+  }
+
+  writeFile(path: string, data: Uint8Array): Promise<boolean> {
+    const transferables: Transferable[] =
+      data.byteOffset === 0 && data.byteLength === data.buffer.byteLength
+        ? [data.buffer]
+        : [];
+    return this.send<boolean>("WRITE_FILE", { path, data }, transferables);
+  }
+
+  readFile(path: string): Promise<Uint8Array | string> {
+    return this.send<Uint8Array | string>("READ_FILE", {
+      path,
+      encoding: "binary",
+    });
+  }
+
+  deleteFile(path: string): Promise<boolean> {
+    return this.send<boolean>("DELETE_FILE", { path });
+  }
+
+  createDir(path: string): Promise<boolean> {
+    return this.send<boolean>("CREATE_DIR", { path });
+  }
+}
+
+let ffmpegInstance: FfmpegWorkerClient | null = null;
+let loadingPromise: Promise<FfmpegWorkerClient> | null = null;
 
 async function ensureFfmpegLoaded(
   onStatus?: (status: string) => void
-): Promise<FFmpeg> {
+): Promise<FfmpegWorkerClient> {
   if (typeof window === "undefined") {
     throw new Error("FFmpeg.wasm can only run in the browser.");
   }
@@ -87,12 +274,9 @@ async function ensureFfmpegLoaded(
 
   loadingPromise = (async () => {
     onStatus?.("Loading local FFmpeg WebAssembly core...");
-    const [{ FFmpeg }, { toBlobURL }] = await Promise.all([
-      import("@ffmpeg/ffmpeg"),
-      import("@ffmpeg/util"),
-    ]);
+    const { toBlobURL } = await import("@ffmpeg/util");
 
-    const instance = new FFmpeg();
+    const instance = new FfmpegWorkerClient();
     const origin = window.location.origin;
 
     const [coreURL, wasmURL, classWorkerURL] = await Promise.all([
