@@ -63,7 +63,7 @@ npm run lint
 npm run build
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` in `.env.local` for production canonical URLs, `sitemap.xml`, and `robots.txt` (defaults to `https://localvault.app`).
+Set `NEXT_PUBLIC_SITE_URL` in `.env.local` for production canonical URLs, `sitemap.xml`, and `robots.txt` (defaults to `https://localvault.app`), and optionally set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` to inject the Google Search Console `<meta name="google-site-verification">` tag.
 
 ---
 
