@@ -11,7 +11,9 @@
   - Heavy `pdf-lib` operations (`merge`, `split`, `image-to-pdf`) execute off the main thread in `src/workers/pdf.worker.ts` using Transferable `ArrayBuffer`s.
   - `pdfjs-dist` renders pages via a locally bundled worker (`/pdf.worker.min.mjs`).
   - `browser-image-compression` runs in a Web Worker using a locally bundled library script (`/browser-image-compression.js`)—zero external CDN requests.
-- **Memory Safety:** Preview and download `ObjectURL`s are explicitly revoked (`URL.revokeObjectURL`) when items are removed, results are replaced, or components unmount. Offscreen `<canvas>` dimensions are zeroed immediately after blob export.
+- **Memory Safety:** Preview and download `ObjectURL`s are explicitly revoked (`URL.revokeObjectURL`) when items are removed, results are replaced, modals close, or components unmount. `pdfjs-dist` preview documents call `pdfDoc.cleanup()` and `loadingTask.destroy()` on teardown, and offscreen `<canvas>` dimensions are zeroed immediately after blob export.
+- **Flicker-Free Dark Mode:** Powered by `next-themes` (`ThemeProvider` with `attribute="class"`, `defaultTheme="system"`, `enableSystem`, `disableTransitionOnChange`), Tailwind CSS v4 `@custom-variant dark (&:where(.dark, .dark *));`, `suppressHydrationWarning` on `<html>`, and a hydration-safe `<ThemeToggle />` (`useSyncExternalStore`).
+- **In-Browser File Previewer:** `<FilePreviewModal />` lets users inspect both queued inputs and processed outputs before downloading—featuring multi-page `<canvas>` PDF navigation/zoom via `pdfjs-dist` and Image zoom with **Before vs. After** side-by-side/toggle comparisons.
 - **SEO & Server/Client Split:** Every `layout.tsx` and `page.tsx` is a Server Component emitting full semantic HTML, `Metadata` (canonical URLs, OpenGraph, Twitter), and `WebApplication` + `FAQPage` JSON-LD schemas. Interactive file dropzones and canvas logic are isolated inside `"use client"` components.
 
 ---
@@ -36,7 +38,7 @@
 
 - **Framework:** Next.js `16.5.1` (App Router, `src/` directory, React Compiler enabled)
 - **Language:** TypeScript `^5` (`strict: true`)
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/turbopack`)
+- **Styling & Theme:** Tailwind CSS v4 (`@tailwindcss/turbopack`, `@custom-variant dark`) + `next-themes`
 - **PDF & Image Libraries:** `pdf-lib`, `pdfjs-dist`, `react-easy-crop`, `browser-image-compression`, `jszip`, `lucide-react`
 
 ---
@@ -82,7 +84,7 @@ src/
 │   ├── pdf/                    # Pure PDF processing engines
 │   └── image/                  # Pure Canvas/Compression image engines
 └── components/
-    ├── shared/                 # Navbar, Footer, FileDropzone, FileQueueList, DownloadCard, ToolSeoSection, JsonLd
+    ├── shared/                 # Navbar, ThemeProvider, ThemeToggle, Footer, FileDropzone, FileQueueList, DownloadCard, FilePreviewModal, ToolSeoSection, JsonLd
     └── tools/                  # Client workspaces grouped by pdf/ and image/
 ```
 
