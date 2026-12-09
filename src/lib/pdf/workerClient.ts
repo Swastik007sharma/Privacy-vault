@@ -7,7 +7,8 @@ type WorkerRequestPayload =
   | Omit<Extract<PdfWorkerRequest, { type: "merge" }>, "id">
   | Omit<Extract<PdfWorkerRequest, { type: "split-extract" }>, "id">
   | Omit<Extract<PdfWorkerRequest, { type: "split-all" }>, "id">
-  | Omit<Extract<PdfWorkerRequest, { type: "image-to-pdf" }>, "id">;
+  | Omit<Extract<PdfWorkerRequest, { type: "image-to-pdf" }>, "id">
+  | Omit<Extract<PdfWorkerRequest, { type: "organize" }>, "id">;
 
 export function runPdfWorkerTask(
   payload: WorkerRequestPayload,

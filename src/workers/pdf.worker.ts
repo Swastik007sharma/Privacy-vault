@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 
-import { PDFDocument, PageSizes } from "pdf-lib";
+import { degrees, PDFDocument, PageSizes } from "pdf-lib";
 
 export type PdfPageSizeOption = "a4" | "fit";
 export type PdfMarginOption = "none" | "small" | "medium";
@@ -8,6 +8,11 @@ export type PdfMarginOption = "none" | "small" | "medium";
 export interface ImageInputPayload {
   bytes: ArrayBuffer;
   kind: "png" | "jpg";
+}
+
+export interface OrganizePageInstruction {
+  originalPageIndex: number;
+  rotation: 0 | 90 | 180 | 270;
 }
 
 export type PdfWorkerRequest =
@@ -33,6 +38,12 @@ export type PdfWorkerRequest =
       images: ImageInputPayload[];
       pageSize: PdfPageSizeOption;
       margin: PdfMarginOption;
+    }
+  | {
+      id: string;
+      type: "organize";
+      file: ArrayBuffer;
+      pages: OrganizePageInstruction[];
     };
 
 export type PdfWorkerResponse =
@@ -154,6 +165,48 @@ async function handleImageToPdf(
   return [toTransferableBuffer(saved)];
 }
 
+async function handleOrganize(
+  file: ArrayBuffer,
+  pages: readonly OrganizePageInstruction[]
+): Promise<ArrayBuffer[]> {
+  if (pages.length === 0) {
+    throw new Error("Keep at least one active page before exporting.");
+  }
+
+  const source = await PDFDocument.load(file);
+  const total = source.getPageCount();
+
+  const indices = pages.map((spec) => {
+    if (
+      !Number.isInteger(spec.originalPageIndex) ||
+      spec.originalPageIndex < 0 ||
+      spec.originalPageIndex >= total
+    ) {
+      throw new Error(
+        `Page ${spec.originalPageIndex + 1} is out of range (1-${total}).`
+      );
+    }
+    return spec.originalPageIndex;
+  });
+
+  const outDoc = await PDFDocument.create();
+  const copied = await outDoc.copyPages(source, indices);
+
+  copied.forEach((page, i) => {
+    const addedRotation = pages[i]?.rotation ?? 0;
+    if (addedRotation !== 0) {
+      const existingRotation = page.getRotation().angle;
+      const nextRotation =
+        (((existingRotation + addedRotation) % 360) + 360) % 360;
+      page.setRotation(degrees(nextRotation));
+    }
+    outDoc.addPage(page);
+  });
+
+  const saved = await outDoc.save();
+  return [toTransferableBuffer(saved)];
+}
+
 self.addEventListener(
   "message",
   async (event: MessageEvent<PdfWorkerRequest>) => {
@@ -176,6 +229,9 @@ self.addEventListener(
             req.pageSize,
             req.margin
           );
+          break;
+        case "organize":
+          outputs = await handleOrganize(req.file, req.pages);
           break;
       }
 
