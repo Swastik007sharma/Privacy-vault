@@ -6,6 +6,7 @@ import {
   FileImage,
   Film,
   ImagePlus,
+  Layers,
   Maximize2,
   Minimize2,
   RefreshCw,
@@ -29,6 +30,8 @@ export function ToolIcon({ name, className = "h-5 w-5" }: ToolIconProps) {
       return <FileImage className={className} aria-hidden="true" />;
     case "image-plus":
       return <ImagePlus className={className} aria-hidden="true" />;
+    case "layers":
+      return <Layers className={className} aria-hidden="true" />;
     case "minimize-2":
       return <Minimize2 className={className} aria-hidden="true" />;
     case "maximize-2":

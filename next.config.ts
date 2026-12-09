@@ -46,6 +46,7 @@ const OFFLINE_ROUTES = [
   "/tools/split-pdf",
   "/tools/pdf-to-image",
   "/tools/image-to-pdf",
+  "/tools/organize-pdf",
   "/tools/compress-image",
   "/tools/resize-image",
   "/tools/crop-image",

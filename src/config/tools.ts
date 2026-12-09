@@ -271,6 +271,73 @@ export const TOOLS: readonly ToolDefinition[] = [
     relatedSlugs: ["merge-pdf", "pdf-to-image", "compress-image"],
   },
   {
+    slug: "organize-pdf",
+    route: "/tools/organize-pdf",
+    name: "Organize PDF",
+    shortTitle: "Organize PDF",
+    tagline:
+      "Reorder, rotate, duplicate, or delete PDF pages visually with drag-and-drop.",
+    category: "pdf",
+    icon: "layers",
+    acceptedTypesLabel: "PDF (.pdf)",
+    seo: {
+      title: "Organize & Reorder PDF Pages Offline",
+      description:
+        "Reorder, rotate, duplicate, or delete PDF pages visually inside your browser. Zero uploads, private drag-and-drop page organizer, and instant local export.",
+      keywords: [
+        "organize pdf offline",
+        "reorder pdf pages browser",
+        "rotate and delete pdf pages locally",
+        "rearrange pdf pages private",
+      ],
+    },
+    steps: [
+      {
+        title: "Open your PDF locally",
+        description:
+          "Drop a PDF file into the workspace to render lightweight page thumbnails right inside your browser without uploading a single byte.",
+      },
+      {
+        title: "Rearrange, rotate, or clean up pages",
+        description:
+          "Drag thumbnails into any order, rotate pages 90 degrees clockwise, duplicate important sheets, or remove unwanted pages.",
+      },
+      {
+        title: "Export your reorganized PDF",
+        description:
+          "Click Export Organized PDF to assemble the updated document inside a Web Worker, preview it, and download instantly.",
+      },
+    ],
+    benefits: [
+      "Visual drag-and-drop grid plus accessible keyboard arrow buttons for fast page rearranging.",
+      "Lossless page copying and rotation metadata updates powered by pdf-lib inside a Web Worker.",
+      "Includes duplicate, soft-delete/restore, and one-click Reset Order controls.",
+    ],
+    faqs: [
+      {
+        question: "Are my PDF pages uploaded when I reorder or rotate them?",
+        answer:
+          "No. Thumbnail rendering uses a local PDF.js worker and PDF reconstruction runs inside a browser Web Worker, keeping your document 100% on your device.",
+      },
+      {
+        question: "Does rotating or rearranging pages reduce PDF quality?",
+        answer:
+          "No. Pages are copied losslessly at the PDF object level and page rotation angles are updated without rasterizing text or vector graphics.",
+      },
+      {
+        question: "Can I undo a page deletion or reset my edits?",
+        answer:
+          "Yes. Deleted cards remain dimmed in the grid with a Restore button, and Reset Order reverts all rotations, duplicates, deletions, and moves.",
+      },
+      {
+        question: "Can I duplicate a page multiple times in one PDF?",
+        answer:
+          "Yes. Click Duplicate on any page thumbnail to insert an independent copy that can be moved or rotated separately.",
+      },
+    ],
+    relatedSlugs: ["merge-pdf", "split-pdf", "pdf-to-image"],
+  },
+  {
     slug: "compress-image",
     route: "/tools/compress-image",
     name: "Compress Image",
