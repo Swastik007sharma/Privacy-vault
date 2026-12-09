@@ -15,11 +15,28 @@ export interface OrganizePageInstruction {
   rotation: 0 | 90 | 180 | 270;
 }
 
+export interface MergeSourceInput {
+  fileId: string;
+  bytes: ArrayBuffer;
+}
+
+export interface MergePageInstruction {
+  fileId: string;
+  originalPageIndex: number;
+  rotation: 0 | 90 | 180 | 270;
+}
+
 export type PdfWorkerRequest =
   | {
       id: string;
       type: "merge";
       files: ArrayBuffer[];
+    }
+  | {
+      id: string;
+      type: "merge-pages";
+      sources: MergeSourceInput[];
+      pages: MergePageInstruction[];
     }
   | {
       id: string;
@@ -165,6 +182,16 @@ async function handleImageToPdf(
   return [toTransferableBuffer(saved)];
 }
 
+function applyPageRotation(
+  page: { getRotation: () => { angle: number }; setRotation: (r: ReturnType<typeof degrees>) => void },
+  addedRotation: number
+): void {
+  if (addedRotation === 0) return;
+  const existingRotation = page.getRotation().angle;
+  const nextRotation = (((existingRotation + addedRotation) % 360) + 360) % 360;
+  page.setRotation(degrees(nextRotation));
+}
+
 async function handleOrganize(
   file: ArrayBuffer,
   pages: readonly OrganizePageInstruction[]
@@ -193,17 +220,51 @@ async function handleOrganize(
   const copied = await outDoc.copyPages(source, indices);
 
   copied.forEach((page, i) => {
-    const addedRotation = pages[i]?.rotation ?? 0;
-    if (addedRotation !== 0) {
-      const existingRotation = page.getRotation().angle;
-      const nextRotation =
-        (((existingRotation + addedRotation) % 360) + 360) % 360;
-      page.setRotation(degrees(nextRotation));
-    }
+    applyPageRotation(page, pages[i]?.rotation ?? 0);
     outDoc.addPage(page);
   });
 
   const saved = await outDoc.save();
+  return [toTransferableBuffer(saved)];
+}
+
+async function handleMergePages(
+  sources: readonly MergeSourceInput[],
+  pages: readonly MergePageInstruction[]
+): Promise<ArrayBuffer[]> {
+  if (pages.length === 0) {
+    throw new Error("Keep at least one active page before exporting.");
+  }
+
+  const loadedDocs = new Map<string, PDFDocument>();
+  for (const src of sources) {
+    loadedDocs.set(src.fileId, await PDFDocument.load(src.bytes));
+  }
+
+  const mergedPdf = await PDFDocument.create();
+  for (const spec of pages) {
+    const sourceDoc = loadedDocs.get(spec.fileId);
+    if (!sourceDoc) {
+      throw new Error(`Missing source document for page ${spec.originalPageIndex + 1}.`);
+    }
+    const pageCount = sourceDoc.getPageCount();
+    if (
+      !Number.isInteger(spec.originalPageIndex) ||
+      spec.originalPageIndex < 0 ||
+      spec.originalPageIndex >= pageCount
+    ) {
+      throw new Error(
+        `Page ${spec.originalPageIndex + 1} is out of range (1-${pageCount}).`
+      );
+    }
+    const [copiedPage] = await mergedPdf.copyPages(sourceDoc, [
+      spec.originalPageIndex,
+    ]);
+    applyPageRotation(copiedPage, spec.rotation);
+    mergedPdf.addPage(copiedPage);
+  }
+
+  const saved = await mergedPdf.save();
   return [toTransferableBuffer(saved)];
 }
 
@@ -216,6 +277,9 @@ self.addEventListener(
       switch (req.type) {
         case "merge":
           outputs = await handleMerge(req.files);
+          break;
+        case "merge-pages":
+          outputs = await handleMergePages(req.sources, req.pages);
           break;
         case "split-extract":
           outputs = await handleSplitExtract(req.file, req.pageIndices);
