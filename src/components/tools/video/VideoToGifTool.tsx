@@ -10,6 +10,7 @@ import {
 } from "@/components/shared/FileQueueList";
 import { VideoPreviewPlayer } from "@/components/shared/VideoPreviewPlayer";
 import { VideoMemoryNotice } from "@/components/tools/video/VideoMemoryNotice";
+import { formatVideoError } from "@/lib/video/ffmpegClient";
 import { formatSecondsToTimestamp } from "@/lib/video/trimVideo";
 import {
   convertVideoToGif,
@@ -141,9 +142,7 @@ export function VideoToGifTool() {
       });
       setResults([gif]);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Failed to convert video to GIF."
-      );
+      setError(formatVideoError(err, "Failed to convert video to GIF."));
     } finally {
       setIsProcessing(false);
       setStatusText(null);

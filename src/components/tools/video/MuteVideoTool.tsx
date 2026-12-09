@@ -9,6 +9,7 @@ import {
   type QueuedFileItem,
 } from "@/components/shared/FileQueueList";
 import { VideoMemoryNotice } from "@/components/tools/video/VideoMemoryNotice";
+import { formatVideoError } from "@/lib/video/ffmpegClient";
 import { muteVideoFile } from "@/lib/video/muteVideo";
 import type { ProcessedFileResult } from "@/types/tools";
 
@@ -57,9 +58,7 @@ export function MuteVideoTool() {
       });
       setResults([muted]);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Failed to remove audio track."
-      );
+      setError(formatVideoError(err, "Failed to remove audio track."));
     } finally {
       setIsProcessing(false);
       setStatusText(null);

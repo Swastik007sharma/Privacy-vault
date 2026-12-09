@@ -24,7 +24,7 @@ const serwist = new Serwist({
         cacheName: "ffmpeg-wasm-assets",
         plugins: [
           new ExpirationPlugin({
-            maxEntries: 4,
+            maxEntries: 8,
             maxAgeSeconds: 30 * 24 * 60 * 60,
             maxAgeFrom: "last-used",
           }),

@@ -10,6 +10,7 @@ import {
 } from "@/components/shared/FileQueueList";
 import { VideoPreviewPlayer } from "@/components/shared/VideoPreviewPlayer";
 import { VideoMemoryNotice } from "@/components/tools/video/VideoMemoryNotice";
+import { formatVideoError } from "@/lib/video/ffmpegClient";
 import {
   formatSecondsToTimestamp,
   trimVideoFile,
@@ -133,7 +134,7 @@ export function TrimVideoTool() {
       });
       setResults([trimmed]);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to trim video.");
+      setError(formatVideoError(err, "Failed to trim video."));
     } finally {
       setIsProcessing(false);
       setStatusText(null);

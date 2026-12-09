@@ -36,7 +36,7 @@ export async function convertVideoToGif(
   const inputFileName = `gif-input.${inputExt}`;
   const outputFileName = "output.gif";
 
-  const filterGraph = `fps=${fps},scale=${width}:-1:flags=lanczos,split[s0][s1];[s0]palettegen=stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=5`;
+  const filterGraph = `fps=${fps},scale=${width}:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse`;
 
   const outputBytes = await runFfmpegJob({
     inputFile: file,

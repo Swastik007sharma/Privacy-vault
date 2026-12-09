@@ -9,6 +9,7 @@ import {
   type QueuedFileItem,
 } from "@/components/shared/FileQueueList";
 import { VideoMemoryNotice } from "@/components/tools/video/VideoMemoryNotice";
+import { formatVideoError } from "@/lib/video/ffmpegClient";
 import {
   extractAudioFromVideo,
   type AudioOutputFormat,
@@ -90,9 +91,7 @@ export function VideoToAudioTool() {
       setAudioPreviewUrl(URL.createObjectURL(audio.blob));
       setResults([audio]);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Failed to extract audio track."
-      );
+      setError(formatVideoError(err, "Failed to extract audio track."));
     } finally {
       setIsProcessing(false);
       setStatusText(null);

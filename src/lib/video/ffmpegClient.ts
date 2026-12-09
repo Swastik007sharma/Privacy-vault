@@ -33,6 +33,39 @@ export interface FfmpegJobOptions {
   onStatus?: (status: string) => void;
 }
 
+const LOG_RING_LIMIT = 15;
+
+export function formatVideoError(err: unknown, fallback: string): string {
+  if (err instanceof Error && err.message.trim()) {
+    return err.message.trim();
+  }
+  if (typeof err === "string" && err.trim()) {
+    return err.trim();
+  }
+  if (
+    err &&
+    typeof err === "object" &&
+    "message" in err &&
+    typeof (err as { message?: unknown }).message === "string"
+  ) {
+    const message = (err as { message: string }).message.trim();
+    if (message) {
+      return message;
+    }
+  }
+  return fallback;
+}
+
+function pickDiagnosticLog(lines: string[]): string | undefined {
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const line = lines[i];
+    if (!/^frame=\s*\d+/i.test(line)) {
+      return line;
+    }
+  }
+  return lines[lines.length - 1];
+}
+
 let ffmpegInstance: FFmpeg | null = null;
 let loadingPromise: Promise<FFmpeg> | null = null;
 
@@ -62,12 +95,13 @@ async function ensureFfmpegLoaded(
     const instance = new FFmpeg();
     const origin = window.location.origin;
 
-    const [coreURL, wasmURL] = await Promise.all([
+    const [coreURL, wasmURL, classWorkerURL] = await Promise.all([
       toBlobURL(`${origin}/ffmpeg/ffmpeg-core.js`, "text/javascript"),
       toBlobURL(`${origin}/ffmpeg/ffmpeg-core.wasm`, "application/wasm"),
+      toBlobURL(`${origin}/ffmpeg/worker.js`, "text/javascript"),
     ]);
 
-    await instance.load({ coreURL, wasmURL });
+    await instance.load({ coreURL, wasmURL, classWorkerURL });
     ffmpegInstance = instance;
     return instance;
   })();
@@ -77,7 +111,9 @@ async function ensureFfmpegLoaded(
   } catch (err) {
     loadingPromise = null;
     ffmpegInstance = null;
-    throw err;
+    throw new Error(
+      formatVideoError(err, "Failed to initialize FFmpeg WebAssembly engine.")
+    );
   }
 }
 
@@ -96,13 +132,17 @@ export async function runFfmpegJob(
   const ffmpeg = await ensureFfmpegLoaded(onStatus);
   const { fetchFile } = await import("@ffmpeg/util");
 
-  let lastLogMessage = "";
+  const logRing: string[] = [];
   const handleLog = ({ message }: { message: string }) => {
-    if (message.trim()) {
-      lastLogMessage = message.trim();
+    const trimmed = message.trim();
+    if (!trimmed) return;
+    logRing.push(trimmed);
+    if (logRing.length > LOG_RING_LIMIT) {
+      logRing.shift();
     }
   };
   const handleProgress = ({ progress }: { progress: number }) => {
+    if (!Number.isFinite(progress)) return;
     const clamped = Math.min(100, Math.max(0, Math.round(progress * 100)));
     onProgress?.(clamped);
   };
@@ -114,15 +154,22 @@ export async function runFfmpegJob(
     onStatus?.("Loading video into browser memory...");
     onProgress?.(0);
 
+    const slashIndex = inputFileName.lastIndexOf("/");
+    if (slashIndex > 0) {
+      const parentDir = inputFileName.slice(0, slashIndex);
+      await ffmpeg.createDir(parentDir).catch(() => undefined);
+    }
+
     const inputBytes = await fetchFile(inputFile);
     await ffmpeg.writeFile(inputFileName, inputBytes);
 
     onStatus?.("Processing video locally...");
     const exitCode = await ffmpeg.exec(args);
     if (exitCode !== 0) {
+      const diagnostic = pickDiagnosticLog(logRing);
       throw new Error(
-        lastLogMessage
-          ? `FFmpeg failed (exit ${exitCode}): ${lastLogMessage}`
+        diagnostic
+          ? `FFmpeg failed (exit ${exitCode}): ${diagnostic}`
           : `FFmpeg exited with code ${exitCode}.`
       );
     }
@@ -136,6 +183,13 @@ export async function runFfmpegJob(
     onProgress?.(100);
     // Copy into an independent Uint8Array before deleting MEMFS files.
     return new Uint8Array(outputData);
+  } catch (err) {
+    const diagnostic = pickDiagnosticLog(logRing);
+    const baseMessage = formatVideoError(err, "FFmpeg processing failed.");
+    if (diagnostic && !baseMessage.includes(diagnostic)) {
+      throw new Error(`${baseMessage} (${diagnostic})`);
+    }
+    throw new Error(baseMessage);
   } finally {
     ffmpeg.off("log", handleLog);
     ffmpeg.off("progress", handleProgress);
