@@ -8,6 +8,7 @@ import {
   FileQueueList,
   type QueuedFileItem,
 } from "@/components/shared/FileQueueList";
+import { VideoPreviewPlayer } from "@/components/shared/VideoPreviewPlayer";
 import { VideoMemoryNotice } from "@/components/tools/video/VideoMemoryNotice";
 import {
   formatSecondsToTimestamp,
@@ -163,13 +164,11 @@ export function TrimVideoTool() {
             onClearAll={handleReset}
           />
 
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 dark:border-slate-800">
-            <video
-              ref={videoElementRef}
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-black p-1 dark:border-slate-800">
+            <VideoPreviewPlayer
               src={videoUrl}
-              controls
+              videoRef={videoElementRef}
               onLoadedMetadata={handleLoadedMetadata}
-              className="mx-auto max-h-80 w-full bg-black object-contain"
             />
           </div>
 

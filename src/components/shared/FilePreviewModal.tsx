@@ -21,6 +21,7 @@ import {
   type PDFDocumentProxy,
   type RenderTask,
 } from "pdfjs-dist";
+import { VideoPreviewPlayer } from "@/components/shared/VideoPreviewPlayer";
 import {
   formatBytes,
   formatSavingsPercent,
@@ -680,11 +681,9 @@ function VideoPreviewViewport({ target }: { target: PreviewTarget }) {
 
   return (
     <div className="flex min-h-[300px] flex-1 flex-col items-center justify-center overflow-auto bg-slate-950 p-4 sm:p-6">
-      <video
+      <VideoPreviewPlayer
         src={videoUrl}
-        controls
-        playsInline
-        className="max-h-[68vh] w-full max-w-4xl rounded-xl bg-black shadow-lg"
+        className="max-w-4xl shadow-lg ring-1 ring-slate-800"
       />
     </div>
   );
