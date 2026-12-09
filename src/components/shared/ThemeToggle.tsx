@@ -24,7 +24,7 @@ export function ThemeToggle() {
     return (
       <div
         aria-hidden="true"
-        className="h-9 w-[106px] rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-800"
+        className="h-9 w-[106px] shrink-0 rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-800"
       />
     );
   }
@@ -33,7 +33,7 @@ export function ThemeToggle() {
     <div
       role="group"
       aria-label="Color theme"
-      className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-800"
+      className="inline-flex shrink-0 items-center rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-800"
     >
       {THEME_OPTIONS.map(({ id, label, icon: Icon }) => {
         const isActive = (theme ?? "system") === id;
