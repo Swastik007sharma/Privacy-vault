@@ -1,0 +1,167 @@
+"use client";
+
+import { useCallback, useId, useRef, useState } from "react";
+import { UploadCloud, AlertCircle } from "lucide-react";
+
+interface FileDropzoneProps {
+  accept: string;
+  acceptedExtensions: string[];
+  multiple?: boolean;
+  maxFiles?: number;
+  title?: string;
+  subtitle?: string;
+  disabled?: boolean;
+  onFilesSelected: (files: File[]) => void;
+}
+
+export function FileDropzone({
+  accept,
+  acceptedExtensions,
+  multiple = true,
+  maxFiles,
+  title = "Drop files here or click to browse",
+  subtitle,
+  disabled = false,
+  onFilesSelected,
+}: FileDropzoneProps) {
+  const inputId = useId();
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const validateAndEmit = useCallback(
+    (rawFiles: FileList | File[]) => {
+      const list = Array.from(rawFiles);
+      if (list.length === 0) return;
+
+      const normalizedExts = acceptedExtensions.map((ext) =>
+        ext.toLowerCase().replace(/^\./, "")
+      );
+
+      const validFiles: File[] = [];
+      const rejectedNames: string[] = [];
+
+      for (const file of list) {
+        const nameExt = file.name.split(".").pop()?.toLowerCase() ?? "";
+        const mimeMatch =
+          (normalizedExts.includes("pdf") && file.type === "application/pdf") ||
+          (normalizedExts.some((e) =>
+            ["jpg", "jpeg", "png", "webp"].includes(e)
+          ) &&
+            file.type.startsWith("image/") &&
+            normalizedExts.some(
+              (ext) =>
+                file.type === `image/${ext === "jpg" ? "jpeg" : ext}` ||
+                nameExt === ext
+            ));
+
+        if (normalizedExts.includes(nameExt) || mimeMatch) {
+          validFiles.push(file);
+        } else {
+          rejectedNames.push(file.name);
+        }
+      }
+
+      if (rejectedNames.length > 0) {
+        setErrorMessage(
+          `Unsupported file${rejectedNames.length > 1 ? "s" : ""}: ${rejectedNames.join(", ")}. Allowed: ${acceptedExtensions.map((e) => e.toUpperCase()).join(", ")}.`
+        );
+      } else {
+        setErrorMessage(null);
+      }
+
+      if (validFiles.length === 0) return;
+
+      const sliced = multiple
+        ? typeof maxFiles === "number"
+          ? validFiles.slice(0, maxFiles)
+          : validFiles
+        : [validFiles[0]];
+
+      onFilesSelected(sliced);
+    },
+    [acceptedExtensions, maxFiles, multiple, onFilesSelected]
+  );
+
+  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setIsDragging(false);
+    if (disabled) return;
+    validateAndEmit(event.dataTransfer.files);
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (disabled) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      inputRef.current?.click();
+    }
+  };
+
+  return (
+    <div className="space-y-3">
+      <div
+        role="button"
+        tabIndex={disabled ? -1 : 0}
+        aria-label={title}
+        aria-disabled={disabled}
+        onClick={() => {
+          if (!disabled) inputRef.current?.click();
+        }}
+        onKeyDown={handleKeyDown}
+        onDragOver={(e) => {
+          e.preventDefault();
+          if (!disabled) setIsDragging(true);
+        }}
+        onDragLeave={(e) => {
+          e.preventDefault();
+          setIsDragging(false);
+        }}
+        onDrop={handleDrop}
+        className={`group flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+          disabled
+            ? "cursor-not-allowed border-slate-200 bg-slate-100 opacity-60"
+            : isDragging
+              ? "border-sky-500 bg-sky-50/80 shadow-xs"
+              : "border-slate-300 bg-slate-50/60 hover:border-sky-400 hover:bg-sky-50/40"
+        }`}
+      >
+        <input
+          ref={inputRef}
+          id={inputId}
+          type="file"
+          accept={accept}
+          multiple={multiple}
+          disabled={disabled}
+          className="sr-only"
+          onChange={(e) => {
+            if (e.target.files) {
+              validateAndEmit(e.target.files);
+              e.target.value = "";
+            }
+          }}
+        />
+
+        <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-sky-700 transition-transform group-hover:scale-105">
+          <UploadCloud className="h-6 w-6" aria-hidden="true" />
+        </span>
+        <p className="text-base font-semibold text-slate-900">{title}</p>
+        <p className="mt-1 text-sm text-slate-500">
+          {subtitle ??
+            `Supports ${acceptedExtensions.map((e) => e.toUpperCase()).join(", ")} • Processed locally in your browser`}
+        </p>
+      </div>
+
+      {errorMessage ? (
+        <div
+          role="alert"
+          className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" aria-hidden="true" />
+          <span>{errorMessage}</span>
+        </div>
+      ) : null}
+    </div>
+  );
+}

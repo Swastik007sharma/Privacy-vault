@@ -1,0 +1,126 @@
+"use client";
+
+import { ArrowDown, ArrowUp, FileText, ImageIcon, Trash2 } from "lucide-react";
+import { formatBytes } from "@/lib/format";
+
+export interface QueuedFileItem {
+  id: string;
+  file: File;
+  meta?: string;
+  previewUrl?: string;
+}
+
+interface FileQueueListProps {
+  items: QueuedFileItem[];
+  allowReorder?: boolean;
+  onMove?: (index: number, direction: -1 | 1) => void;
+  onRemove: (id: string) => void;
+  onClearAll?: () => void;
+}
+
+export function FileQueueList({
+  items,
+  allowReorder = false,
+  onMove,
+  onRemove,
+  onClearAll,
+}: FileQueueListProps) {
+  if (items.length === 0) return null;
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white">
+      <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
+        <span className="text-sm font-semibold text-slate-800">
+          Queued Files ({items.length})
+        </span>
+        {onClearAll ? (
+          <button
+            type="button"
+            onClick={onClearAll}
+            className="text-xs font-medium text-slate-500 transition-colors hover:text-rose-600"
+          >
+            Clear all
+          </button>
+        ) : null}
+      </div>
+
+      <ul className="divide-y divide-slate-100">
+        {items.map((item, index) => {
+          const isPdf =
+            item.file.type === "application/pdf" ||
+            item.file.name.toLowerCase().endsWith(".pdf");
+
+          return (
+            <li
+              key={item.id}
+              className="flex items-center justify-between gap-3 px-4 py-3"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                {item.previewUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={item.previewUrl}
+                    alt={item.file.name}
+                    className="h-10 w-10 shrink-0 rounded-lg border border-slate-200 object-cover"
+                  />
+                ) : (
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+                    {isPdf ? (
+                      <FileText className="h-5 w-5 text-rose-600" aria-hidden="true" />
+                    ) : (
+                      <ImageIcon className="h-5 w-5 text-sky-600" aria-hidden="true" />
+                    )}
+                  </span>
+                )}
+
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium text-slate-900">
+                    {item.file.name}
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    {formatBytes(item.file.size)}
+                    {item.meta ? ` • ${item.meta}` : ""}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex shrink-0 items-center gap-1">
+                {allowReorder && onMove ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => onMove(index, -1)}
+                      disabled={index === 0}
+                      aria-label={`Move ${item.file.name} up`}
+                      className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-35"
+                    >
+                      <ArrowUp className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onMove(index, 1)}
+                      disabled={index === items.length - 1}
+                      aria-label={`Move ${item.file.name} down`}
+                      className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-35"
+                    >
+                      <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </>
+                ) : null}
+
+                <button
+                  type="button"
+                  onClick={() => onRemove(item.id)}
+                  aria-label={`Remove ${item.file.name}`}
+                  className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                >
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}

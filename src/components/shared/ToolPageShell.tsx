@@ -1,0 +1,66 @@
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+import { PrivacyBadge } from "@/components/shared/PrivacyBadge";
+import { ToolIcon } from "@/components/shared/ToolIcon";
+import type { ToolDefinition } from "@/types/tools";
+
+interface ToolPageShellProps {
+  tool: ToolDefinition;
+  children: React.ReactNode;
+}
+
+export function ToolPageShell({ tool, children }: ToolPageShellProps) {
+  return (
+    <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+      <nav
+        aria-label="Breadcrumb"
+        className="mb-5 flex items-center gap-1.5 text-xs font-medium text-slate-500"
+      >
+        <Link href="/" className="transition-colors hover:text-slate-900">
+          Home
+        </Link>
+        <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+        <Link
+          href={tool.category === "pdf" ? "/#pdf-tools" : "/#image-tools"}
+          className="transition-colors hover:text-slate-900"
+        >
+          {tool.category === "pdf" ? "PDF Tools" : "Image Tools"}
+        </Link>
+        <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+        <span className="text-slate-800">{tool.name}</span>
+      </nav>
+
+      <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex items-start gap-4">
+          <span
+            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${
+              tool.category === "pdf"
+                ? "bg-rose-100 text-rose-700"
+                : "bg-sky-100 text-sky-700"
+            }`}
+          >
+            <ToolIcon name={tool.icon} className="h-6 w-6" />
+          </span>
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              {tool.name}
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-sm text-slate-600 sm:text-base">
+              {tool.tagline}
+            </p>
+          </div>
+        </div>
+        <div className="shrink-0">
+          <PrivacyBadge />
+        </div>
+      </header>
+
+      <section
+        aria-label={`${tool.name} workspace`}
+        className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7"
+      >
+        {children}
+      </section>
+    </div>
+  );
+}
