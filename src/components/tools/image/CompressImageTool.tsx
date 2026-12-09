@@ -126,7 +126,11 @@ export function CompressImageTool() {
           qualityPercent,
           targetFormat,
         });
-        compressed.push(res);
+        compressed.push({
+          ...res,
+          originalBlob: item.file,
+          originalFileName: item.file.name,
+        });
       }
       setResults(compressed);
     } catch (err) {

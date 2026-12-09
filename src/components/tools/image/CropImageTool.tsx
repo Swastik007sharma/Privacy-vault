@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Cropper, { type Area, type Point } from "react-easy-crop";
 import {
   Crop as CropIcon,
+  Eye,
   FlipHorizontal2,
   FlipVertical2,
   Loader2,
@@ -12,6 +13,7 @@ import {
 } from "lucide-react";
 import { DownloadCard } from "@/components/shared/DownloadCard";
 import { FileDropzone } from "@/components/shared/FileDropzone";
+import { FilePreviewModal } from "@/components/shared/FilePreviewModal";
 import {
   cropAndRotateImage,
   flipImageBlob,
@@ -21,7 +23,7 @@ import {
   normalizeImageMimeType,
   type ImageMimeType,
 } from "@/lib/image/utils";
-import type { ProcessedFileResult } from "@/types/tools";
+import type { PreviewTarget, ProcessedFileResult } from "@/types/tools";
 
 type AspectPresetId = "free" | "1:1" | "16:9" | "4:3" | "9:16";
 
@@ -43,6 +45,7 @@ export function CropImageTool() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [results, setResults] = useState<ProcessedFileResult[]>([]);
+  const [previewTarget, setPreviewTarget] = useState<PreviewTarget | null>(null);
 
   const imageUrlRef = useRef<string | null>(null);
   const resultsRef = useRef<ProcessedFileResult[]>([]);
@@ -168,7 +171,13 @@ export function CropImageTool() {
         originalFileName: originalFile.name,
         originalSizeBytes: originalFile.size,
       });
-      setResults([cropped]);
+      setResults([
+        {
+          ...cropped,
+          originalBlob: originalFile,
+          originalFileName: originalFile.name,
+        },
+      ]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to crop image.");
     } finally {
@@ -344,6 +353,22 @@ export function CropImageTool() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPreviewTarget({
+                      fileName: originalFile.name,
+                      mimeType: originalFile.type || "image/png",
+                      sizeBytes: originalFile.size,
+                      blob: originalFile,
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                  Preview Original
+                </button>
+
                 <select
                   aria-label="Output format"
                   value={outputFormat}
@@ -389,6 +414,11 @@ export function CropImageTool() {
         results={results}
         summaryTitle="Cropped image ready"
         onReset={handleReset}
+      />
+
+      <FilePreviewModal
+        target={previewTarget}
+        onClose={() => setPreviewTarget(null)}
       />
     </div>
   );

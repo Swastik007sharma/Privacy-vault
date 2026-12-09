@@ -138,14 +138,19 @@ export function ResizeImageTool() {
 
     try {
       const resized = await Promise.all(
-        queue.map((item) =>
-          resizeImageFile(item.file, {
+        queue.map(async (item) => {
+          const res = await resizeImageFile(item.file, {
             mode,
             width,
             height,
             percentage,
-          })
-        )
+          });
+          return {
+            ...res,
+            originalBlob: item.file,
+            originalFileName: item.file.name,
+          };
+        })
       );
       setResults(resized);
     } catch (err) {

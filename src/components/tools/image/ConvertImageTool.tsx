@@ -104,13 +104,18 @@ export function ConvertImageTool() {
 
     try {
       const converted = await Promise.all(
-        queue.map((item) =>
-          convertImageFile(item.file, {
+        queue.map(async (item) => {
+          const res = await convertImageFile(item.file, {
             targetFormat,
             qualityPercent,
             jpgBackgroundColor,
-          })
-        )
+          });
+          return {
+            ...res,
+            originalBlob: item.file,
+            originalFileName: item.file.name,
+          };
+        })
       );
       setResults(converted);
     } catch (err) {
