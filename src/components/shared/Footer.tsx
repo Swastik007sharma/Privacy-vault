@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
+import { OfflineStatusPill } from "@/components/shared/OfflineStatusPill";
+import { PwaInstallButton } from "@/components/shared/PwaInstallButton";
 import { getToolsByCategory, SITE_NAME } from "@/config/tools";
 
 export function Footer() {
@@ -21,6 +23,10 @@ export function Footer() {
             Privacy-first PDF and Image utilities powered by WebAssembly, HTML5
             Canvas, and Web Workers. Your files never leave your browser.
           </p>
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <OfflineStatusPill />
+            <PwaInstallButton variant="footer" />
+          </div>
         </div>
 
         <div>

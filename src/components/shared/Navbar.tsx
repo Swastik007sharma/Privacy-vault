@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Lock } from "lucide-react";
+import { OfflineStatusPill } from "@/components/shared/OfflineStatusPill";
 import { PrivacyBadge } from "@/components/shared/PrivacyBadge";
+import { PwaInstallButton } from "@/components/shared/PwaInstallButton";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { SITE_NAME } from "@/config/tools";
 
@@ -50,9 +52,13 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <div className="hidden sm:block">
+          <div className="hidden lg:block">
             <PrivacyBadge compact />
           </div>
+          <div className="hidden sm:block">
+            <OfflineStatusPill />
+          </div>
+          <PwaInstallButton variant="navbar" />
           <ThemeToggle />
         </div>
       </div>
