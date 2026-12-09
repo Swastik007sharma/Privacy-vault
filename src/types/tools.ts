@@ -60,6 +60,18 @@ export interface ProcessedFileResult {
   mimeType: string;
   sizeBytes: number;
   originalSizeBytes?: number;
+  originalBlob?: Blob;
+  originalFileName?: string;
   blob: Blob;
   previewUrl?: string;
+}
+
+export interface PreviewTarget {
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  blob: Blob;
+  originalBlob?: Blob;
+  originalFileName?: string;
+  originalSizeBytes?: number;
 }
