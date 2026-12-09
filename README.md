@@ -13,6 +13,10 @@
   - `browser-image-compression` runs in a Web Worker using a locally bundled library script (`/browser-image-compression.js`)—zero external CDN requests.
 - **Memory Safety:** Preview and download `ObjectURL`s are explicitly revoked (`URL.revokeObjectURL`) when items are removed, results are replaced, modals close, or components unmount. `pdfjs-dist` preview documents call `pdfDoc.cleanup()` and `loadingTask.destroy()` on teardown, and offscreen `<canvas>` dimensions are zeroed immediately after blob export.
 - **Flicker-Free Dark Mode:** Powered by `next-themes` (`ThemeProvider` with `attribute="class"`, `defaultTheme="system"`, `enableSystem`, `disableTransitionOnChange`), Tailwind CSS v4 `@custom-variant dark (&:where(.dark, .dark *));`, `suppressHydrationWarning` on `<html>`, and a hydration-safe `<ThemeToggle />` (`useSyncExternalStore`).
+- **Progressive Web App (PWA) & Offline Support:**
+  - Typed App Router manifest (`src/app/manifest.ts` -> `/manifest.webmanifest`), PNG icons in `public/icons/` (`192x192`, `512x512`, `apple-touch-icon`), and `appleWebApp` metadata in `src/app/layout.tsx`.
+  - Production service worker powered by `@serwist/next` (`src/app/sw.ts`, disabled in `development` so dev HMR stays uncached), precaching `/`, `/~offline`, all 8 `/tools/*` routes, and local workers (`/pdf.worker.min.mjs`, `/browser-image-compression.js`) with a dedicated `/~offline` fallback page (`src/app/~offline/page.tsx`).
+  - Client-side `<PwaInstallButton />` (`beforeinstallprompt` + standalone detection) and live `<OfflineStatusPill />` (`Offline Ready` / `Running Offline (100% Local)`).
 - **In-Browser File Previewer:** `<FilePreviewModal />` lets users inspect both queued inputs and processed outputs before downloading—featuring multi-page `<canvas>` PDF navigation/zoom via `pdfjs-dist` and Image zoom with **Before vs. After** side-by-side/toggle comparisons.
 - **SEO & Server/Client Split:** Every `layout.tsx` and `page.tsx` is a Server Component emitting full semantic HTML, `Metadata` (canonical URLs, OpenGraph, Twitter), and `WebApplication` + `FAQPage` JSON-LD schemas. Interactive file dropzones and canvas logic are isolated inside `"use client"` components.
 
@@ -38,7 +42,8 @@
 
 - **Framework:** Next.js `16.5.1` (App Router, `src/` directory, React Compiler enabled)
 - **Language:** TypeScript `^5` (`strict: true`)
-- **Styling & Theme:** Tailwind CSS v4 (`@tailwindcss/turbopack`, `@custom-variant dark`) + `next-themes`
+- **Styling & Theme:** Tailwind CSS v4 (`@tailwindcss/turbopack` + `@tailwindcss/postcss`, `@custom-variant dark`) + `next-themes`
+- **PWA & Offline:** `@serwist/next`, `serwist`
 - **PDF & Image Libraries:** `pdf-lib`, `pdfjs-dist`, `react-easy-crop`, `browser-image-compression`, `jszip`, `lucide-react`
 
 ---
@@ -52,7 +57,7 @@ npm install
 # 2. Start development server
 npm run dev
 
-# 3. Run typecheck, ESLint, and production build
+# 3. Run typecheck, ESLint, and production build (bundles Serwist SW via --webpack)
 npx tsc --noEmit
 npm run lint
 npm run build
@@ -67,10 +72,13 @@ Set `NEXT_PUBLIC_SITE_URL` in `.env.local` for production canonical URLs, `sitem
 ```text
 src/
 ├── app/
-│   ├── layout.tsx              # Root metadataBase + Navbar/Footer shell
+│   ├── layout.tsx              # Root metadataBase + appleWebApp + Navbar/Footer shell
+│   ├── manifest.ts             # Typed PWA web app manifest (/manifest.webmanifest)
 │   ├── page.tsx                # Landing page + ToolCatalog
 │   ├── robots.ts               # /robots.txt
 │   ├── sitemap.ts              # /sitemap.xml
+│   ├── sw.ts                   # Serwist service worker (defaultCache + ~offline fallback)
+│   ├── ~offline/page.tsx       # Offline navigation fallback route
 │   └── tools/<slug>/page.tsx   # Server Component SEO landing pages
 ├── config/
 │   └── tools.ts                # Single source of truth for all tools
@@ -84,7 +92,7 @@ src/
 │   ├── pdf/                    # Pure PDF processing engines
 │   └── image/                  # Pure Canvas/Compression image engines
 └── components/
-    ├── shared/                 # Navbar, ThemeProvider, ThemeToggle, Footer, FileDropzone, FileQueueList, DownloadCard, FilePreviewModal, ToolSeoSection, JsonLd
+    ├── shared/                 # Navbar, Footer, OfflineStatusPill, PwaInstallButton, ThemeProvider, ThemeToggle, FileDropzone, FileQueueList, DownloadCard, FilePreviewModal, ToolSeoSection, JsonLd
     └── tools/                  # Client workspaces grouped by pdf/ and image/
 ```
 
