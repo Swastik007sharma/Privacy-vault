@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LocalVault — Privacy-First Client-Side PDF & Image Suite
 
-## Getting Started
+**LocalVault** is a production-grade, 100% client-side PDF and Image utility web application built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS v4**. Every file read, transformation, compression, and export runs locally inside your browser—zero files ever leave your device.
 
-First, run the development server:
+---
+
+## Privacy & Architecture Model
+
+- **Zero Server Uploads:** There are no file upload endpoints, backend processing routes, or cloud buckets. Files are read directly in the browser via `File.arrayBuffer()`, HTML5 `<canvas>`, `pdf-lib`, `pdfjs-dist`, and `browser-image-compression`.
+- **Non-Blocking Web Workers:**
+  - Heavy `pdf-lib` operations (`merge`, `split`, `image-to-pdf`) execute off the main thread in `src/workers/pdf.worker.ts` using Transferable `ArrayBuffer`s.
+  - `pdfjs-dist` renders pages via a locally bundled worker (`/pdf.worker.min.mjs`).
+  - `browser-image-compression` runs in a Web Worker using a locally bundled library script (`/browser-image-compression.js`)—zero external CDN requests.
+- **Memory Safety:** Preview and download `ObjectURL`s are explicitly revoked (`URL.revokeObjectURL`) when items are removed, results are replaced, or components unmount. Offscreen `<canvas>` dimensions are zeroed immediately after blob export.
+- **SEO & Server/Client Split:** Every `layout.tsx` and `page.tsx` is a Server Component emitting full semantic HTML, `Metadata` (canonical URLs, OpenGraph, Twitter), and `WebApplication` + `FAQPage` JSON-LD schemas. Interactive file dropzones and canvas logic are isolated inside `"use client"` components.
+
+---
+
+## Included Tools
+
+### PDF Tools
+- **Merge PDF (`/tools/merge-pdf`)** — Combine multiple PDFs in custom drag/button order.
+- **Split PDF (`/tools/split-pdf`)** — Extract custom page ranges (`1-3, 5`) or burst all pages into separate PDFs (ZIP export).
+- **PDF to Image (`/tools/pdf-to-image`)** — Render PDF pages to high-resolution PNG or JPG (`1x`, `2x`, `3x`) with individual or ZIP downloads.
+- **Image to PDF (`/tools/image-to-pdf`)** — Combine JPG, PNG, and WebP images into a single PDF with `A4` or `Fit` sizing and margin controls.
+
+### Image Tools
+- **Compress Image (`/tools/compress-image`)** — Batch compress JPG, PNG, and WebP with quality slider, target format switcher, and live Before vs. After savings.
+- **Resize Image (`/tools/resize-image`)** — Resize by exact width/height (with aspect-ratio lock) or quick `25%`, `50%`, `75%` presets.
+- **Crop Image (`/tools/crop-image`)** — Interactive `react-easy-crop` stage with `Free`, `1:1`, `16:9`, `4:3`, and `9:16` presets, rotation, and horizontal/vertical flip.
+- **Convert Image (`/tools/convert-image`)** — Batch convert between PNG, JPG, and WebP with quality control and JPG matte background fill.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js `16.5.1` (App Router, `src/` directory, React Compiler enabled)
+- **Language:** TypeScript `^5` (`strict: true`)
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/turbopack`)
+- **PDF & Image Libraries:** `pdf-lib`, `pdfjs-dist`, `react-easy-crop`, `browser-image-compression`, `jszip`, `lucide-react`
+
+---
+
+## Local Setup
 
 ```bash
+# 1. Install dependencies (automatically copies local workers into public/)
+npm install
+
+# 2. Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# 3. Run typecheck, ESLint, and production build
+npx tsc --noEmit
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `NEXT_PUBLIC_SITE_URL` in `.env.local` for production canonical URLs, `sitemap.xml`, and `robots.txt` (defaults to `https://localvault.app`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Directory Layout
 
-## Learn More
+```text
+src/
+├── app/
+│   ├── layout.tsx              # Root metadataBase + Navbar/Footer shell
+│   ├── page.tsx                # Landing page + ToolCatalog
+│   ├── robots.ts               # /robots.txt
+│   ├── sitemap.ts              # /sitemap.xml
+│   └── tools/<slug>/page.tsx   # Server Component SEO landing pages
+├── config/
+│   └── tools.ts                # Single source of truth for all tools
+├── types/
+│   └── tools.ts                # Shared strict TypeScript contracts
+├── workers/
+│   └── pdf.worker.ts           # Off-thread pdf-lib Web Worker
+├── lib/
+│   ├── format.ts               # Byte formatting, Blob download, JSZip helpers
+│   ├── seo/                    # Metadata and JSON-LD builders
+│   ├── pdf/                    # Pure PDF processing engines
+│   └── image/                  # Pure Canvas/Compression image engines
+└── components/
+    ├── shared/                 # Navbar, Footer, FileDropzone, FileQueueList, DownloadCard, ToolSeoSection, JsonLd
+    └── tools/                  # Client workspaces grouped by pdf/ and image/
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How to Add a New Tool
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Register the slug & metadata:** Add your new `ToolSlug` to `src/types/tools.ts` and add its `ToolDefinition` entry (route, SEO title/description, 3-step offline guide, benefits, FAQs, and `relatedSlugs`) to `TOOLS` in `src/config/tools.ts`.
+2. **Add pure processing logic:** Create a typed engine module under `src/lib/pdf/` or `src/lib/image/` returning `ProcessedFileResult` (remember to revoke temporary `ObjectURL`s and zero out temporary canvases).
+3. **Create the client workspace:** Add a `"use client"` component in `src/components/tools/pdf/` or `src/components/tools/image/` composing `<FileDropzone />`, `<FileQueueList />`, and `<DownloadCard />`.
+4. **Add the Server Component route:** Create `src/app/tools/<your-slug>/page.tsx` exporting `metadata = buildToolMetadata("<your-slug>")` and rendering `<JsonLd />`, `<ToolPageShell />`, your client workspace, and `<ToolSeoSection />`. `src/app/sitemap.ts` and `/` catalog cards update automatically from `TOOLS`.
