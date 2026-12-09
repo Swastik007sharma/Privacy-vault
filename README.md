@@ -96,3 +96,16 @@ src/
 2. **Add pure processing logic:** Create a typed engine module under `src/lib/pdf/` or `src/lib/image/` returning `ProcessedFileResult` (remember to revoke temporary `ObjectURL`s and zero out temporary canvases).
 3. **Create the client workspace:** Add a `"use client"` component in `src/components/tools/pdf/` or `src/components/tools/image/` composing `<FileDropzone />`, `<FileQueueList />`, and `<DownloadCard />`.
 4. **Add the Server Component route:** Create `src/app/tools/<your-slug>/page.tsx` exporting `metadata = buildToolMetadata("<your-slug>")` and rendering `<JsonLd />`, `<ToolPageShell />`, your client workspace, and `<ToolSeoSection />`. `src/app/sitemap.ts` and `/` catalog cards update automatically from `TOOLS`.
+
+---
+
+## Commit Convention
+
+This repository follows [Conventional Commits](https://www.conventionalcommits.org/):
+
+- `feat(<scope>): ...` — New tool, UI component, or user-facing capability
+- `fix(<scope>): ...` — Bug fix or edge-case hardening
+- `docs: ...` — Documentation updates (`README.md`, guides, comments)
+- `chore: ...` — Tooling, dependency, or build configuration changes
+
+Keep commit subjects concise, imperative, and focused strictly on product, code, or documentation changes.
