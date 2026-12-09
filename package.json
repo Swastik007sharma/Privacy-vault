@@ -12,6 +12,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@ffmpeg/core": "^0.12.10",
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/util": "^0.12.2",
     "@serwist/next": "^9.6.0",
     "browser-image-compression": "^2.0.2",
     "jszip": "^3.10.2",

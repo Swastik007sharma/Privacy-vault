@@ -5,9 +5,12 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, "..");
 const publicDir = resolve(rootDir, "public");
+const ffmpegPublicDir = resolve(publicDir, "ffmpeg");
 
-if (!existsSync(publicDir)) {
-  mkdirSync(publicDir, { recursive: true });
+for (const dir of [publicDir, ffmpegPublicDir]) {
+  if (!existsSync(dir)) {
+    mkdirSync(dir, { recursive: true });
+  }
 }
 
 const assetsToCopy = [
@@ -23,6 +26,22 @@ const assetsToCopy = [
     ),
     dest: resolve(publicDir, "browser-image-compression.js"),
     label: "browser-image-compression worker bundle",
+  },
+  {
+    src: resolve(
+      rootDir,
+      "node_modules/@ffmpeg/core/dist/esm/ffmpeg-core.js"
+    ),
+    dest: resolve(ffmpegPublicDir, "ffmpeg-core.js"),
+    label: "ffmpeg-core JS",
+  },
+  {
+    src: resolve(
+      rootDir,
+      "node_modules/@ffmpeg/core/dist/esm/ffmpeg-core.wasm"
+    ),
+    dest: resolve(ffmpegPublicDir, "ffmpeg-core.wasm"),
+    label: "ffmpeg-core WASM",
   },
 ];
 
