@@ -507,5 +507,16 @@
       "q4": "What file types can I encrypt?",
       "a4": "You can encrypt any file type—PDFs, photos, spreadsheets, ZIP archives, or private keys."
     }
+  },
+  "CommandPalette": {
+    "triggerLabel": "Quick tool search (Ctrl+K)",
+    "triggerShort": "Search",
+    "dialogLabel": "Command palette",
+    "placeholder": "Search tools, formats (pdf, mp4, gif, exif, aes, webp)...",
+    "noResults": "No matching tools found for \"{query}\".",
+    "hintNavigate": "Navigate",
+    "hintOpen": "Open",
+    "hintClose": "Close",
+    "resultsCount": "{count} tools"
   }
 }

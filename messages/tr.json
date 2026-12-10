@@ -507,5 +507,16 @@
       "q4": "Hangi dosya türlerini şifreleyebilirim?",
       "a4": "PDF'ler, fotoğraflar, elektronik tablolar, ZIP arşivleri veya özel anahtarlar dahil herhangi bir dosya türünü şifreleyebilirsiniz."
     }
+  },
+  "CommandPalette": {
+    "triggerLabel": "Hızlı araç arama (Ctrl+K)",
+    "triggerShort": "Ara",
+    "dialogLabel": "Komut paleti",
+    "placeholder": "Araç veya biçim arayın (pdf, mp4, gif, exif, aes, webp)...",
+    "noResults": "\"{query}\" için eşleşen araç bulunamadı.",
+    "hintNavigate": "Gezin",
+    "hintOpen": "Aç",
+    "hintClose": "Kapat",
+    "resultsCount": "{count} araç"
   }
 }

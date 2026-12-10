@@ -507,5 +507,16 @@
       "q4": "मैं किस तरह की फ़ाइलें एन्क्रिप्ट कर सकता हूँ?",
       "a4": "PDF, फ़ोटो, स्प्रेडशीट, ZIP या प्राइवेट कुंजी—कोई भी फ़ाइल।"
     }
+  },
+  "CommandPalette": {
+    "triggerLabel": "त्वरित टूल खोज (Ctrl+K)",
+    "triggerShort": "खोजें",
+    "dialogLabel": "कमांड पैलेट",
+    "placeholder": "टूल या फ़ॉर्मेट खोजें (pdf, mp4, gif, exif, aes, webp)...",
+    "noResults": "\"{query}\" के लिए कोई टूल नहीं मिला।",
+    "hintNavigate": "नेविगेट",
+    "hintOpen": "खोलें",
+    "hintClose": "बंद करें",
+    "resultsCount": "{count} टूल"
   }
 }

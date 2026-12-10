@@ -507,5 +507,16 @@
       "q4": "Quais tipos de arquivos posso criptografar?",
       "a4": "Você pode criptografar qualquer tipo de arquivo—PDFs, fotos, planilhas, arquivos ZIP ou chaves privadas."
     }
+  },
+  "CommandPalette": {
+    "triggerLabel": "Busca rápida de ferramentas (Ctrl+K)",
+    "triggerShort": "Buscar",
+    "dialogLabel": "Paleta de comandos",
+    "placeholder": "Buscar ferramentas ou formatos (pdf, mp4, gif, exif, aes, webp)...",
+    "noResults": "Nenhuma ferramenta encontrada para \"{query}\".",
+    "hintNavigate": "Navegar",
+    "hintOpen": "Abrir",
+    "hintClose": "Fechar",
+    "resultsCount": "{count} ferramentas"
   }
 }

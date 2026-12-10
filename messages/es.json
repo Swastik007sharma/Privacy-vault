@@ -507,5 +507,16 @@
       "q4": "¿Qué tipos de archivo puedo cifrar?",
       "a4": "Cualquier archivo: PDF, fotos, hojas de cálculo, ZIP o claves privadas."
     }
+  },
+  "CommandPalette": {
+    "triggerLabel": "Búsqueda rápida de herramientas (Ctrl+K)",
+    "triggerShort": "Buscar",
+    "dialogLabel": "Paleta de comandos",
+    "placeholder": "Buscar herramientas o formatos (pdf, mp4, gif, exif, aes, webp)...",
+    "noResults": "No se encontraron herramientas para \"{query}\".",
+    "hintNavigate": "Navegar",
+    "hintOpen": "Abrir",
+    "hintClose": "Cerrar",
+    "resultsCount": "{count} herramientas"
   }
 }

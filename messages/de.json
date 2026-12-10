@@ -507,5 +507,16 @@
       "q4": "Welche Dateien lassen sich verschlüsseln?",
       "a4": "Jeder Dateityp – PDFs, Fotos, Tabellen, ZIP-Archive oder Schlüssel."
     }
+  },
+  "CommandPalette": {
+    "triggerLabel": "Schnellsuche für Tools (Ctrl+K)",
+    "triggerShort": "Suchen",
+    "dialogLabel": "Befehlspalette",
+    "placeholder": "Tools oder Formate suchen (pdf, mp4, gif, exif, aes, webp)...",
+    "noResults": "Keine passenden Tools für \"{query}\" gefunden.",
+    "hintNavigate": "Navigieren",
+    "hintOpen": "Öffnen",
+    "hintClose": "Schließen",
+    "resultsCount": "{count} Tools"
   }
 }

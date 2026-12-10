@@ -507,5 +507,16 @@
       "q4": "どんなファイルでも暗号化できますか？",
       "a4": "PDF、写真、表計算、ZIP、秘密鍵などあらゆるファイルに対応します。"
     }
+  },
+  "CommandPalette": {
+    "triggerLabel": "ツールをクイック検索 (Ctrl+K)",
+    "triggerShort": "検索",
+    "dialogLabel": "コマンドパレット",
+    "placeholder": "ツールや形式を検索 (pdf, mp4, gif, exif, aes, webp)...",
+    "noResults": "\"{query}\" に一致するツールが見つかりません。",
+    "hintNavigate": "移動",
+    "hintOpen": "開く",
+    "hintClose": "閉じる",
+    "resultsCount": "{count}件のツール"
   }
 }

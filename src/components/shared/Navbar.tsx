@@ -1,5 +1,6 @@
 import { Lock } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { CommandPalette } from "@/components/shared/CommandPalette";
 import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
 import { OfflineStatusPill } from "@/components/shared/OfflineStatusPill";
 import { PrivacyBadge } from "@/components/shared/PrivacyBadge";
@@ -63,6 +64,7 @@ export function Navbar() {
             <OfflineStatusPill />
           </div>
           <PwaInstallButton variant="navbar" />
+          <CommandPalette />
           <LanguageSwitcher />
           <ThemeToggle />
         </div>

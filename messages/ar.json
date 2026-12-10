@@ -507,5 +507,16 @@
       "q4": "ما أنواع الملفات التي يمكنني تشفيرها؟",
       "a4": "يمكنك تشفير أي نوع ملف—مستندات PDF أو صور أو جداول بيانات أو أرشيفات ZIP أو مفاتيح خاصة."
     }
+  },
+  "CommandPalette": {
+    "triggerLabel": "بحث سريع عن الأدوات (Ctrl+K)",
+    "triggerShort": "بحث",
+    "dialogLabel": "لوحة الأوامر",
+    "placeholder": "ابحث عن أداة أو صيغة (pdf, mp4, gif, exif, aes, webp)...",
+    "noResults": "لم يتم العثور على أدوات مطابقة لعبارة \"{query}\".",
+    "hintNavigate": "تنقل",
+    "hintOpen": "فتح",
+    "hintClose": "إغلاق",
+    "resultsCount": "{count} أداة"
   }
 }

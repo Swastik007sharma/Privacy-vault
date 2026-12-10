@@ -507,5 +507,16 @@
       "q4": "어떤 파일 형식을 암호화할 수 있나요?",
       "a4": "PDF, 사진, 스프레드시트, ZIP, 개인 키 등 모든 파일을 지원합니다."
     }
+  },
+  "CommandPalette": {
+    "triggerLabel": "빠른 도구 검색 (Ctrl+K)",
+    "triggerShort": "검색",
+    "dialogLabel": "명령 팔레트",
+    "placeholder": "도구 또는 형식 검색 (pdf, mp4, gif, exif, aes, webp)...",
+    "noResults": "\"{query}\"에 일치하는 도구가 없습니다.",
+    "hintNavigate": "이동",
+    "hintOpen": "열기",
+    "hintClose": "닫기",
+    "resultsCount": "{count}개 도구"
   }
 }

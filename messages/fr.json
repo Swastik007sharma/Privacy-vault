@@ -507,5 +507,16 @@
       "q4": "Quels types de fichiers puis-je chiffrer ?",
       "a4": "Tout fichier : PDF, photos, tableurs, archives ZIP ou clés privées."
     }
+  },
+  "CommandPalette": {
+    "triggerLabel": "Recherche rapide d'outils (Ctrl+K)",
+    "triggerShort": "Rechercher",
+    "dialogLabel": "Palette de commandes",
+    "placeholder": "Rechercher des outils ou formats (pdf, mp4, gif, exif, aes, webp)...",
+    "noResults": "Aucun outil trouvé pour \"{query}\".",
+    "hintNavigate": "Naviguer",
+    "hintOpen": "Ouvrir",
+    "hintClose": "Fermer",
+    "resultsCount": "{count} outils"
   }
 }
