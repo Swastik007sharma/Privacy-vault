@@ -16,6 +16,8 @@
     "@ffmpeg/ffmpeg": "^0.12.15",
     "@ffmpeg/util": "^0.12.2",
     "@serwist/next": "^9.6.0",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "browser-image-compression": "^2.0.2",
     "jszip": "^3.10.2",
     "lucide-react": "^1.89.0",
