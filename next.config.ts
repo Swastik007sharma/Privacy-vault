@@ -26,11 +26,6 @@ const buildRevision =
     .slice(0, 16);
 
 const PUBLIC_WORKER_ASSETS = [
-  { url: "/pdf.worker.min.mjs", file: "public/pdf.worker.min.mjs" },
-  {
-    url: "/browser-image-compression.js",
-    file: "public/browser-image-compression.js",
-  },
   { url: "/icons/icon-192x192.png", file: "public/icons/icon-192x192.png" },
   { url: "/icons/icon-512x512.png", file: "public/icons/icon-512x512.png" },
   {
@@ -39,23 +34,7 @@ const PUBLIC_WORKER_ASSETS = [
   },
 ] as const;
 
-const OFFLINE_ROUTES = [
-  "/",
-  "/~offline",
-  "/tools/merge-pdf",
-  "/tools/split-pdf",
-  "/tools/pdf-to-image",
-  "/tools/image-to-pdf",
-  "/tools/organize-pdf",
-  "/tools/compress-image",
-  "/tools/resize-image",
-  "/tools/crop-image",
-  "/tools/convert-image",
-  "/tools/trim-video",
-  "/tools/video-to-audio",
-  "/tools/mute-video",
-  "/tools/video-to-gif",
-] as const;
+const OFFLINE_ROUTES = ["/", "/~offline"] as const;
 
 const withSerwist = withSerwistInit({
   swSrc: "src/app/sw.ts",
@@ -63,6 +42,8 @@ const withSerwist = withSerwistInit({
   disable: process.env.NODE_ENV === "development",
   cacheOnNavigation: true,
   reloadOnOnline: false,
+  globPublicPatterns: ["icons/**/*", "!ffmpeg/**/*"],
+  exclude: [/\/ffmpeg\/.*/i, /^ffmpeg\//i],
   additionalPrecacheEntries: [
     ...PUBLIC_WORKER_ASSETS.map((asset) => ({
       url: asset.url,

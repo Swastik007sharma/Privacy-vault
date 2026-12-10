@@ -1,8 +1,8 @@
 /// <reference lib="webworker" />
 
 import { defaultCache } from "@serwist/next/worker";
-import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
-import { CacheFirst, ExpirationPlugin, Serwist } from "serwist";
+import type { PrecacheEntry, SerwistGlobalConfig, SerwistPlugin } from "serwist";
+import { CacheFirst, NetworkFirst, Serwist } from "serwist";
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -12,6 +12,23 @@ declare global {
 
 declare const self: ServiceWorkerGlobalScope;
 
+const OFFLINE_TOOLS_CACHE_NAME = "privacy-vault-offline-tools-v1";
+
+/**
+ * Prevents NetworkFirst from automatically caching unpinned `/tools/*` HTML pages
+ * while keeping pinned tools updated when online.
+ */
+const updatePinnedToolsOnlyPlugin: SerwistPlugin = {
+  cacheWillUpdate: async ({ request, response }) => {
+    if (!response || !response.ok) {
+      return null;
+    }
+    const cache = await caches.open(OFFLINE_TOOLS_CACHE_NAME);
+    const existing = await cache.match(request);
+    return existing ? response : null;
+  },
+};
+
 const serwist = new Serwist({
   precacheEntries: self.__SW_MANIFEST,
   skipWaiting: true,
@@ -19,16 +36,25 @@ const serwist = new Serwist({
   navigationPreload: true,
   runtimeCaching: [
     {
-      matcher: /\/ffmpeg\/.+/i,
+      matcher: ({ request, url: { pathname }, sameOrigin }) =>
+        sameOrigin &&
+        pathname.startsWith("/tools/") &&
+        request.headers.get("RSC") !== "1",
+      handler: new NetworkFirst({
+        cacheName: OFFLINE_TOOLS_CACHE_NAME,
+        networkTimeoutSeconds: 4,
+        plugins: [updatePinnedToolsOnlyPlugin],
+      }),
+    },
+    {
+      matcher: ({ url: { pathname }, sameOrigin }) =>
+        sameOrigin &&
+        (pathname.startsWith("/_next/static/") ||
+          pathname.startsWith("/ffmpeg/") ||
+          pathname === "/pdf.worker.min.mjs" ||
+          pathname === "/browser-image-compression.js"),
       handler: new CacheFirst({
-        cacheName: "ffmpeg-wasm-assets",
-        plugins: [
-          new ExpirationPlugin({
-            maxEntries: 8,
-            maxAgeSeconds: 30 * 24 * 60 * 60,
-            maxAgeFrom: "last-used",
-          }),
-        ],
+        cacheName: OFFLINE_TOOLS_CACHE_NAME,
       }),
     },
     ...defaultCache,
