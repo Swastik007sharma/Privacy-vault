@@ -101,7 +101,9 @@
     "zipping": "ZIP oluşturuluyor...",
     "startOver": "Baştan Başla",
     "preview": "Önizle",
-    "download": "İndir"
+    "download": "İndir",
+    "continueWith": "Şununla devam et:",
+    "selectOutput": "Devam edilecek dosyayı seçin"
   },
   "ToolPage": {
     "home": "Ana Sayfa",

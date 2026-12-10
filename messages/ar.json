@@ -101,7 +101,9 @@
     "zipping": "جاري إنشاء ZIP...",
     "startOver": "البدء من جديد",
     "preview": "معاينة",
-    "download": "تنزيل"
+    "download": "تنزيل",
+    "continueWith": "المتابعة باستخدام:",
+    "selectOutput": "اختر ملف المخرجات"
   },
   "ToolPage": {
     "home": "الرئيسية",

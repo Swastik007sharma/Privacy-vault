@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { UploadCloud, AlertCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { consumeChainedFile } from "@/lib/chaining/fileTransferStore";
 
 interface FileDropzoneProps {
   accept: string;
@@ -31,6 +32,7 @@ export function FileDropzone({
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const validateAndEmitRef = useRef<(files: FileList | File[]) => void>(() => {});
 
   const validateAndEmit = useCallback(
     (rawFiles: FileList | File[]) => {
@@ -98,6 +100,21 @@ export function FileDropzone({
     },
     [acceptedExtensions, maxFiles, multiple, onFilesSelected, t]
   );
+
+  useEffect(() => {
+    validateAndEmitRef.current = validateAndEmit;
+  }, [validateAndEmit]);
+
+  useEffect(() => {
+    if (disabled) return;
+    const timer = window.setTimeout(() => {
+      const chainedFile = consumeChainedFile();
+      if (chainedFile) {
+        validateAndEmitRef.current([chainedFile]);
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [disabled]);
 
   const handleDragEnter = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();

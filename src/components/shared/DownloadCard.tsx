@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   Archive,
+  ArrowRight,
   CheckCircle2,
   Download,
   Eye,
@@ -14,6 +15,13 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FilePreviewModal } from "@/components/shared/FilePreviewModal";
+import { ToolIcon } from "@/components/shared/ToolIcon";
+import { getToolBySlug } from "@/config/tools";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import {
+  getChainedToolSuggestions,
+  setChainedFile,
+} from "@/lib/chaining/fileTransferStore";
 import {
   createZipBlob,
   formatBytes,
@@ -36,11 +44,34 @@ export function DownloadCard({
   onReset,
 }: DownloadCardProps) {
   const t = useTranslations("DownloadCard");
+  const tTools = useTranslations("Tools");
+  const router = useRouter();
+  const pathname = usePathname();
   const resolvedSummaryTitle = summaryTitle ?? t("defaultSummary");
   const [isZipping, setIsZipping] = useState(false);
   const [previewTarget, setPreviewTarget] = useState<PreviewTarget | null>(null);
+  const [selectedChainId, setSelectedChainId] = useState<string | null>(null);
 
   if (results.length === 0) return null;
+
+  const activeChainItem =
+    results.find((item) => item.id === selectedChainId) ?? results[0];
+  const chainSuggestions = getChainedToolSuggestions(
+    activeChainItem.mimeType,
+    activeChainItem.fileName,
+    pathname
+  );
+
+  const handleChainTransfer = (targetRoute: string) => {
+    const file = new File([activeChainItem.blob], activeChainItem.fileName, {
+      type:
+        activeChainItem.mimeType ||
+        activeChainItem.blob.type ||
+        "application/octet-stream",
+    });
+    setChainedFile(file);
+    router.push(targetRoute);
+  };
 
   const totalOriginal = results.reduce(
     (sum, item) => sum + (item.originalSizeBytes ?? 0),
@@ -247,6 +278,51 @@ export function DownloadCard({
             );
           })}
         </ul>
+
+        {chainSuggestions.length > 0 ? (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200/80 bg-white/90 px-4 py-3 dark:border-emerald-900/50 dark:bg-slate-900/80">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                {t("continueWith")}
+              </span>
+              {results.length > 1 ? (
+                <select
+                  aria-label={t("selectOutput")}
+                  value={activeChainItem.id}
+                  onChange={(e) => setSelectedChainId(e.target.value)}
+                  className="max-w-[180px] truncate rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700 focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                >
+                  {results.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.fileName}
+                    </option>
+                  ))}
+                </select>
+              ) : null}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {chainSuggestions.map((suggestion) => {
+                const toolMeta = getToolBySlug(suggestion.slug);
+                return (
+                  <button
+                    key={suggestion.slug}
+                    type="button"
+                    onClick={() => handleChainTransfer(suggestion.route)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-sky-400 hover:bg-sky-50 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-sky-500 dark:hover:bg-sky-950/60 dark:hover:text-sky-300"
+                  >
+                    <ToolIcon name={toolMeta.icon} className="h-3.5 w-3.5" />
+                    <span>{tTools(`${suggestion.slug}.shortTitle`)}</span>
+                    <ArrowRight
+                      className="h-3 w-3 opacity-70 rtl:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
       </div>
 
       <FilePreviewModal

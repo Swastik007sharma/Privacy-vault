@@ -101,7 +101,9 @@
     "zipping": "Criando ZIP...",
     "startOver": "Recomeçar",
     "preview": "Visualizar",
-    "download": "Baixar"
+    "download": "Baixar",
+    "continueWith": "Continuar com:",
+    "selectOutput": "Selecionar arquivo de saída"
   },
   "ToolPage": {
     "home": "Início",

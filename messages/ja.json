@@ -101,7 +101,9 @@
     "zipping": "ZIP作成中...",
     "startOver": "やり直す",
     "preview": "プレビュー",
-    "download": "ダウンロード"
+    "download": "ダウンロード",
+    "continueWith": "次のツールへ:",
+    "selectOutput": "引き継ぐファイルを選択"
   },
   "ToolPage": {
     "home": "ホーム",

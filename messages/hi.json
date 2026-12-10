@@ -101,7 +101,9 @@
     "zipping": "ZIP बन रही है...",
     "startOver": "फिर से शुरू करें",
     "preview": "प्रीव्यू",
-    "download": "डाउनलोड"
+    "download": "डाउनलोड",
+    "continueWith": "आगे जारी रखें:",
+    "selectOutput": "आगे बढ़ने के लिए फ़ाइल चुनें"
   },
   "ToolPage": {
     "home": "होम",
