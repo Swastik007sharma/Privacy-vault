@@ -37,11 +37,17 @@ export function FileDropzone({
       const normalizedExts = acceptedExtensions.map((ext) =>
         ext.toLowerCase().replace(/^\./, "")
       );
+      const acceptAll =
+        normalizedExts.length === 0 || normalizedExts.includes("*");
 
       const validFiles: File[] = [];
       const rejectedNames: string[] = [];
 
       for (const file of list) {
+        if (acceptAll) {
+          validFiles.push(file);
+          continue;
+        }
         const nameExt = file.name.split(".").pop()?.toLowerCase() ?? "";
         const mimeMatch =
           (normalizedExts.includes("pdf") && file.type === "application/pdf") ||
