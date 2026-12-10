@@ -867,6 +867,140 @@ export const TOOLS: readonly ToolDefinition[] = [
     relatedSlugs: ["trim-video", "mute-video", "compress-image"],
   },
   {
+    slug: "compress-video",
+    route: "/tools/compress-video",
+    name: "Compress Video",
+    shortTitle: "Compress Video",
+    tagline:
+      "Shrink MP4, MOV, WebM, MKV, and AVI file sizes locally with H.264 presets and resolution scaling.",
+    category: "video",
+    icon: "minimize-2",
+    acceptedTypesLabel: "MP4, MOV, WebM, MKV, AVI",
+    seo: {
+      title: "Compress Video Offline — Reduce MP4 Size",
+      description:
+        "Shrink MP4, MOV, WebM, MKV, and AVI video files locally in your browser via FFmpeg WebAssembly. Pick quality presets, scale to 1080p/720p/480p, zero uploads.",
+      keywords: [
+        "compress video offline",
+        "reduce mp4 size locally",
+        "shrink video in browser",
+        "ffmpeg video compressor",
+      ],
+    },
+    steps: [
+      {
+        title: "Drop a video file locally",
+        description:
+          "Add any MP4, MOV, WebM, MKV, or AVI clip. Files stay on your device via browser memory and WORKERFS mounts.",
+      },
+      {
+        title: "Choose compression & resolution",
+        description:
+          "Pick Light (CRF 23), Balanced (CRF 28), or Maximum (CRF 33) compression and optionally downscale to 1080p, 720p, or 480p.",
+      },
+      {
+        title: "Compress, compare, and download",
+        description:
+          "Monitor live FFmpeg progress, review Before vs. After byte savings, preview the MP4 output, and save or chain to another tool.",
+      },
+    ],
+    benefits: [
+      "Three calibrated H.264 CRF presets (23, 28, 33) with AAC audio and +faststart web streaming.",
+      "Optional even-dimension scaling (1080p, 720p, 480p) shrinks 4K or HD clips dramatically.",
+      "100% private FFmpeg WebAssembly execution with zero file size paywalls or server uploads.",
+    ],
+    faqs: [
+      {
+        question: "How much smaller do compressed videos get?",
+        answer:
+          "Balanced (CRF 28) typically reduces file weight by 40% to 75%, while downscaling 1080p clips to 720p saves even more space.",
+      },
+      {
+        question: "Which video formats can I compress?",
+        answer:
+          "You can drop MP4, MOV, WebM, MKV, and AVI videos; outputs are encoded as universally playable H.264/AAC MP4.",
+      },
+      {
+        question: "Are my videos uploaded to compress them?",
+        answer:
+          "Never. All encoding runs inside your browser's local FFmpeg WebAssembly worker.",
+      },
+      {
+        question: "Which preset should I pick?",
+        answer:
+          "Choose Light (CRF 23) for minimal visual loss, Balanced (CRF 28) for everyday sharing, or Maximum (CRF 33) for messaging limits.",
+      },
+    ],
+    relatedSlugs: ["trim-video", "convert-video", "mute-video"],
+  },
+  {
+    slug: "convert-video",
+    route: "/tools/convert-video",
+    name: "Convert Video",
+    shortTitle: "Convert Video",
+    tagline:
+      "Convert videos between MP4, WebM, MOV, and MKV locally with custom quality and scaling.",
+    category: "video",
+    icon: "refresh-cw",
+    acceptedTypesLabel: "MP4, MOV, WebM, MKV, AVI",
+    seo: {
+      title: "Convert Video Format Offline (MP4, WebM)",
+      description:
+        "Convert MP4, MOV, WebM, MKV, and AVI videos locally in your browser using FFmpeg WebAssembly. Zero uploads, codec compatibility, and instant local download.",
+      keywords: [
+        "convert video offline",
+        "mp4 to webm browser",
+        "avi to mp4 converter",
+        "mkv to mp4 client side",
+      ],
+    },
+    steps: [
+      {
+        title: "Load your source video",
+        description:
+          "Drop an MP4, MOV, WebM, MKV, or AVI file. LocalVault detects its current container format automatically.",
+      },
+      {
+        title: "Select target container & quality",
+        description:
+          "Pick MP4, WebM, MOV, or MKV output along with High, Balanced, or Compact quality and optional 1080p/720p scaling.",
+      },
+      {
+        title: "Convert and save locally",
+        description:
+          "Track live WebAssembly transcoding progress, preview the converted video in-browser, and download immediately.",
+      },
+    ],
+    benefits: [
+      "Encodes standard H.264/AAC for MP4, MOV, and MKV plus VP8/Vorbis for open WebM compatibility.",
+      "Automatic container detection and clean audio/video muxing right inside your browser.",
+      "Zero server uploads, queues, or watermarks—works offline once cached.",
+    ],
+    faqs: [
+      {
+        question: "Which output video formats are supported?",
+        answer:
+          "You can convert any MP4, MOV, WebM, MKV, or AVI input into MP4, WebM, MOV, or MKV.",
+      },
+      {
+        question: "Why convert MOV or MKV files to MP4?",
+        answer:
+          "MP4 (H.264/AAC with +faststart) plays smoothly across nearly every phone, browser, messaging app, and TV.",
+      },
+      {
+        question: "Does WebM conversion work completely offline?",
+        answer:
+          "Yes. WebM encoding uses VP8 and Vorbis libraries compiled directly into the local FFmpeg WebAssembly core.",
+      },
+      {
+        question: "Are large videos uploaded to a cloud converter?",
+        answer:
+          "No. Zero bytes leave your device; transcoding executes locally inside your browser worker.",
+      },
+    ],
+    relatedSlugs: ["compress-video", "trim-video", "video-to-audio"],
+  },
+  {
     slug: "remove-exif",
     route: "/tools/remove-exif",
     name: "Remove EXIF Data",

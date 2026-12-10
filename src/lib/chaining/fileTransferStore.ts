@@ -72,10 +72,12 @@ export function getChainedToolSuggestions(
     ];
   } else if (
     lowerMime.startsWith("video/") ||
-    /\.(mp4|mov|webm|mkv|m4v)$/.test(lowerName)
+    /\.(mp4|mov|webm|mkv|m4v|avi)$/.test(lowerName)
   ) {
     candidates = [
       "trim-video",
+      "compress-video",
+      "convert-video",
       "video-to-gif",
       "mute-video",
       "video-to-audio",

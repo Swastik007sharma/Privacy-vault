@@ -14,6 +14,8 @@ export type ToolSlug =
   | "video-to-audio"
   | "mute-video"
   | "video-to-gif"
+  | "compress-video"
+  | "convert-video"
   | "remove-exif"
   | "redact-pdf"
   | "encrypt-file";
