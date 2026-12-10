@@ -105,7 +105,8 @@
     "preview": "Önizle",
     "download": "İndir",
     "continueWith": "Şununla devam et:",
-    "selectOutput": "Devam edilecek dosyayı seçin"
+    "selectOutput": "Devam edilecek dosyayı seçin",
+    "share": "Paylaş"
   },
   "ToolPage": {
     "home": "Ana Sayfa",
@@ -616,5 +617,10 @@
     "receivedFiles": "{count} dosya yerel olarak hazır",
     "clearSelection": "Temizle",
     "chooseTool": "Yerel araçla aç"
+  },
+  "PwaUpdate": {
+    "message": "Yeni sürüm mevcut",
+    "reload": "Yeniden yükle",
+    "dismiss": "Kapat"
   }
 }

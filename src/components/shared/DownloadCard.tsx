@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import {
   Archive,
   ArrowRight,
@@ -12,6 +12,7 @@ import {
   ImageIcon,
   Music,
   RotateCcw,
+  Share2,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FilePreviewModal } from "@/components/shared/FilePreviewModal";
@@ -37,6 +38,10 @@ interface DownloadCardProps {
   onReset?: () => void;
 }
 
+function emptySubscribe() {
+  return () => {};
+}
+
 export function DownloadCard({
   results,
   zipFileName = "localvault-files.zip",
@@ -51,6 +56,37 @@ export function DownloadCard({
   const [isZipping, setIsZipping] = useState(false);
   const [previewTarget, setPreviewTarget] = useState<PreviewTarget | null>(null);
   const [selectedChainId, setSelectedChainId] = useState<string | null>(null);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+
+  const shareableById = useMemo<Record<string, boolean>>(() => {
+    if (
+      !mounted ||
+      typeof navigator === "undefined" ||
+      typeof navigator.share !== "function" ||
+      typeof navigator.canShare !== "function"
+    ) {
+      return {};
+    }
+
+    const next: Record<string, boolean> = {};
+    for (const item of results) {
+      try {
+        const outputFile = new File([item.blob], item.fileName, {
+          type:
+            item.mimeType || item.blob.type || "application/octet-stream",
+          lastModified: 0,
+        });
+        next[item.id] = navigator.canShare({ files: [outputFile] });
+      } catch {
+        next[item.id] = false;
+      }
+    }
+    return next;
+  }, [mounted, results]);
 
   if (results.length === 0) return null;
 
@@ -71,6 +107,27 @@ export function DownloadCard({
     });
     setChainedFile(file);
     router.push(targetRoute);
+  };
+
+  const handleNativeShare = async (item: ProcessedFileResult) => {
+    if (typeof navigator === "undefined" || typeof navigator.share !== "function") {
+      return;
+    }
+
+    const outputFile = new File([item.blob], item.fileName, {
+      type: item.mimeType || item.blob.type || "application/octet-stream",
+    });
+
+    try {
+      await navigator.share({
+        files: [outputFile],
+        title: outputFile.name,
+      });
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        return;
+      }
+    }
   };
 
   const totalOriginal = results.reduce(
@@ -273,6 +330,18 @@ export function DownloadCard({
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     {t("download")}
                   </button>
+
+                  {shareableById[item.id] ? (
+                    <button
+                      type="button"
+                      onClick={() => void handleNativeShare(item)}
+                      aria-label={`${t("share")} ${item.fileName}`}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                    >
+                      <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      {t("share")}
+                    </button>
+                  ) : null}
                 </div>
               </li>
             );

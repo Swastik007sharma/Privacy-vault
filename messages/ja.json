@@ -105,7 +105,8 @@
     "preview": "プレビュー",
     "download": "ダウンロード",
     "continueWith": "次のツールへ:",
-    "selectOutput": "引き継ぐファイルを選択"
+    "selectOutput": "引き継ぐファイルを選択",
+    "share": "共有"
   },
   "ToolPage": {
     "home": "ホーム",
@@ -616,5 +617,10 @@
     "receivedFiles": "{count} 件のファイルをローカルで準備完了",
     "clearSelection": "クリア",
     "chooseTool": "ローカルツールで開く"
+  },
+  "PwaUpdate": {
+    "message": "新しいバージョンがあります",
+    "reload": "再読み込み",
+    "dismiss": "閉じる"
   }
 }

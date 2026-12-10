@@ -10,6 +10,7 @@ import {
 } from "next-intl/server";
 import { Footer } from "@/components/shared/Footer";
 import { Navbar } from "@/components/shared/Navbar";
+import { PwaUpdateToast } from "@/components/shared/PwaUpdateToast";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import { SITE_NAME, SITE_URL } from "@/config/tools";
 import { LOCALE_METADATA, routing, type AppLocale } from "@/i18n/routing";
@@ -106,6 +107,7 @@ export default async function LocaleLayout({
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
+            <PwaUpdateToast />
           </ThemeProvider>
         </NextIntlClientProvider>
         <Analytics />

@@ -105,7 +105,8 @@
     "preview": "Aperçu",
     "download": "Télécharger",
     "continueWith": "Continuer avec :",
-    "selectOutput": "Sélectionner le fichier de sortie"
+    "selectOutput": "Sélectionner le fichier de sortie",
+    "share": "Partager"
   },
   "ToolPage": {
     "home": "Accueil",
@@ -616,5 +617,10 @@
     "receivedFiles": "{count} fichier(s) prêt(s) localement",
     "clearSelection": "Effacer",
     "chooseTool": "Ouvrir avec un outil local"
+  },
+  "PwaUpdate": {
+    "message": "Nouvelle version disponible",
+    "reload": "Recharger",
+    "dismiss": "Ignorer"
   }
 }

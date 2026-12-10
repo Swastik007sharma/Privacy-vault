@@ -105,7 +105,8 @@
     "preview": "معاينة",
     "download": "تنزيل",
     "continueWith": "المتابعة باستخدام:",
-    "selectOutput": "اختر ملف المخرجات"
+    "selectOutput": "اختر ملف المخرجات",
+    "share": "مشاركة"
   },
   "ToolPage": {
     "home": "الرئيسية",
@@ -616,5 +617,10 @@
     "receivedFiles": "{count} ملف(ات) جاهزة محلياً",
     "clearSelection": "مسح",
     "chooseTool": "فتح بأداة محلية"
+  },
+  "PwaUpdate": {
+    "message": "يتوفر إصدار جديد",
+    "reload": "إعادة التحميل",
+    "dismiss": "إغلاق"
   }
 }

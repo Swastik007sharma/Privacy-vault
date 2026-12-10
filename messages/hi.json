@@ -105,7 +105,8 @@
     "preview": "प्रीव्यू",
     "download": "डाउनलोड",
     "continueWith": "आगे जारी रखें:",
-    "selectOutput": "आगे बढ़ने के लिए फ़ाइल चुनें"
+    "selectOutput": "आगे बढ़ने के लिए फ़ाइल चुनें",
+    "share": "शेयर करें"
   },
   "ToolPage": {
     "home": "होम",
@@ -616,5 +617,10 @@
     "receivedFiles": "{count} फ़ाइल(ें) स्थानीय रूप से तैयार",
     "clearSelection": "साफ़ करें",
     "chooseTool": "स्थानीय टूल में खोलें"
+  },
+  "PwaUpdate": {
+    "message": "नया संस्करण उपलब्ध है",
+    "reload": "रीलोड करें",
+    "dismiss": "बंद करें"
   }
 }
