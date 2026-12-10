@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { OfflineToggleButton } from "@/components/shared/OfflineToggleButton";
 import { PrivacyBadge } from "@/components/shared/PrivacyBadge";
 import { ToolIcon } from "@/components/shared/ToolIcon";
 import type { ToolDefinition } from "@/types/tools";
@@ -65,7 +66,8 @@ export function ToolPageShell({ tool, children }: ToolPageShellProps) {
             </p>
           </div>
         </div>
-        <div className="shrink-0">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <OfflineToggleButton slug={tool.slug} variant="header" />
           <PrivacyBadge />
         </div>
       </header>

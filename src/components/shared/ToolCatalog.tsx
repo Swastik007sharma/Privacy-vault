@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowRight, Search } from "lucide-react";
+import { OfflineToggleButton } from "@/components/shared/OfflineToggleButton";
 import { ToolIcon } from "@/components/shared/ToolIcon";
 import type { ToolCategory, ToolDefinition } from "@/types/tools";
 
@@ -180,12 +181,9 @@ function ToolCard({ tool }: { tool: ToolDefinition }) {
         : "bg-sky-50 text-sky-600 dark:bg-sky-950/70 dark:text-sky-400";
 
   return (
-    <Link
-      href={tool.route}
-      className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-500/60"
-    >
+    <div className="group relative flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all focus-within:ring-2 focus-within:ring-sky-500 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-500/60">
       <div>
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-4 flex items-center justify-between gap-2">
           <span
             className={`flex h-11 w-11 items-center justify-center rounded-xl ${iconStyle}`}
           >
@@ -197,20 +195,30 @@ function ToolCard({ tool }: { tool: ToolDefinition }) {
         </div>
 
         <h3 className="text-base font-semibold text-slate-900 group-hover:text-sky-700 dark:text-white dark:group-hover:text-sky-400">
-          {tool.name}
+          <Link
+            href={tool.route}
+            className="after:absolute after:inset-0 focus:outline-none"
+          >
+            {tool.name}
+          </Link>
         </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           {tool.tagline}
         </p>
       </div>
 
-      <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-sky-700 dark:text-sky-400">
-        Open tool
-        <ArrowRight
-          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-          aria-hidden="true"
-        />
-      </span>
-    </Link>
+      <div className="mt-4 flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 dark:text-sky-400">
+          Open tool
+          <ArrowRight
+            className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </span>
+        <div className="relative z-10">
+          <OfflineToggleButton slug={tool.slug} variant="pill" />
+        </div>
+      </div>
+    </div>
   );
 }
