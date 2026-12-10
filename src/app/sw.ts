@@ -12,7 +12,7 @@ declare global {
 
 declare const self: ServiceWorkerGlobalScope;
 
-const OFFLINE_TOOLS_CACHE_NAME = "privacy-vault-offline-tools-v1";
+const OFFLINE_TOOLS_CACHE_NAME = "localvault-offline-tools-v1";
 
 /**
  * Prevents NetworkFirst from automatically caching unpinned `/tools/*` HTML pages

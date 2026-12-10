@@ -1,7 +1,7 @@
 import { getToolBySlug, getToolsByCategory, TOOLS } from "@/config/tools";
 import type { ToolCategory, ToolSlug } from "@/types/tools";
 
-export const OFFLINE_CACHE_NAME = "privacy-vault-offline-tools-v1";
+export const OFFLINE_CACHE_NAME = "localvault-offline-tools-v1";
 export const OFFLINE_STORAGE_KEY = "localvault:offline-tools:v1";
 
 const OFFLINE_EVENT_NAME = "localvault-offline-tools-changed";
@@ -41,7 +41,7 @@ export function isOfflineStorageSupported(): boolean {
 
 export function getEngineAssetsForSlug(slug: ToolSlug): readonly string[] {
   const tool = getToolBySlug(slug);
-  if (tool.category === "pdf") {
+  if (tool.category === "pdf" || slug === "redact-pdf") {
     return PDF_ENGINE_ASSETS;
   }
   if (tool.category === "video") {
@@ -241,7 +241,7 @@ async function cacheAssetIfMissing(
 
 /**
  * Saves a tool's route HTML, extracted Next.js static chunks, and local engine
- * worker/WASM files into Cache Storage (`privacy-vault-offline-tools-v1`).
+ * worker/WASM files into Cache Storage (`localvault-offline-tools-v1`).
  */
 export async function enableToolOffline(
   slug: ToolSlug,
