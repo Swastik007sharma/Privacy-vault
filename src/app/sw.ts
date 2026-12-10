@@ -38,7 +38,7 @@ const serwist = new Serwist({
     {
       matcher: ({ request, url: { pathname }, sameOrigin }) =>
         sameOrigin &&
-        pathname.startsWith("/tools/") &&
+        /^\/(?:(?:hi|es|de|fr|ja|ko|ar|tr|pt)\/)?tools\//.test(pathname) &&
         request.headers.get("RSC") !== "1",
       handler: new NetworkFirst({
         cacheName: OFFLINE_TOOLS_CACHE_NAME,

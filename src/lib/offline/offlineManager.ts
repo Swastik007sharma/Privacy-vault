@@ -1,4 +1,6 @@
 import { getToolBySlug, getToolsByCategory, TOOLS } from "@/config/tools";
+import { LOCALES, routing, type AppLocale } from "@/i18n/routing";
+import { getLocalizedPath } from "@/lib/seo/metadata";
 import type { ToolCategory, ToolSlug } from "@/types/tools";
 
 export const OFFLINE_CACHE_NAME = "localvault-offline-tools-v1";
@@ -245,13 +247,14 @@ async function cacheAssetIfMissing(
  */
 export async function enableToolOffline(
   slug: ToolSlug,
-  onProgress?: (pct: number) => void
+  onProgress?: (pct: number) => void,
+  locale: AppLocale = routing.defaultLocale
 ): Promise<void> {
   if (!isOfflineStorageSupported()) {
     throw new Error("Cache Storage is not supported in this browser.");
   }
 
-  const routeUrl = `/tools/${slug}`;
+  const routeUrl = getLocalizedPath(locale, `/tools/${slug}`);
   const cache = await window.caches.open(OFFLINE_CACHE_NAME);
 
   onProgress?.(5);
@@ -300,11 +303,12 @@ export async function enableToolOffline(
 
   const state = readPersistedState();
   const nextSlugs = Array.from(new Set([...state.enabledSlugs, slug]));
+  const existingAssets = state.toolAssets[slug] ?? [];
   writePersistedState({
     enabledSlugs: nextSlugs,
     toolAssets: {
       ...state.toolAssets,
-      [slug]: [routeUrl, ...allAssets],
+      [slug]: Array.from(new Set([...existingAssets, routeUrl, ...allAssets])),
     },
   });
 
@@ -320,9 +324,11 @@ export async function disableToolOffline(slug: ToolSlug): Promise<void> {
   }
 
   const state = readPersistedState();
-  const routeUrl = `/tools/${slug}`;
+  const allLocalizedRoutes = LOCALES.map((loc) =>
+    getLocalizedPath(loc, `/tools/${slug}`)
+  );
   const assetsForRemovedSlug = new Set<string>([
-    routeUrl,
+    ...allLocalizedRoutes,
     ...(state.toolAssets[slug] ?? []),
     ...getEngineAssetsForSlug(slug),
   ]);
@@ -340,7 +346,9 @@ export async function disableToolOffline(slug: ToolSlug): Promise<void> {
   }
 
   const cache = await window.caches.open(OFFLINE_CACHE_NAME);
-  await cache.delete(routeUrl);
+  for (const route of allLocalizedRoutes) {
+    await cache.delete(route);
+  }
   for (const assetUrl of assetsForRemovedSlug) {
     if (!retainedAssets.has(assetUrl)) {
       await cache.delete(assetUrl);
@@ -358,18 +366,23 @@ export async function disableToolOffline(slug: ToolSlug): Promise<void> {
 
 export async function enableCategoryOffline(
   category: ToolCategory,
-  onProgress?: (pct: number) => void
+  onProgress?: (pct: number) => void,
+  locale: AppLocale = routing.defaultLocale
 ): Promise<void> {
   const categoryTools = getToolsByCategory(category);
   if (categoryTools.length === 0) return;
 
   for (let i = 0; i < categoryTools.length; i += 1) {
     const tool = categoryTools[i];
-    await enableToolOffline(tool.slug, (toolPct) => {
-      const base = (i / categoryTools.length) * 100;
-      const slice = (toolPct / 100) * (100 / categoryTools.length);
-      onProgress?.(Math.min(100, Math.round(base + slice)));
-    });
+    await enableToolOffline(
+      tool.slug,
+      (toolPct) => {
+        const base = (i / categoryTools.length) * 100;
+        const slice = (toolPct / 100) * (100 / categoryTools.length);
+        onProgress?.(Math.min(100, Math.round(base + slice)));
+      },
+      locale
+    );
   }
   onProgress?.(100);
 }

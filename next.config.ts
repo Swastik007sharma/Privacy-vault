@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import withSerwistInit from "@serwist/next";
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 
 function fileMd5(relativePath: string): string {
   const fullPath = resolve(process.cwd(), relativePath);
@@ -123,4 +124,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withSerwist(nextConfig);
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
+export default withSerwist(withNextIntl(nextConfig));
