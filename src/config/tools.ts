@@ -3,7 +3,7 @@ import type { ToolCategory, ToolDefinition, ToolSlug } from "@/types/tools";
 export const SITE_NAME = "LocalVault";
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-  "https://localvault.app";
+  "https://local-vault.kitsaws.me";
 
 export const TOOLS: readonly ToolDefinition[] = [
   {
@@ -865,6 +865,207 @@ export const TOOLS: readonly ToolDefinition[] = [
       },
     ],
     relatedSlugs: ["trim-video", "mute-video", "compress-image"],
+  },
+  {
+    slug: "remove-exif",
+    route: "/tools/remove-exif",
+    name: "Remove EXIF Data",
+    shortTitle: "Remove EXIF",
+    tagline:
+      "Inspect and permanently strip hidden GPS coordinates, camera model, and EXIF metadata from photos.",
+    category: "privacy",
+    icon: "shield-off",
+    acceptedTypesLabel: "JPG, PNG, WebP",
+    seo: {
+      title: "Remove EXIF & GPS Metadata Offline",
+      description:
+        "Inspect and strip hidden EXIF, GPS location, camera model, XMP, and IPTC tags from JPG, PNG, and WebP images locally in your browser with zero uploads.",
+      keywords: [
+        "remove exif data offline",
+        "strip gps metadata from photo",
+        "exif cleaner client side",
+        "remove image metadata private",
+      ],
+    },
+    steps: [
+      {
+        title: "Inspect hidden photo metadata",
+        description:
+          "Drop JPG, PNG, or WebP photos to inspect camera make/model, capture date, software, and embedded GPS coordinates locally.",
+      },
+      {
+        title: "Scrub EXIF, XMP & IPTC tags",
+        description:
+          "Click Strip Metadata to remove APP1/APP13 metadata segments losslessly (or cleanly bake EXIF orientation via Canvas).",
+      },
+      {
+        title: "Verify & download clean photos",
+        description:
+          "Review the post-scrub check confirming zero residual metadata tags remain, preview Before vs. After, and save safely.",
+      },
+    ],
+    benefits: [
+      "Lossless binary segment stripping keeps JPG/PNG/WebP pixels untouched when no orientation rotation is needed.",
+      "Displays detected camera model, software, capture timestamp, and GPS coordinates before cleaning.",
+      "Automatic post-strip verification ensures zero hidden EXIF, XMP, or GPS segments remain.",
+    ],
+    faqs: [
+      {
+        question: "What sensitive data is hidden inside photos?",
+        answer:
+          "Smartphones and cameras frequently embed exact GPS latitude/longitude coordinates, device make and model, capture timestamps, and editing software inside EXIF and XMP headers.",
+      },
+      {
+        question: "Does stripping EXIF metadata reduce photo quality?",
+        answer:
+          "When orientation baking isn't required, LocalVault strips only metadata segments at the binary container level, preserving 100% original image quality.",
+      },
+      {
+        question: "What happens if my photo has an EXIF rotation tag?",
+        answer:
+          "If a phone photo relies on an EXIF Orientation tag (such as 90 or 270 degrees), LocalVault automatically bakes the upright orientation onto a clean Canvas so it doesn't rotate sideways.",
+      },
+      {
+        question: "Are my private photos ever sent to a server?",
+        answer:
+          "No. Metadata parsing, stripping, and verification run entirely inside browser memory.",
+      },
+    ],
+    relatedSlugs: ["compress-image", "convert-image", "redact-pdf"],
+  },
+  {
+    slug: "redact-pdf",
+    route: "/tools/redact-pdf",
+    name: "Redact PDF",
+    shortTitle: "Redact PDF",
+    tagline:
+      "Black out sensitive text and permanently flatten redacted PDF pages so nothing stays selectable underneath.",
+    category: "privacy",
+    icon: "eye-off",
+    acceptedTypesLabel: "PDF (.pdf)",
+    seo: {
+      title: "Redact PDF Permanently Offline — Free",
+      description:
+        "Draw blackout boxes over sensitive PDF details and rasterize redacted pages locally in your browser so underlying text is permanently destroyed.",
+      keywords: [
+        "redact pdf offline",
+        "permanent pdf redaction browser",
+        "black out pdf text client side",
+        "flatten redacted pdf private",
+      ],
+    },
+    steps: [
+      {
+        title: "Open your PDF locally",
+        description:
+          "Drop a confidential PDF to render crisp page previews inside your browser using a local PDF.js worker.",
+      },
+      {
+        title: "Draw permanent blackout boxes",
+        description:
+          "Click and drag over sensitive names, numbers, or signatures on any page, with per-page Undo and Clear controls.",
+      },
+      {
+        title: "Flatten & export securely",
+        description:
+          "Modified pages are rasterized onto a high-DPI Canvas with solid black rectangles burned in, destroying all hidden text underneath.",
+      },
+    ],
+    benefits: [
+      "True rasterized redaction—burns solid blackouts into flattened page images so text cannot be copied or unmasked.",
+      "Optional full-document flattening mode removes selectable text across untouched pages too.",
+      "Zero cloud upload risk for legal contracts, tax filings, IDs, and medical records.",
+    ],
+    faqs: [
+      {
+        question: "Why is rasterizing redacted pages important?",
+        answer:
+          "Simply drawing a black rectangle on top of a PDF leaves the original text layer intact underneath. Rasterizing onto Canvas replaces the page with flat pixels so hidden text is permanently gone.",
+      },
+      {
+        question: "Can someone remove the black boxes in another PDF editor?",
+        answer:
+          "No. On every redacted page, the black boxes are merged directly into a flat PNG image before rebuilding the PDF.",
+      },
+      {
+        question: "Are untouched pages kept sharp?",
+        answer:
+          "Yes, by default unmodified pages are copied losslessly unless you check the option to flatten every page in the document.",
+      },
+      {
+        question: "Is there any limit on confidential pages?",
+        answer:
+          "Everything runs offline inside your browser's memory with zero page limits or server logs.",
+      },
+    ],
+    relatedSlugs: ["organize-pdf", "merge-pdf", "encrypt-file"],
+  },
+  {
+    slug: "encrypt-file",
+    route: "/tools/encrypt-file",
+    name: "Encrypt & Decrypt File",
+    shortTitle: "Encrypt File",
+    tagline:
+      "Lock any file with Web Crypto AES-256-GCM encryption and a passphrase locally in your browser.",
+    category: "privacy",
+    icon: "key-round",
+    acceptedTypesLabel: "Any File / .vault",
+    seo: {
+      title: "Encrypt Files with AES-256 Offline",
+      description:
+        "Password-protect any file using native Web Crypto PBKDF2 + AES-256-GCM encryption directly in your browser. Zero uploads, tamper detection, and .vault export.",
+      keywords: [
+        "encrypt file aes-256 browser",
+        "password protect file offline",
+        "client side file encryption",
+        "web crypto aes gcm file encryptor",
+      ],
+    },
+    steps: [
+      {
+        title: "Choose Encrypt or Decrypt",
+        description:
+          "Drop any document, photo, or archive to lock into a .vault/.enc package, or drop an encrypted package to restore.",
+      },
+      {
+        title: "Enter your passphrase",
+        description:
+          "LocalVault derives a 256-bit key locally using PBKDF2 (SHA-256, 310,000 iterations) and a fresh random salt & IV.",
+      },
+      {
+        title: "Download encrypted or restored file",
+        description:
+          "Save your authenticated AES-256-GCM .vault file or verify the password and download your restored original file.",
+      },
+    ],
+    benefits: [
+      "Powered by native browser Web Crypto (window.crypto.subtle) with zero third-party crypto bundles.",
+      "Original filename and MIME type are encrypted inside the AES-256-GCM payload with AAD header authentication.",
+      "Tamper-evident decryption immediately flags wrong passphrases or modified bytes.",
+    ],
+    faqs: [
+      {
+        question: "Which encryption standard does LocalVault use?",
+        answer:
+          "Files are encrypted using AES-256-GCM with keys derived from your password via PBKDF2-HMAC-SHA256 (310,000 iterations), a random 16-byte salt, and a 12-byte IV.",
+      },
+      {
+        question: "Can LocalVault recover my file if I forget the password?",
+        answer:
+          "No. Because zero keys or passphrases ever leave your browser, lost passwords cannot be recovered.",
+      },
+      {
+        question: "Is the original filename hidden inside the encrypted file?",
+        answer:
+          "Yes. Both the original filename and MIME type are encrypted alongside the file contents and authenticated with AES-GCM.",
+      },
+      {
+        question: "What file types can I encrypt?",
+        answer:
+          "You can encrypt any file type—PDFs, photos, spreadsheets, ZIP archives, or private keys.",
+      },
+    ],
+    relatedSlugs: ["redact-pdf", "remove-exif", "merge-pdf"],
   },
 ] as const;
 

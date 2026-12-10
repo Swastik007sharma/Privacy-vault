@@ -1,4 +1,4 @@
-export type ToolCategory = "pdf" | "image" | "video";
+export type ToolCategory = "pdf" | "image" | "video" | "privacy";
 
 export type ToolSlug =
   | "merge-pdf"
@@ -13,7 +13,10 @@ export type ToolSlug =
   | "trim-video"
   | "video-to-audio"
   | "mute-video"
-  | "video-to-gif";
+  | "video-to-gif"
+  | "remove-exif"
+  | "redact-pdf"
+  | "encrypt-file";
 
 export type ToolIconName =
   | "combine"
@@ -28,7 +31,10 @@ export type ToolIconName =
   | "clapperboard"
   | "audio-lines"
   | "volume-x"
-  | "film";
+  | "film"
+  | "shield-off"
+  | "eye-off"
+  | "key-round";
 
 export interface ToolStep {
   title: string;

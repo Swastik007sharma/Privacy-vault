@@ -50,6 +50,11 @@ const CATEGORY_CARDS: ReadonlyArray<{
     title: "Video Engine (~31 MB)",
     subtitle: "Video routes + self-hosted FFmpeg.wasm core",
   },
+  {
+    category: "privacy",
+    title: "Privacy Tools",
+    subtitle: "EXIF scrub, PDF redactor & AES-256 encryption",
+  },
 ];
 
 export function OfflineManagerModal({
@@ -241,7 +246,7 @@ export function OfflineManagerModal({
               Quick Suite Toggles
             </h3>
 
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2">
               {CATEGORY_CARDS.map((card) => {
                 const catTools = getToolsByCategory(card.category);
                 const enabledCount = catTools.filter((t) =>

@@ -3,14 +3,17 @@ import {
   Clapperboard,
   Combine,
   Crop,
+  EyeOff,
   FileImage,
   Film,
   ImagePlus,
+  KeyRound,
   Layers,
   Maximize2,
   Minimize2,
   RefreshCw,
   Scissors,
+  ShieldOff,
   VolumeX,
 } from "lucide-react";
 import type { ToolIconName } from "@/types/tools";
@@ -48,5 +51,11 @@ export function ToolIcon({ name, className = "h-5 w-5" }: ToolIconProps) {
       return <VolumeX className={className} aria-hidden="true" />;
     case "film":
       return <Film className={className} aria-hidden="true" />;
+    case "shield-off":
+      return <ShieldOff className={className} aria-hidden="true" />;
+    case "eye-off":
+      return <EyeOff className={className} aria-hidden="true" />;
+    case "key-round":
+      return <KeyRound className={className} aria-hidden="true" />;
   }
 }

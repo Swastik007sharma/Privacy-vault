@@ -43,6 +43,12 @@ export function Navbar() {
           >
             Video Tools
           </Link>
+          <Link
+            href="/#privacy-tools"
+            className="shrink-0 whitespace-nowrap transition-colors hover:text-slate-900 dark:hover:text-white"
+          >
+            Privacy Tools
+          </Link>
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">

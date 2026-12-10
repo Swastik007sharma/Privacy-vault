@@ -36,6 +36,7 @@ export function ToolCatalog({ tools }: ToolCatalogProps) {
   const pdfTools = filteredTools.filter((t) => t.category === "pdf");
   const imageTools = filteredTools.filter((t) => t.category === "image");
   const videoTools = filteredTools.filter((t) => t.category === "video");
+  const privacyTools = filteredTools.filter((t) => t.category === "privacy");
 
   return (
     <div className="space-y-10">
@@ -66,6 +67,7 @@ export function ToolCatalog({ tools }: ToolCatalogProps) {
               { id: "pdf", label: "PDF Tools" },
               { id: "image", label: "Image Tools" },
               { id: "video", label: "Video Tools" },
+              { id: "privacy", label: "Privacy Tools" },
             ] as const
           ).map((tab) => (
             <button
@@ -168,6 +170,29 @@ export function ToolCatalog({ tools }: ToolCatalogProps) {
           </div>
         </section>
       ) : null}
+
+      {privacyTools.length > 0 ? (
+        <section id="privacy-tools" aria-labelledby="privacy-tools-heading">
+          <div className="mb-4 flex items-center justify-between">
+            <h2
+              id="privacy-tools-heading"
+              className="text-xl font-bold tracking-tight text-slate-900 dark:text-white"
+            >
+              Privacy &amp; Security Tools
+            </h2>
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              {privacyTools.length} offline tool
+              {privacyTools.length > 1 ? "s" : ""}
+            </span>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {privacyTools.map((tool) => (
+              <ToolCard key={tool.slug} tool={tool} />
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }
@@ -178,7 +203,9 @@ function ToolCard({ tool }: { tool: ToolDefinition }) {
       ? "bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400"
       : tool.category === "video"
         ? "bg-violet-50 text-violet-600 dark:bg-violet-950/70 dark:text-violet-400"
-        : "bg-sky-50 text-sky-600 dark:bg-sky-950/70 dark:text-sky-400";
+        : tool.category === "privacy"
+          ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400"
+          : "bg-sky-50 text-sky-600 dark:bg-sky-950/70 dark:text-sky-400";
 
   return (
     <div className="group relative flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all focus-within:ring-2 focus-within:ring-sky-500 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-500/60">
