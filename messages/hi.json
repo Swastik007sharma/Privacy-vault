@@ -603,5 +603,18 @@
     "convertingButton": "{format} में बदल रहा है... {progress}%",
     "convertSummary": "कन्वर्टेड वीडियो तैयार है",
     "convertError": "वीडियो कन्वर्ट करने में विफल।"
+  },
+  "ShareTarget": {
+    "pageTitle": "साझा फ़ाइल खोलें",
+    "pageDescription": "Web Share Target या OS File Handler से प्राप्त फ़ाइलों के लिए एक स्थानीय LocalVault टूल चुनें।",
+    "heading": "अपनी फ़ाइल के लिए टूल चुनें",
+    "subtitle": "आपकी फ़ाइल बिना किसी सर्वर अपलोड के स्थानीय ब्राउज़र स्टोरेज में प्राप्त हुई।",
+    "loadingIncoming": "स्थानीय फ़ाइल पढ़ी जा रही है...",
+    "emptyTitle": "कोई साझा फ़ाइल नहीं मिली",
+    "emptyDesc": "अपने OS शेयर शीट या फ़ाइल मैनेजर से कोई PDF, इमेज, वीडियो या .vault फ़ाइल LocalVault में भेजें, या नीचे से फ़ाइल चुनें।",
+    "pickManually": "टूल में खोलने के लिए फ़ाइल चुनें",
+    "receivedFiles": "{count} फ़ाइल(ें) स्थानीय रूप से तैयार",
+    "clearSelection": "साफ़ करें",
+    "chooseTool": "स्थानीय टूल में खोलें"
   }
 }

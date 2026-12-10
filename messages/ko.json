@@ -603,5 +603,18 @@
     "convertingButton": "{format} 변환 중... {progress}%",
     "convertSummary": "변환된 동영상 준비 완료",
     "convertError": "동영상 변환에 실패했습니다."
+  },
+  "ShareTarget": {
+    "pageTitle": "공유된 파일 열기",
+    "pageDescription": "공유 시트나 OS 파일 탐색기에서 받은 파일을 열 LocalVault 도구를 선택하세요.",
+    "heading": "파일을 처리할 도구 선택",
+    "subtitle": "파일이 서버 업로드 없이 브라우저 로컬 저장소로 안전하게 전달되었습니다.",
+    "loadingIncoming": "로컬 수신 파일 읽는 중...",
+    "emptyTitle": "수신된 공유 파일이 없습니다",
+    "emptyDesc": "OS 공유 메뉴나 파일 관리자에서 PDF, 이미지, 동영상 또는 .vault 파일을 LocalVault로 보내거나 아래에서 직접 선택하세요.",
+    "pickManually": "도구로 전달할 파일 선택",
+    "receivedFiles": "{count}개 파일 로컬 준비 완료",
+    "clearSelection": "비우기",
+    "chooseTool": "로컬 도구로 열기"
   }
 }

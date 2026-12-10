@@ -35,7 +35,7 @@ const PUBLIC_WORKER_ASSETS = [
   },
 ] as const;
 
-const OFFLINE_ROUTES = ["/", "/~offline"] as const;
+const OFFLINE_ROUTES = ["/", "/~offline", "/share-target"] as const;
 
 const withSerwist = withSerwistInit({
   swSrc: "src/app/sw.ts",

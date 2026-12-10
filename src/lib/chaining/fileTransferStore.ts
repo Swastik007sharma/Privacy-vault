@@ -1,27 +1,43 @@
 import { getToolBySlug } from "@/config/tools";
 import type { ToolSlug } from "@/types/tools";
 
-let pendingChainedFile: File | null = null;
+let pendingChainedFiles: File[] = [];
 
 /**
- * Stores a processed File in browser memory for instant tool-to-tool handoff
- * without touching disk, IndexedDB, localStorage, or network.
+ * Stores a single processed File in browser memory for instant tool-to-tool
+ * handoff without touching disk, IndexedDB, localStorage, or network.
  */
 export function setChainedFile(file: File): void {
-  pendingChainedFile = file;
+  pendingChainedFiles = [file];
 }
 
 /**
- * Reads and clears the pending chained File from the in-memory handoff store.
+ * Stores multiple incoming Files in browser memory for immediate batch handoff
+ * (used by Web Share Target and OS File Handlers).
+ */
+export function setChainedFiles(files: File[]): void {
+  pendingChainedFiles = files.filter((f) => f instanceof File);
+}
+
+/**
+ * Reads and clears the first pending chained File from the in-memory handoff store.
  */
 export function consumeChainedFile(): File | null {
-  const file = pendingChainedFile;
-  pendingChainedFile = null;
-  return file;
+  const files = consumeChainedFiles();
+  return files[0] ?? null;
+}
+
+/**
+ * Reads and clears all pending chained Files from the in-memory handoff store.
+ */
+export function consumeChainedFiles(): File[] {
+  const files = pendingChainedFiles;
+  pendingChainedFiles = [];
+  return files;
 }
 
 export function clearChainedFile(): void {
-  pendingChainedFile = null;
+  pendingChainedFiles = [];
 }
 
 export interface ChainedToolSuggestion {

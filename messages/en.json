@@ -603,5 +603,18 @@
     "convertingButton": "Converting to {format}... {progress}%",
     "convertSummary": "Converted video ready",
     "convertError": "Failed to convert video."
+  },
+  "ShareTarget": {
+    "pageTitle": "Open Shared File",
+    "pageDescription": "Pick a local LocalVault tool to open files received via Web Share Target or OS File Handler.",
+    "heading": "Choose a Tool for Your File",
+    "subtitle": "Your file was received locally inside browser storage with zero server uploads.",
+    "loadingIncoming": "Reading incoming local file...",
+    "emptyTitle": "No incoming shared files detected",
+    "emptyDesc": "Share any PDF, image, video, or .vault file to LocalVault from your OS share sheet or file manager, or select a file manually below.",
+    "pickManually": "Select a file to route to a tool",
+    "receivedFiles": "{count} file(s) ready locally",
+    "clearSelection": "Clear",
+    "chooseTool": "Open with a local tool"
   }
 }

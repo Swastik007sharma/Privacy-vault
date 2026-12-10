@@ -603,5 +603,18 @@
     "convertingButton": "{format} biçimine dönüştürülüyor... %{progress}",
     "convertSummary": "Dönüştürülmüş video hazır",
     "convertError": "Video dönüştürülemedi."
+  },
+  "ShareTarget": {
+    "pageTitle": "Paylaşılan Dosyayı Aç",
+    "pageDescription": "Paylaşım menüsü veya dosya yöneticisinden gelen dosyalar için yerel bir LocalVault aracı seçin.",
+    "heading": "Dosyanız İçin Bir Araç Seçin",
+    "subtitle": "Dosyanız sunucuya yüklenmeden tarayıcı belleğinde yerel olarak alındı.",
+    "loadingIncoming": "Gelen yerel dosya okunuyor...",
+    "emptyTitle": "Paylaşılan dosya bulunamadı",
+    "emptyDesc": "Cihazınızın paylaşım menüsünden veya dosya yöneticisinden PDF, görsel, video ya da .vault dosyasını LocalVault ile açın veya aşağıdan seçin.",
+    "pickManually": "Bir araca göndermek için dosya seçin",
+    "receivedFiles": "{count} dosya yerel olarak hazır",
+    "clearSelection": "Temizle",
+    "chooseTool": "Yerel araçla aç"
   }
 }

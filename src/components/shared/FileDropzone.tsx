@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { UploadCloud, AlertCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { consumeChainedFile } from "@/lib/chaining/fileTransferStore";
+import { consumeChainedFiles } from "@/lib/chaining/fileTransferStore";
 
 interface FileDropzoneProps {
   accept: string;
@@ -108,9 +108,9 @@ export function FileDropzone({
   useEffect(() => {
     if (disabled) return;
     const timer = window.setTimeout(() => {
-      const chainedFile = consumeChainedFile();
-      if (chainedFile) {
-        validateAndEmitRef.current([chainedFile]);
+      const chainedFiles = consumeChainedFiles();
+      if (chainedFiles.length > 0) {
+        validateAndEmitRef.current(chainedFiles);
       }
     }, 0);
     return () => window.clearTimeout(timer);

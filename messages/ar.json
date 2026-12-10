@@ -603,5 +603,18 @@
     "convertingButton": "جاري التحويل إلى {format}... {progress}%",
     "convertSummary": "الفيديو المحوّل جاهز",
     "convertError": "فشل تحويل الفيديو."
+  },
+  "ShareTarget": {
+    "pageTitle": "فتح ملف مشارَك",
+    "pageDescription": "اختر أداة LocalVault محلية لفتح الملفات الواردة عبر قائمة المشاركة أو مدير الملفات.",
+    "heading": "اختر أداة لملفك",
+    "subtitle": "تم استلام ملفك محلياً داخل تخزين المتصفح دون أي رفع للخادم.",
+    "loadingIncoming": "جاري قراءة الملف المحلي الوارد...",
+    "emptyTitle": "لم يتم العثور على ملفات مشاركة",
+    "emptyDesc": "شارك أي ملف PDF أو صورة أو فيديو أو ملف .vault مع LocalVault من جهازك أو اختر ملفاً يدوياً أدناه.",
+    "pickManually": "اختر ملفاً لإرساله إلى أداة",
+    "receivedFiles": "{count} ملف(ات) جاهزة محلياً",
+    "clearSelection": "مسح",
+    "chooseTool": "فتح بأداة محلية"
   }
 }

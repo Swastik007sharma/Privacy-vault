@@ -603,5 +603,18 @@
     "convertingButton": "{format} に変換中... {progress}%",
     "convertSummary": "変換された動画の準備完了",
     "convertError": "動画の変換に失敗しました。"
+  },
+  "ShareTarget": {
+    "pageTitle": "共有ファイルを開く",
+    "pageDescription": "共有メニューやOSファイルマネージャーから受け取ったファイルを開くLocalVaultツールを選択します。",
+    "heading": "ファイルを開くツールを選択",
+    "subtitle": "ファイルはサーバーへ送信されず、ブラウザのローカルストレージ内で安全に受け取られました。",
+    "loadingIncoming": "受信したローカルファイルを読み込み中...",
+    "emptyTitle": "受信した共有ファイルはありません",
+    "emptyDesc": "OSの共有機能やファイルマネージャーからPDF、画像、動画、.vaultファイルをLocalVaultに送るか、下からファイルを選択してください。",
+    "pickManually": "ツールへ渡すファイルを選択",
+    "receivedFiles": "{count} 件のファイルをローカルで準備完了",
+    "clearSelection": "クリア",
+    "chooseTool": "ローカルツールで開く"
   }
 }

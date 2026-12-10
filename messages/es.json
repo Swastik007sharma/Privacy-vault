@@ -603,5 +603,18 @@
     "convertingButton": "Convirtiendo a {format}... {progress}%",
     "convertSummary": "Video convertido listo",
     "convertError": "Error al convertir el video."
+  },
+  "ShareTarget": {
+    "pageTitle": "Abrir archivo compartido",
+    "pageDescription": "Elige una herramienta local de LocalVault para abrir archivos recibidos desde compartir o el gestor de archivos.",
+    "heading": "Elige una herramienta para tu archivo",
+    "subtitle": "Tu archivo se recibió localmente en el almacenamiento del navegador con cero subidas.",
+    "loadingIncoming": "Leyendo archivo local entrante...",
+    "emptyTitle": "No se detectaron archivos compartidos",
+    "emptyDesc": "Comparte un PDF, imagen, video o archivo .vault con LocalVault desde tu sistema o elige un archivo manualmente abajo.",
+    "pickManually": "Selecciona un archivo para abrir en una herramienta",
+    "receivedFiles": "{count} archivo(s) listos localmente",
+    "clearSelection": "Limpiar",
+    "chooseTool": "Abrir con herramienta local"
   }
 }
