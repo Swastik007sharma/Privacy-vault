@@ -170,7 +170,7 @@ export function DownloadCard({
               lowerName.endsWith(".pdf");
             const isVideo =
               item.mimeType.startsWith("video/") ||
-              /\.(mp4|mov|webm|mkv|m4v)$/.test(lowerName);
+              /\.(mp4|mov|webm|mkv|m4v|avi)$/.test(lowerName);
             const isAudio =
               item.mimeType.startsWith("audio/") ||
               /\.(mp3|wav|ogg|m4a)$/.test(lowerName);

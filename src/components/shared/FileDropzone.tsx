@@ -66,7 +66,7 @@ export function FileDropzone({
                 nameExt === ext
             )) ||
           (normalizedExts.some((e) =>
-            ["mp4", "mov", "webm", "mkv", "m4v"].includes(e)
+            ["mp4", "mov", "webm", "mkv", "m4v", "avi"].includes(e)
           ) &&
             file.type.startsWith("video/"));
 

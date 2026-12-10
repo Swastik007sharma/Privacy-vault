@@ -67,7 +67,7 @@ function FilePreviewDialogBody({
     target.mimeType === "application/pdf" || lowerName.endsWith(".pdf");
   const isVideo =
     target.mimeType.startsWith("video/") ||
-    /\.(mp4|mov|webm|mkv|m4v)$/.test(lowerName);
+    /\.(mp4|mov|webm|mkv|m4v|avi)$/.test(lowerName);
   const isAudio =
     target.mimeType.startsWith("audio/") ||
     /\.(mp3|wav|ogg|m4a)$/.test(lowerName);
