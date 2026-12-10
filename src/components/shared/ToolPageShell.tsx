@@ -1,8 +1,9 @@
-import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { OfflineToggleButton } from "@/components/shared/OfflineToggleButton";
 import { PrivacyBadge } from "@/components/shared/PrivacyBadge";
 import { ToolIcon } from "@/components/shared/ToolIcon";
+import { Link } from "@/i18n/navigation";
 import type { ToolDefinition } from "@/types/tools";
 
 interface ToolPageShellProps {
@@ -11,6 +12,28 @@ interface ToolPageShellProps {
 }
 
 export function ToolPageShell({ tool, children }: ToolPageShellProps) {
+  const t = useTranslations("ToolPage");
+  const tTools = useTranslations("Tools");
+  const toolName = tTools(`${tool.slug}.name`);
+
+  const categoryLabel =
+    tool.category === "pdf"
+      ? t("pdfTools")
+      : tool.category === "video"
+        ? t("videoTools")
+        : tool.category === "privacy"
+          ? t("privacyTools")
+          : t("imageTools");
+
+  const categoryHref =
+    tool.category === "pdf"
+      ? "/#pdf-tools"
+      : tool.category === "video"
+        ? "/#video-tools"
+        : tool.category === "privacy"
+          ? "/#privacy-tools"
+          : "/#image-tools";
+
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       <nav
@@ -21,31 +44,23 @@ export function ToolPageShell({ tool, children }: ToolPageShellProps) {
           href="/"
           className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
         >
-          Home
+          {t("home")}
         </Link>
-        <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+        <ChevronRight
+          className="h-3.5 w-3.5 rtl:rotate-180"
+          aria-hidden="true"
+        />
         <Link
-          href={
-            tool.category === "pdf"
-              ? "/#pdf-tools"
-              : tool.category === "video"
-                ? "/#video-tools"
-                : tool.category === "privacy"
-                  ? "/#privacy-tools"
-                  : "/#image-tools"
-          }
+          href={categoryHref}
           className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
         >
-          {tool.category === "pdf"
-            ? "PDF Tools"
-            : tool.category === "video"
-              ? "Video Tools"
-              : tool.category === "privacy"
-                ? "Privacy Tools"
-                : "Image Tools"}
+          {categoryLabel}
         </Link>
-        <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-        <span className="text-slate-800 dark:text-slate-200">{tool.name}</span>
+        <ChevronRight
+          className="h-3.5 w-3.5 rtl:rotate-180"
+          aria-hidden="true"
+        />
+        <span className="text-slate-800 dark:text-slate-200">{toolName}</span>
       </nav>
 
       <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -65,10 +80,10 @@ export function ToolPageShell({ tool, children }: ToolPageShellProps) {
           </span>
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-              {tool.name}
+              {toolName}
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-300">
-              {tool.tagline}
+              {tTools(`${tool.slug}.tagline`)}
             </p>
           </div>
         </div>
@@ -79,7 +94,7 @@ export function ToolPageShell({ tool, children }: ToolPageShellProps) {
       </header>
 
       <section
-        aria-label={`${tool.name} workspace`}
+        aria-label={`${toolName}`}
         className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7 dark:border-slate-800 dark:bg-slate-900"
       >
         {children}

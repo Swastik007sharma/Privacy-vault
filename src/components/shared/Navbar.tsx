@@ -1,15 +1,19 @@
-import Link from "next/link";
 import { Lock } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
 import { OfflineStatusPill } from "@/components/shared/OfflineStatusPill";
 import { PrivacyBadge } from "@/components/shared/PrivacyBadge";
 import { PwaInstallButton } from "@/components/shared/PwaInstallButton";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { SITE_NAME } from "@/config/tools";
+import { Link } from "@/i18n/navigation";
 
 export function Navbar() {
+  const t = useTranslations("Navbar");
+
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:gap-5">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2.5 px-4 sm:px-6 lg:gap-4">
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-slate-900 transition-opacity hover:opacity-85 dark:text-white"
@@ -23,35 +27,35 @@ export function Navbar() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden shrink-0 items-center gap-4 text-sm font-medium text-slate-600 md:flex lg:gap-5 dark:text-slate-300"
+          className="hidden shrink-0 items-center gap-3.5 text-sm font-medium text-slate-600 md:flex lg:gap-5 dark:text-slate-300"
         >
           <Link
             href="/#pdf-tools"
             className="shrink-0 whitespace-nowrap transition-colors hover:text-slate-900 dark:hover:text-white"
           >
-            PDF Tools
+            {t("pdfTools")}
           </Link>
           <Link
             href="/#image-tools"
             className="shrink-0 whitespace-nowrap transition-colors hover:text-slate-900 dark:hover:text-white"
           >
-            Image Tools
+            {t("imageTools")}
           </Link>
           <Link
             href="/#video-tools"
             className="shrink-0 whitespace-nowrap transition-colors hover:text-slate-900 dark:hover:text-white"
           >
-            Video Tools
+            {t("videoTools")}
           </Link>
           <Link
             href="/#privacy-tools"
             className="shrink-0 whitespace-nowrap transition-colors hover:text-slate-900 dark:hover:text-white"
           >
-            Privacy Tools
+            {t("privacyTools")}
           </Link>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-2">
           <div className="hidden shrink-0 lg:inline-flex">
             <PrivacyBadge compact />
           </div>
@@ -59,6 +63,7 @@ export function Navbar() {
             <OfflineStatusPill />
           </div>
           <PwaInstallButton variant="navbar" />
+          <LanguageSwitcher />
           <ThemeToggle />
         </div>
       </div>

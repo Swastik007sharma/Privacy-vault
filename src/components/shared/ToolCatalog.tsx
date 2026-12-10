@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowRight, Search } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { OfflineToggleButton } from "@/components/shared/OfflineToggleButton";
 import { ToolIcon } from "@/components/shared/ToolIcon";
+import { Link } from "@/i18n/navigation";
 import type { ToolCategory, ToolDefinition } from "@/types/tools";
 
 interface ToolCatalogProps {
@@ -12,6 +13,9 @@ interface ToolCatalogProps {
 }
 
 export function ToolCatalog({ tools }: ToolCatalogProps) {
+  const t = useTranslations("Home");
+  const tTools = useTranslations("Tools");
+
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<"all" | ToolCategory>(
     "all"
@@ -24,50 +28,56 @@ export function ToolCatalog({ tools }: ToolCatalogProps) {
         return false;
       }
       if (!q) return true;
+      const localizedName = tTools(`${tool.slug}.name`).toLowerCase();
+      const localizedTagline = tTools(`${tool.slug}.tagline`).toLowerCase();
       return (
+        localizedName.includes(q) ||
+        localizedTagline.includes(q) ||
         tool.name.toLowerCase().includes(q) ||
         tool.tagline.toLowerCase().includes(q) ||
         tool.acceptedTypesLabel.toLowerCase().includes(q) ||
         tool.seo.keywords.some((k) => k.toLowerCase().includes(q))
       );
     });
-  }, [activeCategory, query, tools]);
+  }, [activeCategory, query, tTools, tools]);
 
-  const pdfTools = filteredTools.filter((t) => t.category === "pdf");
-  const imageTools = filteredTools.filter((t) => t.category === "image");
-  const videoTools = filteredTools.filter((t) => t.category === "video");
-  const privacyTools = filteredTools.filter((t) => t.category === "privacy");
+  const pdfTools = filteredTools.filter((tItem) => tItem.category === "pdf");
+  const imageTools = filteredTools.filter((tItem) => tItem.category === "image");
+  const videoTools = filteredTools.filter((tItem) => tItem.category === "video");
+  const privacyTools = filteredTools.filter(
+    (tItem) => tItem.category === "privacy"
+  );
 
   return (
     <div className="space-y-10">
       <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900">
         <div className="relative flex-1">
           <Search
-            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+            className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500"
             aria-hidden="true"
           />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search tools (e.g. merge, compress, webp, crop, split)..."
-            aria-label="Search PDF and image tools"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-900"
+            placeholder={t("searchPlaceholder")}
+            aria-label={t("searchAria")}
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pe-4 ps-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-900"
           />
         </div>
 
         <div
           role="group"
-          aria-label="Filter tools by category"
-          className="flex items-center gap-1.5"
+          aria-label={t("allTools")}
+          className="flex flex-wrap items-center gap-1.5"
         >
           {(
             [
-              { id: "all", label: "All Tools" },
-              { id: "pdf", label: "PDF Tools" },
-              { id: "image", label: "Image Tools" },
-              { id: "video", label: "Video Tools" },
-              { id: "privacy", label: "Privacy Tools" },
+              { id: "all", label: t("allTools") },
+              { id: "pdf", label: t("pdfTools") },
+              { id: "image", label: t("imageTools") },
+              { id: "video", label: t("videoTools") },
+              { id: "privacy", label: t("privacyTools") },
             ] as const
           ).map((tab) => (
             <button
@@ -90,7 +100,7 @@ export function ToolCatalog({ tools }: ToolCatalogProps) {
       {filteredTools.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900">
           <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
-            No tools matched &ldquo;{query}&rdquo;.
+            {t("noMatches", { query })}
           </p>
           <button
             type="button"
@@ -100,7 +110,7 @@ export function ToolCatalog({ tools }: ToolCatalogProps) {
             }}
             className="mt-3 text-xs font-semibold text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300"
           >
-            Reset search & filters
+            {t("resetFilters")}
           </button>
         </div>
       ) : null}
@@ -112,10 +122,10 @@ export function ToolCatalog({ tools }: ToolCatalogProps) {
               id="pdf-tools-heading"
               className="text-xl font-bold tracking-tight text-slate-900 dark:text-white"
             >
-              PDF Tools
+              {t("pdfTools")}
             </h2>
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              {pdfTools.length} offline tool{pdfTools.length > 1 ? "s" : ""}
+              {t("offlineToolCount", { count: pdfTools.length })}
             </span>
           </div>
 
@@ -134,10 +144,10 @@ export function ToolCatalog({ tools }: ToolCatalogProps) {
               id="image-tools-heading"
               className="text-xl font-bold tracking-tight text-slate-900 dark:text-white"
             >
-              Image Tools
+              {t("imageTools")}
             </h2>
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              {imageTools.length} offline tool{imageTools.length > 1 ? "s" : ""}
+              {t("offlineToolCount", { count: imageTools.length })}
             </span>
           </div>
 
@@ -156,10 +166,10 @@ export function ToolCatalog({ tools }: ToolCatalogProps) {
               id="video-tools-heading"
               className="text-xl font-bold tracking-tight text-slate-900 dark:text-white"
             >
-              Video Tools
+              {t("videoTools")}
             </h2>
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              {videoTools.length} offline tool{videoTools.length > 1 ? "s" : ""}
+              {t("offlineToolCount", { count: videoTools.length })}
             </span>
           </div>
 
@@ -178,11 +188,10 @@ export function ToolCatalog({ tools }: ToolCatalogProps) {
               id="privacy-tools-heading"
               className="text-xl font-bold tracking-tight text-slate-900 dark:text-white"
             >
-              Privacy &amp; Security Tools
+              {t("privacyTools")}
             </h2>
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              {privacyTools.length} offline tool
-              {privacyTools.length > 1 ? "s" : ""}
+              {t("offlineToolCount", { count: privacyTools.length })}
             </span>
           </div>
 
@@ -198,6 +207,9 @@ export function ToolCatalog({ tools }: ToolCatalogProps) {
 }
 
 function ToolCard({ tool }: { tool: ToolDefinition }) {
+  const t = useTranslations("Home");
+  const tTools = useTranslations("Tools");
+
   const iconStyle =
     tool.category === "pdf"
       ? "bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400"
@@ -216,7 +228,10 @@ function ToolCard({ tool }: { tool: ToolDefinition }) {
           >
             <ToolIcon name={tool.icon} className="h-5 w-5" />
           </span>
-          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+          <span
+            dir="ltr"
+            className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+          >
             {tool.acceptedTypesLabel}
           </span>
         </div>
@@ -226,19 +241,19 @@ function ToolCard({ tool }: { tool: ToolDefinition }) {
             href={tool.route}
             className="after:absolute after:inset-0 focus:outline-none"
           >
-            {tool.name}
+            {tTools(`${tool.slug}.name`)}
           </Link>
         </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-          {tool.tagline}
+          {tTools(`${tool.slug}.tagline`)}
         </p>
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 dark:text-sky-400">
-          Open tool
+          {t("openTool")}
           <ArrowRight
-            className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+            className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
             aria-hidden="true"
           />
         </span>

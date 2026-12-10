@@ -1,10 +1,14 @@
-import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { OfflineStatusPill } from "@/components/shared/OfflineStatusPill";
 import { PwaInstallButton } from "@/components/shared/PwaInstallButton";
 import { getToolsByCategory, SITE_NAME } from "@/config/tools";
+import { Link } from "@/i18n/navigation";
 
 export function Footer() {
+  const t = useTranslations("Footer");
+  const tTools = useTranslations("Tools");
+
   const pdfTools = getToolsByCategory("pdf");
   const imageTools = getToolsByCategory("image");
   const videoTools = getToolsByCategory("video");
@@ -22,9 +26,7 @@ export function Footer() {
             <span>{SITE_NAME}</span>
           </div>
           <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Privacy-first PDF, Image, and Video utilities powered by
-            WebAssembly, HTML5 Canvas, and Web Workers. Your files never leave
-            your browser.
+            {t("description")}
           </p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <OfflineStatusPill />
@@ -34,7 +36,7 @@ export function Footer() {
 
         <div>
           <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            PDF Tools
+            {t("pdfTools")}
           </h2>
           <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
             {pdfTools.map((tool) => (
@@ -43,7 +45,7 @@ export function Footer() {
                   href={tool.route}
                   className="transition-colors hover:text-sky-700 dark:hover:text-sky-400"
                 >
-                  {tool.name}
+                  {tTools(`${tool.slug}.name`)}
                 </Link>
               </li>
             ))}
@@ -52,7 +54,7 @@ export function Footer() {
 
         <div>
           <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Image Tools
+            {t("imageTools")}
           </h2>
           <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
             {imageTools.map((tool) => (
@@ -61,7 +63,7 @@ export function Footer() {
                   href={tool.route}
                   className="transition-colors hover:text-sky-700 dark:hover:text-sky-400"
                 >
-                  {tool.name}
+                  {tTools(`${tool.slug}.name`)}
                 </Link>
               </li>
             ))}
@@ -70,7 +72,7 @@ export function Footer() {
 
         <div>
           <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Video Tools
+            {t("videoTools")}
           </h2>
           <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
             {videoTools.map((tool) => (
@@ -79,7 +81,7 @@ export function Footer() {
                   href={tool.route}
                   className="transition-colors hover:text-sky-700 dark:hover:text-sky-400"
                 >
-                  {tool.name}
+                  {tTools(`${tool.slug}.name`)}
                 </Link>
               </li>
             ))}
@@ -88,7 +90,7 @@ export function Footer() {
 
         <div>
           <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Privacy Tools
+            {t("privacyTools")}
           </h2>
           <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
             {privacyTools.map((tool) => (
@@ -97,7 +99,7 @@ export function Footer() {
                   href={tool.route}
                   className="transition-colors hover:text-sky-700 dark:hover:text-sky-400"
                 >
-                  {tool.name}
+                  {tTools(`${tool.slug}.name`)}
                 </Link>
               </li>
             ))}
@@ -106,7 +108,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-slate-100 bg-slate-50 px-4 py-4 text-center text-xs text-slate-500 sm:px-6 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
-        {SITE_NAME} — 100% Client-Side File Processing. Zero Uploads, Zero Logs.
+        {t("bottomLine")}
       </div>
     </footer>
   );

@@ -10,8 +10,10 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { OfflineToggleButton } from "@/components/shared/OfflineToggleButton";
 import { getToolsByCategory, TOOLS } from "@/config/tools";
+import type { AppLocale } from "@/i18n/routing";
 import { formatBytes } from "@/lib/format";
 import {
   clearAllOfflineTools,
@@ -32,28 +34,28 @@ interface OfflineManagerModalProps {
 
 const CATEGORY_CARDS: ReadonlyArray<{
   category: ToolCategory;
-  title: string;
-  subtitle: string;
+  titleKey: "suitePdfTitle" | "suiteImageTitle" | "suiteVideoTitle" | "suitePrivacyTitle";
+  subtitleKey: "suitePdfSub" | "suiteImageSub" | "suiteVideoSub" | "suitePrivacySub";
 }> = [
   {
     category: "pdf",
-    title: "PDF Tools",
-    subtitle: "PDF routes + local PDF.js worker (~1.4 MB)",
+    titleKey: "suitePdfTitle",
+    subtitleKey: "suitePdfSub",
   },
   {
     category: "image",
-    title: "Image Tools",
-    subtitle: "Canvas tools + compression worker (~0.2 MB)",
+    titleKey: "suiteImageTitle",
+    subtitleKey: "suiteImageSub",
   },
   {
     category: "video",
-    title: "Video Engine (~31 MB)",
-    subtitle: "Video routes + self-hosted FFmpeg.wasm core",
+    titleKey: "suiteVideoTitle",
+    subtitleKey: "suiteVideoSub",
   },
   {
     category: "privacy",
-    title: "Privacy Tools",
-    subtitle: "EXIF scrub, PDF redactor & AES-256 encryption",
+    titleKey: "suitePrivacyTitle",
+    subtitleKey: "suitePrivacySub",
   },
 ];
 
@@ -61,6 +63,9 @@ export function OfflineManagerModal({
   isOpen,
   onClose,
 }: OfflineManagerModalProps) {
+  const locale = useLocale() as AppLocale;
+  const t = useTranslations("Offline");
+  const tTools = useTranslations("Tools");
   const enabledSlugs = useSyncExternalStore(
     subscribeOfflineTools,
     getEnabledOfflineSlugs,
@@ -115,7 +120,7 @@ export function OfflineManagerModal({
       if (allEnabled) {
         await disableCategoryOffline(category);
       } else {
-        await enableCategoryOffline(category, setCategoryProgress);
+        await enableCategoryOffline(category, setCategoryProgress, locale);
       }
       await refreshStatus();
     } catch (err) {
@@ -171,10 +176,10 @@ export function OfflineManagerModal({
                 id="offline-manager-title"
                 className="text-base font-bold text-slate-900 dark:text-white"
               >
-                Offline Storage Manager
+                {t("modalTitle")}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Choose which tools and engines stay available without internet.
+                {t("modalSubtitle")}
               </p>
             </div>
           </div>
@@ -182,7 +187,7 @@ export function OfflineManagerModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close offline storage manager"
+            aria-label={t("closeModal")}
             className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -194,18 +199,26 @@ export function OfflineManagerModal({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Browser Cache Usage
+                  {t("storageTitle")}
                 </p>
-                <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-white">
+                <p
+                  dir="ltr"
+                  className="mt-1 text-sm font-semibold text-slate-900 dark:text-white"
+                >
                   {status?.usageBytes != null
                     ? status.quotaBytes != null
-                      ? `${formatBytes(status.usageBytes)} used of ${formatBytes(status.quotaBytes)}`
-                      : `${formatBytes(status.usageBytes)} used`
-                    : "Storage estimate unavailable in this browser"}
+                      ? t("usedOf", {
+                          used: formatBytes(status.usageBytes),
+                          quota: formatBytes(status.quotaBytes),
+                        })
+                      : t("usedOnly", { used: formatBytes(status.usageBytes) })
+                    : t("estimateUnavailable")}
                 </p>
                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                  {enabledSlugs.length} of {TOOLS.length} tools pinned for
-                  offline access
+                  {t("pinnedCount", {
+                    count: enabledSlugs.length,
+                    total: TOOLS.length,
+                  })}
                 </p>
               </div>
 
@@ -217,7 +230,7 @@ export function OfflineManagerModal({
                   className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-50 disabled:opacity-50 dark:border-rose-900/60 dark:bg-slate-900 dark:text-rose-300 dark:hover:bg-rose-950/40"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Clear All
+                  {t("clearAll")}
                 </button>
               ) : null}
             </div>
@@ -243,14 +256,14 @@ export function OfflineManagerModal({
 
           <div className="space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Quick Suite Toggles
+              {t("quickSuites")}
             </h3>
 
             <div className="grid gap-3 sm:grid-cols-2">
               {CATEGORY_CARDS.map((card) => {
                 const catTools = getToolsByCategory(card.category);
-                const enabledCount = catTools.filter((t) =>
-                  enabledSlugs.includes(t.slug)
+                const enabledCount = catTools.filter((item) =>
+                  enabledSlugs.includes(item.slug)
                 ).length;
                 const allEnabled =
                   catTools.length > 0 && enabledCount === catTools.length;
@@ -263,10 +276,10 @@ export function OfflineManagerModal({
                   >
                     <div>
                       <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                        {card.title}
+                        {t(card.titleKey)}
                       </p>
                       <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                        {card.subtitle}
+                        {t(card.subtitleKey)}
                       </p>
                     </div>
 
@@ -290,8 +303,8 @@ export function OfflineManagerModal({
                           />
                           <span>
                             {categoryProgress > 0
-                              ? `Saving ${categoryProgress}%`
-                              : "Updating..."}
+                              ? t("savingPct", { percent: categoryProgress })
+                              : t("updating")}
                           </span>
                         </>
                       ) : allEnabled ? (
@@ -301,7 +314,10 @@ export function OfflineManagerModal({
                             aria-hidden="true"
                           />
                           <span>
-                            Saved ({enabledCount}/{catTools.length})
+                            {t("savedCount", {
+                              enabled: enabledCount,
+                              total: catTools.length,
+                            })}
                           </span>
                         </>
                       ) : (
@@ -311,7 +327,10 @@ export function OfflineManagerModal({
                             aria-hidden="true"
                           />
                           <span>
-                            Save All ({enabledCount}/{catTools.length})
+                            {t("saveAllCount", {
+                              enabled: enabledCount,
+                              total: catTools.length,
+                            })}
                           </span>
                         </>
                       )}
@@ -324,7 +343,7 @@ export function OfflineManagerModal({
 
           <div className="space-y-4">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Individual Tools
+              {t("individualTools")}
             </h3>
 
             {CATEGORY_CARDS.map((card) => {
@@ -335,7 +354,7 @@ export function OfflineManagerModal({
                   className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800"
                 >
                   <div className="border-b border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300">
-                    {card.title}
+                    {t(card.titleKey)}
                   </div>
                   <ul className="divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-slate-900">
                     {catTools.map((tool) => (
@@ -345,9 +364,12 @@ export function OfflineManagerModal({
                       >
                         <div className="min-w-0">
                           <p className="truncate text-sm font-medium text-slate-900 dark:text-white">
-                            {tool.name}
+                            {tTools(`${tool.slug}.name`)}
                           </p>
-                          <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+                          <p
+                            dir="ltr"
+                            className="truncate text-xs text-slate-500 dark:text-slate-400"
+                          >
                             {tool.acceptedTypesLabel}
                           </p>
                         </div>

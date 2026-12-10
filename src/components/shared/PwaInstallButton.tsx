@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Download } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms: readonly string[];
@@ -30,6 +31,7 @@ interface PwaInstallButtonProps {
 export function PwaInstallButton({
   variant = "navbar",
 }: PwaInstallButtonProps) {
+  const t = useTranslations("Navbar");
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
   const [installedDuringSession, setInstalledDuringSession] = useState(false);
@@ -80,7 +82,7 @@ export function PwaInstallButton({
     <button
       type="button"
       onClick={handleInstallClick}
-      aria-label="Install LocalVault app"
+      aria-label={t("installApp")}
       className={
         variant === "navbar"
           ? "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 transition-colors hover:bg-sky-100 dark:border-sky-800/70 dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-900/60"
@@ -88,7 +90,7 @@ export function PwaInstallButton({
       }
     >
       <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-      <span>Install App</span>
+      <span>{t("installApp")}</span>
     </button>
   );
 }

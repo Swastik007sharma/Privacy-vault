@@ -134,7 +134,10 @@ function FilePreviewDialogBody({
               >
                 {target.fileName}
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p
+                dir="ltr"
+                className="text-xs text-slate-500 dark:text-slate-400"
+              >
                 {isPdf
                   ? "PDF Document"
                   : isVideo
@@ -249,7 +252,10 @@ function ImagePreviewViewport({ target }: { target: PreviewTarget }) {
           <span className="rounded-lg bg-white px-2.5 py-1 font-medium text-slate-700 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700">
             {afterFormatLabel}
           </span>
-          <span className="rounded-lg bg-white px-2.5 py-1 font-medium text-slate-700 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700">
+          <span
+            dir="ltr"
+            className="rounded-lg bg-white px-2.5 py-1 font-medium text-slate-700 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700"
+          >
             {formatBytes(target.sizeBytes)}
           </span>
         </div>
@@ -328,7 +334,10 @@ function ImagePreviewViewport({ target }: { target: PreviewTarget }) {
                 <span className="font-semibold text-slate-700 dark:text-slate-200">
                   Before (Original)
                 </span>
-                <span className="font-mono text-slate-500 dark:text-slate-400">
+                <span
+                  dir="ltr"
+                  className="font-mono text-slate-500 dark:text-slate-400"
+                >
                   {beforeDims
                     ? `${beforeDims.width}×${beforeDims.height} • `
                     : ""}
@@ -363,7 +372,10 @@ function ImagePreviewViewport({ target }: { target: PreviewTarget }) {
                 <span className="font-semibold text-emerald-800 dark:text-emerald-300">
                   After (Processed)
                 </span>
-                <span className="font-mono text-emerald-700 dark:text-emerald-400">
+                <span
+                  dir="ltr"
+                  className="font-mono text-emerald-700 dark:text-emerald-400"
+                >
                   {afterDims
                     ? `${afterDims.width}×${afterDims.height} • `
                     : ""}
@@ -709,12 +721,15 @@ function AudioPreviewViewport({ target }: { target: PreviewTarget }) {
             <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
               {target.fileName}
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p
+              dir="ltr"
+              className="text-xs text-slate-500 dark:text-slate-400"
+            >
               {target.mimeType || "Audio"} • {formatBytes(target.sizeBytes)}
             </p>
           </div>
         </div>
-        <audio src={audioUrl} controls className="w-full" />
+        <audio dir="ltr" src={audioUrl} controls className="w-full" />
       </div>
     </div>
   );

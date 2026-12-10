@@ -2,6 +2,7 @@
 
 import { useCallback, useId, useRef, useState } from "react";
 import { UploadCloud, AlertCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface FileDropzoneProps {
   accept: string;
@@ -19,11 +20,13 @@ export function FileDropzone({
   acceptedExtensions,
   multiple = true,
   maxFiles,
-  title = "Drop files here or click to browse",
+  title,
   subtitle,
   disabled = false,
   onFilesSelected,
 }: FileDropzoneProps) {
+  const t = useTranslations("Dropzone");
+  const resolvedTitle = title ?? t("defaultTitle");
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -74,7 +77,10 @@ export function FileDropzone({
 
       if (rejectedNames.length > 0) {
         setErrorMessage(
-          `Unsupported file${rejectedNames.length > 1 ? "s" : ""}: ${rejectedNames.join(", ")}. Allowed: ${acceptedExtensions.map((e) => e.toUpperCase()).join(", ")}.`
+          t("unsupported", {
+            files: rejectedNames.join(", "),
+            allowed: acceptedExtensions.map((e) => e.toUpperCase()).join(", "),
+          })
         );
       } else {
         setErrorMessage(null);
@@ -90,7 +96,7 @@ export function FileDropzone({
 
       onFilesSelected(sliced);
     },
-    [acceptedExtensions, maxFiles, multiple, onFilesSelected]
+    [acceptedExtensions, maxFiles, multiple, onFilesSelected, t]
   );
 
   const handleDragEnter = (event: React.DragEvent<HTMLDivElement>) => {
@@ -144,7 +150,7 @@ export function FileDropzone({
       <div
         role="button"
         tabIndex={disabled ? -1 : 0}
-        aria-label={title}
+        aria-label={resolvedTitle}
         aria-disabled={disabled}
         onClick={() => {
           if (!disabled) inputRef.current?.click();
@@ -186,11 +192,17 @@ export function FileDropzone({
           <UploadCloud className="h-6 w-6" aria-hidden="true" />
         </span>
         <p className="pointer-events-none text-base font-semibold text-slate-900 dark:text-slate-100">
-          {title}
+          {resolvedTitle}
         </p>
         <p className="pointer-events-none mt-1 text-sm text-slate-500 dark:text-slate-400">
           {subtitle ??
-            `Supports ${acceptedExtensions.map((e) => e.toUpperCase()).join(", ")} • Processed locally in your browser`}
+            (acceptedExtensions.length === 0 || acceptedExtensions.includes("*")
+              ? t("hintAny")
+              : t(multiple ? "hintMultiple" : "hintSingle", {
+                  extensions: acceptedExtensions
+                    .map((e) => e.toUpperCase())
+                    .join(", "),
+                }))}
         </p>
       </div>
 

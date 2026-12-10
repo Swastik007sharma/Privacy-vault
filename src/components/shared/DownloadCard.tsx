@@ -12,6 +12,7 @@ import {
   Music,
   RotateCcw,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { FilePreviewModal } from "@/components/shared/FilePreviewModal";
 import {
   createZipBlob,
@@ -31,9 +32,11 @@ interface DownloadCardProps {
 export function DownloadCard({
   results,
   zipFileName = "localvault-files.zip",
-  summaryTitle = "Ready for download",
+  summaryTitle,
   onReset,
 }: DownloadCardProps) {
+  const t = useTranslations("DownloadCard");
+  const resolvedSummaryTitle = summaryTitle ?? t("defaultSummary");
   const [isZipping, setIsZipping] = useState(false);
   const [previewTarget, setPreviewTarget] = useState<PreviewTarget | null>(null);
 
@@ -69,24 +72,34 @@ export function DownloadCard({
             />
             <div>
               <h2 className="text-base font-semibold text-slate-900 dark:text-white">
-                {summaryTitle}
+                {resolvedSummaryTitle}
               </h2>
               {hasSavingsComparison ? (
                 <p className="text-xs text-slate-600 dark:text-slate-300">
-                  Before:{" "}
-                  <span className="font-medium">
+                  {t("before")}{" "}
+                  <span dir="ltr" className="font-medium">
                     {formatBytes(totalOriginal)}
                   </span>{" "}
-                  → After:{" "}
-                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                  → {t("after")}{" "}
+                  <span
+                    dir="ltr"
+                    className="font-semibold text-emerald-700 dark:text-emerald-400"
+                  >
                     {formatBytes(totalProcessed)}
                   </span>{" "}
-                  ({formatSavingsPercent(totalOriginal, totalProcessed)})
+                  <span dir="ltr">
+                    ({formatSavingsPercent(totalOriginal, totalProcessed)})
+                  </span>
                 </p>
               ) : (
-                <p className="text-xs text-slate-600 dark:text-slate-300">
-                  {results.length} file{results.length > 1 ? "s" : ""} • Total{" "}
-                  {formatBytes(totalProcessed)}
+                <p
+                  dir="ltr"
+                  className="text-xs text-slate-600 dark:text-slate-300"
+                >
+                  {t("filesSummary", {
+                    count: results.length,
+                    size: formatBytes(totalProcessed),
+                  })}
                 </p>
               )}
             </div>
@@ -101,7 +114,7 @@ export function DownloadCard({
                 className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-slate-800 disabled:opacity-50 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
               >
                 <Archive className="h-4 w-4" aria-hidden="true" />
-                {isZipping ? "Creating ZIP..." : "Download All (ZIP)"}
+                {isZipping ? t("zipping") : t("downloadZip")}
               </button>
             ) : null}
 
@@ -112,7 +125,7 @@ export function DownloadCard({
                 className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                Start Over
+                {t("startOver")}
               </button>
             ) : null}
           </div>
@@ -173,7 +186,10 @@ export function DownloadCard({
                     <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
                       {item.fileName}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p
+                      dir="ltr"
+                      className="text-xs text-slate-500 dark:text-slate-400"
+                    >
                       {item.originalSizeBytes ? (
                         <>
                           <span>{formatBytes(item.originalSizeBytes)}</span>
@@ -211,11 +227,11 @@ export function DownloadCard({
                         originalSizeBytes: item.originalSizeBytes,
                       })
                     }
-                    aria-label={`Preview ${item.fileName}`}
+                    aria-label={`${t("preview")} ${item.fileName}`}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                   >
                     <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                    Preview
+                    {t("preview")}
                   </button>
 
                   <button
@@ -224,7 +240,7 @@ export function DownloadCard({
                     className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                    Download
+                    {t("download")}
                   </button>
                 </div>
               </li>

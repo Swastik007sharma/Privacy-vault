@@ -198,6 +198,7 @@ export function VideoToGifTool() {
                 </label>
                 <input
                   id="gif-start-sec"
+                  dir="ltr"
                   type="number"
                   min={0}
                   max={videoDuration > 0 ? Math.max(0, videoDuration - 0.5) : 3600}
@@ -223,6 +224,7 @@ export function VideoToGifTool() {
                 </label>
                 <input
                   id="gif-duration-sec"
+                  dir="ltr"
                   type="number"
                   min={0.5}
                   max={maxClipLength}

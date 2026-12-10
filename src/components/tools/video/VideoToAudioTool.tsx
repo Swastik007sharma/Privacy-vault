@@ -200,7 +200,7 @@ export function VideoToAudioTool() {
           <p className="mb-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
             Audio Preview
           </p>
-          <audio src={audioPreviewUrl} controls className="w-full" />
+          <audio dir="ltr" src={audioPreviewUrl} controls className="w-full" />
         </div>
       ) : null}
 

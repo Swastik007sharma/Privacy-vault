@@ -2,7 +2,9 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { CheckCircle2, CloudDownload, Loader2 } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { getToolBySlug } from "@/config/tools";
+import type { AppLocale } from "@/i18n/routing";
 import {
   disableToolOffline,
   enableToolOffline,
@@ -24,6 +26,9 @@ export function OfflineToggleButton({
   variant = "pill",
   className = "",
 }: OfflineToggleButtonProps) {
+  const locale = useLocale() as AppLocale;
+  const t = useTranslations("Offline");
+  const tTools = useTranslations("Tools");
   const enabledSlugs = useSyncExternalStore(
     subscribeOfflineTools,
     getEnabledOfflineSlugs,
@@ -56,7 +61,7 @@ export function OfflineToggleButton({
       if (isPinned) {
         await disableToolOffline(slug);
       } else {
-        await enableToolOffline(slug, setProgress);
+        await enableToolOffline(slug, setProgress, locale);
       }
     } catch (err) {
       setError(
@@ -68,23 +73,25 @@ export function OfflineToggleButton({
     }
   };
 
+  const toolName = tTools(`${slug}.name`);
+
   const buttonLabel = isBusy
     ? progress > 0
-      ? `Saving ${progress}%`
-      : "Saving..."
+      ? t("savingPct", { percent: progress })
+      : t("saving")
     : isPinned
       ? variant === "header"
-        ? "Saved Offline"
-        : "Offline"
+        ? t("savedOffline")
+        : t("pillLabel")
       : variant === "header"
         ? isVideo
-          ? "Save Offline (~31 MB)"
-          : "Save Offline"
-        : "Offline";
+          ? t("saveOfflineVideo")
+          : t("saveOffline")
+        : t("pillLabel");
 
   const ariaLabel = isPinned
-    ? `Remove ${tool.name} from offline storage`
-    : `Save ${tool.name} for offline use${isVideo ? " (includes ~31 MB video engine)" : ""}`;
+    ? `${toolName} — ${t("savedOffline")}`
+    : `${toolName} — ${isVideo ? t("saveOfflineVideo") : t("saveOffline")}`;
 
   return (
     <div className={`inline-flex flex-col items-end ${className}`}>

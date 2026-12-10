@@ -117,7 +117,10 @@ export function FileQueueList({
                     <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
                       {item.file.name}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p
+                      dir="ltr"
+                      className="text-xs text-slate-500 dark:text-slate-400"
+                    >
                       {formatBytes(item.file.size)}
                       {item.meta ? ` • ${item.meta}` : ""}
                     </p>

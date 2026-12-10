@@ -178,12 +178,16 @@ export function TrimVideoTool() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                   <label htmlFor="trim-start-range">Start Time</label>
-                  <span className="font-mono text-sky-700 dark:text-sky-400">
+                  <span
+                    dir="ltr"
+                    className="font-mono text-sky-700 dark:text-sky-400"
+                  >
                     {formatSecondsToTimestamp(startSeconds)}
                   </span>
                 </div>
                 <input
                   id="trim-start-range"
+                  dir="ltr"
                   type="range"
                   min={0}
                   max={maxRange}
@@ -194,6 +198,7 @@ export function TrimVideoTool() {
                 />
                 <input
                   aria-label="Start time in seconds"
+                  dir="ltr"
                   type="number"
                   min={0}
                   max={maxRange}
@@ -207,12 +212,16 @@ export function TrimVideoTool() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
                   <label htmlFor="trim-end-range">End Time</label>
-                  <span className="font-mono text-sky-700 dark:text-sky-400">
+                  <span
+                    dir="ltr"
+                    className="font-mono text-sky-700 dark:text-sky-400"
+                  >
                     {formatSecondsToTimestamp(endSeconds)}
                   </span>
                 </div>
                 <input
                   id="trim-end-range"
+                  dir="ltr"
                   type="range"
                   min={0}
                   max={maxRange}
@@ -223,6 +232,7 @@ export function TrimVideoTool() {
                 />
                 <input
                   aria-label="End time in seconds"
+                  dir="ltr"
                   type="number"
                   min={0.1}
                   max={maxRange}

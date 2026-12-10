@@ -48,6 +48,7 @@ function VideoPreviewPlayerInner({
 
   return (
     <div
+      dir="ltr"
       className={`relative flex aspect-video w-full max-h-[65vh] items-center justify-center overflow-hidden rounded-xl bg-black ${className}`}
     >
       <video
