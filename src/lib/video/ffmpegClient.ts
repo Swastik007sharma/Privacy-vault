@@ -71,6 +71,9 @@ type FfmpegMessageType =
   | "READ_FILE"
   | "DELETE_FILE"
   | "CREATE_DIR"
+  | "DELETE_DIR"
+  | "MOUNT"
+  | "UNMOUNT"
   | "LOG"
   | "PROGRESS"
   | "ERROR";
@@ -251,6 +254,26 @@ class FfmpegWorkerClient {
   createDir(path: string): Promise<boolean> {
     return this.send<boolean>("CREATE_DIR", { path });
   }
+
+  deleteDir(path: string): Promise<boolean> {
+    return this.send<boolean>("DELETE_DIR", { path });
+  }
+
+  mountWorkerFs(
+    mountPoint: string,
+    fileName: string,
+    data: Blob
+  ): Promise<boolean> {
+    return this.send<boolean>("MOUNT", {
+      fsType: "WORKERFS",
+      options: { blobs: [{ name: fileName, data }] },
+      mountPoint,
+    });
+  }
+
+  unmount(mountPoint: string): Promise<boolean> {
+    return this.send<boolean>("UNMOUNT", { mountPoint });
+  }
 }
 
 let ffmpegInstance: FfmpegWorkerClient | null = null;
@@ -331,24 +354,57 @@ export async function runFfmpegJob(
     onProgress?.(clamped);
   };
 
+  let memfsWritten = false;
+  let mountedPoint: string | null = null;
+
   ffmpeg.on("log", handleLog);
   ffmpeg.on("progress", handleProgress);
 
   try {
-    onStatus?.("Loading video into browser memory...");
+    onStatus?.("Mounting video locally...");
     onProgress?.(0);
 
-    const slashIndex = inputFileName.lastIndexOf("/");
-    if (slashIndex > 0) {
-      const parentDir = inputFileName.slice(0, slashIndex);
-      await ffmpeg.createDir(parentDir).catch(() => undefined);
+    let effectiveArgs = args;
+    const baseName = inputFileName.split("/").pop() || "input.mp4";
+    const mountPoint = "/workfs";
+
+    // Try zero-copy WORKERFS mount first so large videos read directly from Blob
+    // without duplicating full bytes into MEMFS; fall back to MEMFS automatically.
+    try {
+      await ffmpeg.unmount(mountPoint).catch(() => undefined);
+      await ffmpeg.deleteDir(mountPoint).catch(() => undefined);
+      await ffmpeg.createDir(mountPoint);
+      const mounted = await ffmpeg.mountWorkerFs(
+        mountPoint,
+        baseName,
+        inputFile
+      );
+      if (mounted) {
+        mountedPoint = mountPoint;
+        const mountedInputPath = `${mountPoint}/${baseName}`;
+        effectiveArgs = args.map((arg) =>
+          arg === inputFileName ? mountedInputPath : arg
+        );
+      }
+    } catch {
+      mountedPoint = null;
     }
 
-    const inputBytes = await fetchFile(inputFile);
-    await ffmpeg.writeFile(inputFileName, inputBytes);
+    if (!mountedPoint) {
+      onStatus?.("Loading video into browser memory...");
+      const slashIndex = inputFileName.lastIndexOf("/");
+      if (slashIndex > 0) {
+        const parentDir = inputFileName.slice(0, slashIndex);
+        await ffmpeg.createDir(parentDir).catch(() => undefined);
+      }
+
+      const inputBytes = await fetchFile(inputFile);
+      await ffmpeg.writeFile(inputFileName, inputBytes);
+      memfsWritten = true;
+    }
 
     onStatus?.("Processing video locally...");
-    const exitCode = await ffmpeg.exec(args);
+    const exitCode = await ffmpeg.exec(effectiveArgs);
     if (exitCode !== 0) {
       const diagnostic = pickDiagnosticLog(logRing);
       throw new Error(
@@ -377,7 +433,13 @@ export async function runFfmpegJob(
   } finally {
     ffmpeg.off("log", handleLog);
     ffmpeg.off("progress", handleProgress);
-    await ffmpeg.deleteFile(inputFileName).catch(() => undefined);
+    if (mountedPoint) {
+      await ffmpeg.unmount(mountedPoint).catch(() => undefined);
+      await ffmpeg.deleteDir(mountedPoint).catch(() => undefined);
+    }
+    if (memfsWritten) {
+      await ffmpeg.deleteFile(inputFileName).catch(() => undefined);
+    }
     await ffmpeg.deleteFile(outputFileName).catch(() => undefined);
   }
 }
@@ -387,7 +449,7 @@ export function sanitizeVideoExtension(
   fallback = "mp4"
 ): string {
   const ext = fileName.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "");
-  if (ext && ["mp4", "mov", "webm", "mkv", "m4v"].includes(ext)) {
+  if (ext && ["mp4", "mov", "webm", "mkv", "m4v", "avi"].includes(ext)) {
     return ext;
   }
   return fallback;
