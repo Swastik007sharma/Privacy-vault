@@ -233,13 +233,12 @@ export function CommandPalette() {
         onClick={openPalette}
         aria-label={tCmd("triggerLabel")}
         title={tCmd("triggerLabel")}
-        className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-slate-100 px-2.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-200/70 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:bg-slate-700 dark:hover:text-white"
+        className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-slate-100 px-2.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-200/70 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:bg-slate-700 dark:hover:text-white"
       >
         <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span className="hidden sm:inline">{tCmd("triggerShort")}</span>
         <kbd
           dir="ltr"
-          className="hidden rounded-md border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500 sm:inline dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
+          className="hidden rounded-md border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500 lg:inline dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
         >
           {shortcutLabel}
         </kbd>

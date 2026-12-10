@@ -9,10 +9,10 @@
     "offlineDescription": "Şu anda çevrimdışısınız. Sabitlenen LocalVault araçları tarayıcınızda yerel olarak çalışmaya devam eder."
   },
   "Navbar": {
-    "pdfTools": "PDF Araçları",
-    "imageTools": "Görsel Araçları",
-    "videoTools": "Video Araçları",
-    "privacyTools": "Gizlilik Araçları",
+    "pdfTools": "PDF",
+    "imageTools": "Görsel",
+    "videoTools": "Video",
+    "privacyTools": "Gizlilik",
     "privacyCompact": "%100 Yerel • Yükleme Yok",
     "privacyFull": "%100 İstemci Taraflı • Sunucuya Yükleme Yok",
     "offlineReady": "Çevrimdışı Hazır",
@@ -21,7 +21,9 @@
     "languageLabel": "Dil seçin",
     "themeLight": "Açık",
     "themeDark": "Koyu",
-    "themeSystem": "Sistem"
+    "themeSystem": "Sistem",
+    "menuOpen": "Menüyü aç",
+    "menuClose": "Menüyü kapat"
   },
   "Footer": {
     "description": "Bellek içi Web Workers, sıfır kopyalı WORKERFS WebAssembly bağlama, HTML5 Canvas ve Web Crypto ile güçlendirilmiş gizlilik odaklı PDF, Görsel, Video ve Güvenlik araçları. Dosyalarınız tarayıcınızdan asla çıkmaz.",

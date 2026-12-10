@@ -9,10 +9,10 @@
     "offlineDescription": "You are currently offline. Pinned LocalVault tools remain available locally in your browser."
   },
   "Navbar": {
-    "pdfTools": "PDF Tools",
-    "imageTools": "Image Tools",
-    "videoTools": "Video Tools",
-    "privacyTools": "Privacy Tools",
+    "pdfTools": "PDF",
+    "imageTools": "Image",
+    "videoTools": "Video",
+    "privacyTools": "Privacy",
     "privacyCompact": "100% Local • Zero Uploads",
     "privacyFull": "100% Client-Side • Zero Server Uploads",
     "offlineReady": "Offline Ready",
@@ -21,7 +21,9 @@
     "languageLabel": "Select language",
     "themeLight": "Light",
     "themeDark": "Dark",
-    "themeSystem": "System"
+    "themeSystem": "System",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu"
   },
   "Footer": {
     "description": "Privacy-first PDF, Image, Video, and Security utilities powered by in-memory Web Workers, zero-copy WORKERFS WebAssembly mounts, HTML5 Canvas, and Web Crypto. Your files never leave your browser.",

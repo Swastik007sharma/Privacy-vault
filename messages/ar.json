@@ -9,10 +9,10 @@
     "offlineDescription": "أنت غير متصل بالإنترنت حالياً. تستمر أدوات LocalVault المثبتة في العمل محلياً داخل متصفحك."
   },
   "Navbar": {
-    "pdfTools": "أدوات PDF",
-    "imageTools": "أدوات الصور",
-    "videoTools": "أدوات الفيديو",
-    "privacyTools": "أدوات الخصوصية",
+    "pdfTools": "PDF",
+    "imageTools": "الصور",
+    "videoTools": "الفيديو",
+    "privacyTools": "الخصوصية",
     "privacyCompact": "100% محلي • دون رفع",
     "privacyFull": "معالجة محلية 100% • دون رفع للخادم",
     "offlineReady": "جاهز دون إنترنت",
@@ -21,7 +21,9 @@
     "languageLabel": "اختر اللغة",
     "themeLight": "فاتح",
     "themeDark": "داكن",
-    "themeSystem": "النظام"
+    "themeSystem": "النظام",
+    "menuOpen": "فتح القائمة",
+    "menuClose": "إغلاق القائمة"
   },
   "Footer": {
     "description": "أدوات PDF والصور والفيديو والأمان بخصوصية تامة، مدعومة بـ Web Workers في الذاكرة وتركيب WORKERFS WebAssembly دون نسخ (zero-copy) وHTML5 Canvas وWeb Crypto. ملفاتك لا تغادر متصفحك أبداً.",

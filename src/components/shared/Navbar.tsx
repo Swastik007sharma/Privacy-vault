@@ -2,8 +2,8 @@ import { Lock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CommandPalette } from "@/components/shared/CommandPalette";
 import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
+import { NavbarMobileDrawer } from "@/components/shared/NavbarMobileDrawer";
 import { OfflineStatusPill } from "@/components/shared/OfflineStatusPill";
-import { PrivacyBadge } from "@/components/shared/PrivacyBadge";
 import { PwaInstallButton } from "@/components/shared/PwaInstallButton";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { SITE_NAME } from "@/config/tools";
@@ -14,7 +14,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2.5 px-4 sm:px-6 lg:gap-4">
+      <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-slate-900 transition-opacity hover:opacity-85 dark:text-white"
@@ -28,7 +28,7 @@ export function Navbar() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden shrink-0 items-center gap-3.5 text-sm font-medium text-slate-600 md:flex lg:gap-5 dark:text-slate-300"
+          className="hidden shrink-0 items-center gap-4 text-sm font-medium text-slate-600 lg:flex xl:gap-6 dark:text-slate-300"
         >
           <Link
             href="/#pdf-tools"
@@ -57,16 +57,16 @@ export function Navbar() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <div className="hidden shrink-0 lg:inline-flex">
-            <PrivacyBadge compact />
-          </div>
           <div className="hidden shrink-0 xl:inline-flex">
             <OfflineStatusPill />
           </div>
-          <PwaInstallButton variant="navbar" />
+          <div className="hidden shrink-0 lg:inline-flex">
+            <PwaInstallButton variant="navbar" />
+          </div>
           <CommandPalette />
           <LanguageSwitcher />
           <ThemeToggle />
+          <NavbarMobileDrawer />
         </div>
       </div>
     </header>

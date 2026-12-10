@@ -9,10 +9,10 @@
     "offlineDescription": "आप अभी ऑफ़लाइन हैं। LocalVault में सेव किए गए टूल्स आपके ब्राउज़र में लोकल रूप से काम करते रहेंगे।"
   },
   "Navbar": {
-    "pdfTools": "PDF टूल्स",
-    "imageTools": "इमेज टूल्स",
-    "videoTools": "वीडियो टूल्स",
-    "privacyTools": "प्राइवेसी टूल्स",
+    "pdfTools": "PDF",
+    "imageTools": "इमेज",
+    "videoTools": "वीडियो",
+    "privacyTools": "गोपनीयता",
     "privacyCompact": "100% लोकल • शून्य अपलोड",
     "privacyFull": "100% क्लाइंट-साइड • कोई सर्वर अपलोड नहीं",
     "offlineReady": "ऑफ़लाइन तैयार",
@@ -21,7 +21,9 @@
     "languageLabel": "भाषा चुनें",
     "themeLight": "लाइट",
     "themeDark": "डार्क",
-    "themeSystem": "सिस्टम"
+    "themeSystem": "सिस्टम",
+    "menuOpen": "मेनू खोलें",
+    "menuClose": "मेनू बंद करें"
   },
   "Footer": {
     "description": "इन-मेमोरी Web Workers, ज़ीरो-कॉपी WORKERFS WebAssembly माउंट्स, HTML5 Canvas और Web Crypto द्वारा संचालित गोपनीयता-प्रथम PDF, इमेज, वीडियो और सुरक्षा टूल। आपकी फ़ाइलें कभी आपका ब्राउज़र नहीं छोड़तीं।",

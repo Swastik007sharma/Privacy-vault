@@ -9,10 +9,10 @@
     "offlineDescription": "Vous êtes actuellement hors ligne. Les outils LocalVault enregistrés restent utilisables localement."
   },
   "Navbar": {
-    "pdfTools": "Outils PDF",
+    "pdfTools": "PDF",
     "imageTools": "Image",
     "videoTools": "Vidéo",
-    "privacyTools": "Confidentialité",
+    "privacyTools": "Sécurité",
     "privacyCompact": "100 % Local • Zéro Envoi",
     "privacyFull": "100 % Côté Client • Zéro Envoi Serveur",
     "offlineReady": "Prêt Hors Ligne",
@@ -21,7 +21,9 @@
     "languageLabel": "Choisir la langue",
     "themeLight": "Clair",
     "themeDark": "Sombre",
-    "themeSystem": "Système"
+    "themeSystem": "Système",
+    "menuOpen": "Ouvrir le menu",
+    "menuClose": "Fermer le menu"
   },
   "Footer": {
     "description": "Utilitaires PDF, Image, Vidéo et Sécurité axés sur la confidentialité, propulsés par Web Workers en mémoire, montages WebAssembly WORKERFS zéro copie, HTML5 Canvas et Web Crypto. Vos fichiers ne quittent jamais votre navigateur.",

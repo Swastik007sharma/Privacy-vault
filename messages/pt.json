@@ -9,10 +9,10 @@
     "offlineDescription": "Você está offline no momento. As ferramentas fixadas do LocalVault continuam funcionando localmente no seu navegador."
   },
   "Navbar": {
-    "pdfTools": "Ferramentas PDF",
-    "imageTools": "Ferramentas de Imagem",
-    "videoTools": "Ferramentas de Vídeo",
-    "privacyTools": "Ferramentas de Privacidade",
+    "pdfTools": "PDF",
+    "imageTools": "Imagem",
+    "videoTools": "Vídeo",
+    "privacyTools": "Privacidade",
     "privacyCompact": "100% Local • Zero Uploads",
     "privacyFull": "100% Client-Side • Zero Envios ao Servidor",
     "offlineReady": "Pronto Offline",
@@ -21,7 +21,9 @@
     "languageLabel": "Selecionar idioma",
     "themeLight": "Claro",
     "themeDark": "Escuro",
-    "themeSystem": "Sistema"
+    "themeSystem": "Sistema",
+    "menuOpen": "Abrir menu",
+    "menuClose": "Fechar menu"
   },
   "Footer": {
     "description": "Utilitários de PDF, Imagem, Vídeo e Segurança com foco em privacidade, movidos por Web Workers em memória, montagens WebAssembly WORKERFS sem cópia, HTML5 Canvas e Web Crypto. Seus arquivos nunca saem do navegador.",

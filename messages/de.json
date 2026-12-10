@@ -9,10 +9,10 @@
     "offlineDescription": "Sie sind offline. Gespeicherte LocalVault-Tools bleiben weiterhin lokal in Ihrem Browser nutzbar."
   },
   "Navbar": {
-    "pdfTools": "PDF-Tools",
-    "imageTools": "Bildtools",
-    "videoTools": "Videotools",
-    "privacyTools": "Datenschutz",
+    "pdfTools": "PDF",
+    "imageTools": "Bild",
+    "videoTools": "Video",
+    "privacyTools": "Schutz",
     "privacyCompact": "100 % Lokal • Keine Uploads",
     "privacyFull": "100 % Clientseitig • Keine Server-Uploads",
     "offlineReady": "Offline Bereit",
@@ -21,7 +21,9 @@
     "languageLabel": "Sprache wählen",
     "themeLight": "Hell",
     "themeDark": "Dunkel",
-    "themeSystem": "System"
+    "themeSystem": "System",
+    "menuOpen": "Menü öffnen",
+    "menuClose": "Menü schließen"
   },
   "Footer": {
     "description": "Datenschutzorientierte PDF-, Bild-, Video- und Sicherheits-Tools mit In-Memory Web Workern, Zero-Copy-WORKERFS WebAssembly-Mounts, HTML5 Canvas und Web Crypto. Ihre Dateien verlassen niemals Ihren Browser.",

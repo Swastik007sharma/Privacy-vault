@@ -9,7 +9,7 @@
     "offlineDescription": "Estás sin conexión. Las herramientas guardadas de LocalVault siguen funcionando localmente en tu navegador."
   },
   "Navbar": {
-    "pdfTools": "Herramientas PDF",
+    "pdfTools": "PDF",
     "imageTools": "Imagen",
     "videoTools": "Video",
     "privacyTools": "Privacidad",
@@ -21,7 +21,9 @@
     "languageLabel": "Cambiar idioma",
     "themeLight": "Claro",
     "themeDark": "Oscuro",
-    "themeSystem": "Sistema"
+    "themeSystem": "Sistema",
+    "menuOpen": "Abrir menú",
+    "menuClose": "Cerrar menú"
   },
   "Footer": {
     "description": "Utilidades de PDF, Imagen, Video y Seguridad centradas en la privacidad con Web Workers en memoria, montajes WebAssembly WORKERFS sin copias, HTML5 Canvas y Web Crypto. Tus archivos nunca salen de tu navegador.",

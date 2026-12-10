@@ -5,13 +5,15 @@ import { Monitor, Moon, Sun } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 
-const THEME_OPTIONS = [
-  { id: "light", key: "themeLight", icon: Sun },
-  { id: "dark", key: "themeDark", icon: Moon },
-  { id: "system", key: "themeSystem", icon: Monitor },
-] as const;
+const THEME_CYCLE = ["system", "light", "dark"] as const;
+type ThemeMode = (typeof THEME_CYCLE)[number];
 
 const emptySubscribe = () => () => {};
+
+function getNextTheme(current: ThemeMode): ThemeMode {
+  const index = THEME_CYCLE.indexOf(current);
+  return THEME_CYCLE[(index + 1) % THEME_CYCLE.length];
+}
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
@@ -26,38 +28,36 @@ export function ThemeToggle() {
     return (
       <div
         aria-hidden="true"
-        className="h-9 w-[106px] shrink-0 rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-800"
+        className="h-9 w-9 shrink-0 rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-800"
       />
     );
   }
 
+  const current: ThemeMode =
+    theme === "light" || theme === "dark" || theme === "system"
+      ? theme
+      : "system";
+  const next = getNextTheme(current);
+
+  const labelFor = (mode: ThemeMode) =>
+    mode === "light"
+      ? t("themeLight")
+      : mode === "dark"
+        ? t("themeDark")
+        : t("themeSystem");
+
+  const tooltip = `${labelFor(current)} → ${labelFor(next)}`;
+  const Icon = current === "light" ? Sun : current === "dark" ? Moon : Monitor;
+
   return (
-    <div
-      role="group"
-      aria-label="Color theme"
-      className="inline-flex shrink-0 items-center rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-800"
+    <button
+      type="button"
+      onClick={() => setTheme(next)}
+      aria-label={tooltip}
+      title={tooltip}
+      className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-200/70 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-700 dark:hover:text-white"
     >
-      {THEME_OPTIONS.map(({ id, key, icon: Icon }) => {
-        const label = t(key);
-        const isActive = (theme ?? "system") === id;
-        return (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setTheme(id)}
-            aria-label={label}
-            aria-pressed={isActive}
-            title={label}
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
-              isActive
-                ? "bg-white text-slate-900 shadow-xs dark:bg-slate-950 dark:text-sky-400"
-                : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
-            }`}
-          >
-            <Icon className="h-4 w-4" aria-hidden="true" />
-          </button>
-        );
-      })}
-    </div>
+      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+    </button>
   );
 }

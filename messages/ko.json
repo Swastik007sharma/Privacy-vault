@@ -9,10 +9,10 @@
     "offlineDescription": "현재 오프라인 상태입니다. 저장해 둔 LocalVault 도구는 브라우저에서 계속 로컬로 작동합니다."
   },
   "Navbar": {
-    "pdfTools": "PDF 도구",
+    "pdfTools": "PDF",
     "imageTools": "이미지",
-    "videoTools": "비디오",
-    "privacyTools": "개인정보 보호",
+    "videoTools": "동영상",
+    "privacyTools": "보안",
     "privacyCompact": "100% 로컬 • 업로드 없음",
     "privacyFull": "100% 브라우저 처리 • 서버 업로드 없음",
     "offlineReady": "오프라인 지원",
@@ -21,7 +21,9 @@
     "languageLabel": "언어 선택",
     "themeLight": "라이트",
     "themeDark": "다크",
-    "themeSystem": "시스템"
+    "themeSystem": "시스템",
+    "menuOpen": "메뉴 열기",
+    "menuClose": "메뉴 닫기"
   },
   "Footer": {
     "description": "인메모리 Web Workers, 제로 카피 WORKERFS WebAssembly 마운트, HTML5 Canvas 및 Web Crypto로 구동되는 프라이버시 우선 PDF, 이미지, 동영상 및 보안 도구. 파일은 브라우저 밖으로 절대 나가지 않습니다.",
