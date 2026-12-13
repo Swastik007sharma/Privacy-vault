@@ -19,7 +19,16 @@ export async function generateMetadata({
   const locale: AppLocale = hasLocale(routing.locales, rawLocale)
     ? rawLocale
     : routing.defaultLocale;
-  return buildHomeMetadata(locale);
+  const metadata = await buildHomeMetadata(locale);
+  if (locale === "tr") {
+    return {
+      ...metadata,
+      title: {
+        absolute: "LocalVault — Çevrimdışı PDF, Görsel ve Video Araçları",
+      },
+    };
+  }
+  return metadata;
 }
 
 export default async function HomePage({
