@@ -1,0 +1,39 @@
+# LocalVault
+
+> Free, ad-free, 100% client-side file utility suite for PDF, Image, Video, and Security tasks. All file processing executes locally inside the user's browser using Web Workers, HTML5 Canvas, Web Crypto (AES-256-GCM), and single-threaded WebAssembly (FFmpeg.wasm with zero-copy WORKERFS)—files are never uploaded to external servers.
+
+## Key Capabilities
+- **Zero-Upload Privacy:** Every file operation runs strictly in browser memory on the user's device with zero server uploads, zero file logging, and zero user accounts required.
+- **Offline PWA Support:** Users can pin individual tools or entire categories for offline usage via Cache Storage and Service Workers.
+- **Workflow Chaining:** Output files from one tool can be piped directly into another tool in browser memory without re-downloading.
+- **Multilingual Localization:** Available in 10 languages with localized URLs and `hreflang` alternates: English (`/`), Hindi (`/hi`), Spanish (`/es`), German (`/de`), French (`/fr`), Japanese (`/ja`), Korean (`/ko`), Arabic RTL (`/ar`), Turkish (`/tr`), and Portuguese (`/pt`).
+
+## PDF Tools
+- [Merge PDF](https://local-vault.kitsaws.me/tools/merge-pdf): Combine multiple PDF documents into a single file locally.
+- [Split PDF](https://local-vault.kitsaws.me/tools/split-pdf): Extract specific page ranges or split PDFs into individual documents.
+- [PDF to Image](https://local-vault.kitsaws.me/tools/pdf-to-image): Render PDF pages as crisp PNG or JPG images in the browser.
+- [Image to PDF](https://local-vault.kitsaws.me/tools/image-to-pdf): Convert and combine JPG, PNG, or WebP images into a multi-page PDF.
+- [Organize PDF](https://local-vault.kitsaws.me/tools/organize-pdf): Reorder, rotate, or delete pages inside a PDF visually.
+
+## Image Tools
+- [Compress Image](https://local-vault.kitsaws.me/tools/compress-image): Batch-compress JPG, PNG, and WebP images inside a local Web Worker with live Before vs. After savings.
+- [Resize Image](https://local-vault.kitsaws.me/tools/resize-image): Scale images to exact pixel dimensions or percentage presets.
+- [Crop Image](https://local-vault.kitsaws.me/tools/crop-image): Crop, rotate, and flip images interactively with aspect-ratio presets.
+- [Convert Image](https://local-vault.kitsaws.me/tools/convert-image): Convert images locally between PNG, JPG, and WebP formats.
+
+## Video Tools
+- [Trim Video](https://local-vault.kitsaws.me/tools/trim-video): Cut start and end timestamps from video clips locally in the browser.
+- [Video to Audio](https://local-vault.kitsaws.me/tools/video-to-audio): Extract audio tracks from video files without uploading.
+- [Mute Video](https://local-vault.kitsaws.me/tools/mute-video): Strip audio streams from videos locally.
+- [Video to GIF](https://local-vault.kitsaws.me/tools/video-to-gif): Convert short video clips into animated GIFs in browser memory.
+- [Compress Video](https://local-vault.kitsaws.me/tools/compress-video): Reduce video file size locally using single-threaded FFmpeg.wasm and zero-copy WORKERFS.
+- [Convert Video](https://local-vault.kitsaws.me/tools/convert-video): Transcode video files between common web formats locally.
+
+## Privacy & Security Tools
+- [Remove EXIF Data](https://local-vault.kitsaws.me/tools/remove-exif): Inspect and strip hidden GPS coordinates, camera metadata, and EXIF tags from photos.
+- [Redact PDF](https://local-vault.kitsaws.me/tools/redact-pdf): Permanently black out sensitive text or regions on PDF pages via pixel flattening.
+- [Encrypt & Decrypt File](https://local-vault.kitsaws.me/tools/encrypt-file): Encrypt and decrypt any file locally using password-derived AES-256-GCM via the Web Crypto API.
+
+## Site Resources
+- [Homepage](https://local-vault.kitsaws.me/): Main tool directory across PDF, Image, Video, and Privacy categories.
+- [XML Sitemap](https://local-vault.kitsaws.me/sitemap.xml): Full localized sitemap covering all 10 languages and 18 tools.
