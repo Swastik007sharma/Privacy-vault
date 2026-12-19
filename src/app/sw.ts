@@ -120,6 +120,7 @@ const serwist = new Serwist({
         sameOrigin &&
         (pathname.startsWith("/_next/static/") ||
           pathname.startsWith("/ffmpeg/") ||
+          pathname.startsWith("/heic/") ||
           pathname === "/pdf.worker.min.mjs" ||
           pathname === "/browser-image-compression.js"),
       handler: new CacheFirst({

@@ -8,6 +8,13 @@ import {
   FileQueueList,
   type QueuedFileItem,
 } from "@/components/shared/FileQueueList";
+import { HeicDecodingBanner } from "@/components/tools/image/HeicDecodingBanner";
+import {
+  decodeIncomingImageFiles,
+  IMAGE_ACCEPT_WITH_HEIC,
+  IMAGE_EXTENSIONS_WITH_HEIC,
+  isHeicFile,
+} from "@/lib/image/heicDecoder";
 import { convertImagesToPdf } from "@/lib/pdf/imageToPdf";
 import type { ProcessedFileResult } from "@/types/tools";
 import type { PdfMarginOption, PdfPageSizeOption } from "@/workers/pdf.worker";
@@ -18,6 +25,7 @@ export function ImageToPdfTool() {
   const [margin, setMargin] = useState<PdfMarginOption>("small");
   const [outputName, setOutputName] = useState("images-bundle.pdf");
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isDecodingHeic, setIsDecodingHeic] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [results, setResults] = useState<ProcessedFileResult[]>([]);
   const queueRef = useRef<QueuedFileItem[]>([]);
@@ -34,15 +42,36 @@ export function ImageToPdfTool() {
     };
   }, []);
 
-  const handleFilesSelected = useCallback((files: File[]) => {
+  const handleFilesSelected = useCallback(async (files: File[]) => {
     setError(null);
     setResults([]);
-    const added: QueuedFileItem[] = files.map((file) => ({
-      id: crypto.randomUUID(),
-      file,
-      previewUrl: URL.createObjectURL(file),
-    }));
-    setQueue((prev) => [...prev, ...added]);
+
+    if (files.some((file) => isHeicFile(file))) {
+      setIsDecodingHeic(true);
+    }
+
+    try {
+      const normalized = await decodeIncomingImageFiles(files, {
+        target: "jpeg",
+        quality: 0.94,
+      });
+
+      const added: QueuedFileItem[] = normalized.map(({ file, wasHeic }) => ({
+        id: crypto.randomUUID(),
+        file,
+        meta: wasHeic ? "HEIC → JPEG" : undefined,
+        previewUrl: URL.createObjectURL(file),
+      }));
+      setQueue((prev) => [...prev, ...added]);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to decode HEIC/HEIF image locally."
+      );
+    } finally {
+      setIsDecodingHeic(false);
+    }
   }, []);
 
   const handleMove = useCallback((index: number, direction: -1 | 1) => {
@@ -102,14 +131,16 @@ export function ImageToPdfTool() {
   return (
     <div className="space-y-6">
       <FileDropzone
-        accept="image/jpeg,image/png,image/webp"
-        acceptedExtensions={["jpg", "jpeg", "png", "webp"]}
+        accept={IMAGE_ACCEPT_WITH_HEIC}
+        acceptedExtensions={IMAGE_EXTENSIONS_WITH_HEIC}
         multiple
-        title="Drop JPG, PNG, or WebP images here"
+        title="Drop JPG, PNG, WebP, or HEIC images here"
         subtitle="Combine multiple photos into a single PDF with custom page sizing"
-        disabled={isProcessing}
+        disabled={isProcessing || isDecodingHeic}
         onFilesSelected={handleFilesSelected}
       />
+
+      <HeicDecodingBanner visible={isDecodingHeic} />
 
       <FileQueueList
         items={queue}

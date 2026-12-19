@@ -15,6 +15,12 @@ import {
   FileQueueList,
   type QueuedFileItem,
 } from "@/components/shared/FileQueueList";
+import { HeicDecodingBanner } from "@/components/tools/image/HeicDecodingBanner";
+import {
+  decodeIncomingImageFiles,
+  IMAGE_ACCEPT_WITH_HEIC,
+  IMAGE_EXTENSIONS_WITH_HEIC,
+} from "@/lib/image/heicDecoder";
 import {
   inspectImageMetadata,
   scrubImageMetadata,
@@ -67,10 +73,16 @@ export function RemoveExifTool() {
       });
 
       try {
+        const normalized = await decodeIncomingImageFiles(files, {
+          target: "jpeg",
+          quality: 0.95,
+          preserveExif: true,
+        });
+
         const parsed = await Promise.all(
-          files.map(async (file): Promise<InspectedEntry> => {
+          normalized.map(async ({ file, wasHeic }): Promise<InspectedEntry> => {
             let report: ImageMetadataReport | null = null;
-            let meta = "Image";
+            let meta = wasHeic ? "HEIC → JPEG" : "Image";
             try {
               report = await inspectImageMetadata(file);
               const tagCount =
@@ -82,7 +94,7 @@ export function RemoveExifTool() {
                   ? `${report.hasGps ? "GPS + " : ""}${report.segmentNames.join(", ") || "Metadata detected"}`
                   : "No EXIF/GPS detected";
             } catch {
-              meta = "Image";
+              meta = wasHeic ? "HEIC → JPEG" : "Image";
             }
             return {
               item: {
@@ -95,6 +107,12 @@ export function RemoveExifTool() {
           })
         );
         setEntries((prev) => [...prev, ...parsed]);
+      } catch (err) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Failed to inspect uploaded image(s)."
+        );
       } finally {
         setIsInspecting(false);
       }
@@ -152,13 +170,18 @@ export function RemoveExifTool() {
   return (
     <div className="space-y-6">
       <FileDropzone
-        accept="image/jpeg,image/png,image/webp"
-        acceptedExtensions={["jpg", "jpeg", "png", "webp"]}
+        accept={IMAGE_ACCEPT_WITH_HEIC}
+        acceptedExtensions={IMAGE_EXTENSIONS_WITH_HEIC}
         multiple
-        title="Drop JPG, PNG, or WebP photos to inspect & strip metadata"
+        title="Drop JPG, PNG, WebP, or HEIC photos to inspect & strip metadata"
         subtitle="Inspects Camera, Date, Software, and GPS tags locally • Strips EXIF, XMP & IPTC"
         disabled={isScrubbing || isInspecting}
         onFilesSelected={handleFilesSelected}
+      />
+
+      <HeicDecodingBanner
+        visible={isInspecting}
+        label="Inspecting metadata (and decoding any HEIC/HEIF photos locally)..."
       />
 
       {isInspecting ? (

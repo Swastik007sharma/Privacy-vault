@@ -75,7 +75,7 @@ export function getChainedToolSuggestions(
     candidates = ["encrypt-file"];
   } else if (
     lowerMime.startsWith("image/") ||
-    /\.(jpg|jpeg|png|webp)$/.test(lowerName)
+    /\.(jpg|jpeg|png|webp|heic|heif)$/.test(lowerName)
   ) {
     candidates = [
       "compress-image",

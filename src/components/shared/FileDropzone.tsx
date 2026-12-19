@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { UploadCloud, AlertCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { consumeChainedFiles } from "@/lib/chaining/fileTransferStore";
+import { HEIC_MIME_TYPES } from "@/lib/image/heicDecoder";
 
 interface FileDropzoneProps {
   accept: string;
@@ -56,6 +57,8 @@ export function FileDropzone({
         const nameExt = file.name.split(".").pop()?.toLowerCase() ?? "";
         const mimeMatch =
           (normalizedExts.includes("pdf") && file.type === "application/pdf") ||
+          ((normalizedExts.includes("heic") || normalizedExts.includes("heif")) &&
+            HEIC_MIME_TYPES.has(file.type.toLowerCase())) ||
           (normalizedExts.some((e) =>
             ["jpg", "jpeg", "png", "webp"].includes(e)
           ) &&

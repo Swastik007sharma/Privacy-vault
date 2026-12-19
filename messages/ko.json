@@ -55,13 +55,14 @@
     "resetFilters": "검색 및 필터 초기화",
     "dropRouter": {
       "prompt": "파일을 끌어다 놓으면 알맞은 도구로 바로 이동합니다",
-      "microCopy": "PDF, 이미지, 동영상, 모든 파일 • 서버 업로드 없음 • 로컬 실행",
+      "microCopy": "PDF, 이미지(JPG/PNG/WebP/HEIC), 동영상, 모든 파일 • 서버 업로드 없음 • 로컬 실행",
       "browse": "파일 선택",
       "filesReady": "{count}개 파일 준비됨",
       "chooseTool": "바로 열기:",
       "clearFiles": "파일 지우기",
       "otherHint": "모든 파일 형식을 Web Crypto AES-256-GCM으로 브라우저에서 로컬 암호화·복호화할 수 있습니다.",
-      "mixedHint": "여러 파일 형식이 섞여 있습니다. 모두 암호화하거나 일치하는 PDF·이미지를 여세요."
+      "mixedHint": "여러 파일 형식이 섞여 있습니다. 모두 암호화하거나 일치하는 PDF·이미지를 여세요.",
+      "heicHint": "iPhone HEIC/HEIF 사진은 변환·편집 전에 WebAssembly를 통해 100% 로컬로 디코딩됩니다."
     }
   },
   "Offline": {
@@ -211,7 +212,7 @@
     "image-to-pdf": {
       "name": "이미지 → PDF",
       "shortTitle": "이미지→PDF",
-      "tagline": "JPG, PNG, WebP 이미지를 깔끔한 다중 페이지 PDF 문서로 변환합니다.",
+      "tagline": "여러 JPG, PNG, WebP, HEIC 이미지를 하나의 PDF로 합칩니다.",
       "seoTitle": "이미지를 PDF로 오프라인 변환 — 무료",
       "seoDescription": "JPG, PNG, WebP 사진을 오프라인 브라우저에서 A4 또는 이미지 맞춤 크기와 여백 옵션으로 PDF로 합치세요.",
       "step1Title": "이미지 추가",
@@ -259,11 +260,11 @@
     "compress-image": {
       "name": "이미지 압축",
       "shortTitle": "이미지 압축",
-      "tagline": "실시간 압축 전후 용량 절감률과 함께 JPG, PNG, WebP 크기를 줄이세요.",
+      "tagline": "실시간 전후 절감률과 함께 JPG, PNG, WebP, HEIC 용량을 줄입니다.",
       "seoTitle": "JPG·PNG·WebP 오프라인 이미지 압축",
       "seoDescription": "JPG, PNG, WebP 이미지를 브라우저에서 일괄 압축하세요. 품질 조절, WebP 변환, 실시간 용량 절감을 지원합니다.",
       "step1Title": "이미지 올리기",
-      "step1Desc": "JPG, PNG, WebP 파일을 추가하면 크기와 해상도를 바로 확인합니다.",
+      "step1Desc": "자동 디코딩과 즉시 크기 확인으로 JPG, PNG, WebP, HEIC 파일을 로컬 대기열에 추가하세요.",
       "step2Title": "품질 및 출력 형식 설정",
       "step2Desc": "품질 슬라이더를 조절하고 필요 시 WebP 또는 JPG로 변환하세요.",
       "step3Title": "절감량 비교 및 다운로드",
@@ -285,7 +286,7 @@
       "shortTitle": "크기 조절",
       "tagline": "정확한 픽셀 치수 또는 25%, 50%, 75% 프리셋으로 이미지 크기를 조정하세요.",
       "seoTitle": "이미지 크기 조절 오프라인 — 픽셀 & %",
-      "seoDescription": "비율 고정 픽셀 지정 또는 25%, 50%, 75% 비율로 JPG, PNG, WebP 크기를 브라우저에서 로컬 조절하세요.",
+      "seoDescription": "브라우저에서 JPG, PNG, WebP, HEIC 이미지 크기를 오프라인으로 조절합니다.",
       "step1Title": "이미지 선택",
       "step1Desc": "사진을 추가하면 원본 가로·세로 픽셀 크기를 자동으로 표시합니다.",
       "step2Title": "픽셀 또는 퍼센트 선택",
@@ -311,7 +312,7 @@
       "seoTitle": "이미지 자르기·회전·반전 오프라인",
       "seoDescription": "자유 비율, 1:1, 16:9, 4:3, 9:16 비율과 90° 회전 및 반전을 서버 업로드 없이 브라우저에서 바로 처리하세요.",
       "step1Title": "이미지 불러오기",
-      "step1Desc": "JPG, PNG, WebP 사진을 로컬 편집 영역에 올립니다.",
+      "step1Desc": "JPG, PNG, WebP, HEIC 사진을 대화형 로컬 자르기 프레임으로 불러옵니다.",
       "step2Title": "비율·회전·반전 선택",
       "step2Desc": "자유/1:1/16:9/4:3/9:16 선택, 확대, 90° 회전 및 반전을 적용하세요.",
       "step3Title": "자르기 적용 및 다운로드",
@@ -331,11 +332,11 @@
     "convert-image": {
       "name": "이미지 포맷 변환",
       "shortTitle": "이미지 변환",
-      "tagline": "PNG, JPG, WebP 형식을 브라우저 내에서 빠르게 상호 변환합니다.",
-      "seoTitle": "PNG·JPG·WebP 오프라인 이미지 변환",
-      "seoDescription": "PNG, JPG, WebP 간 100% 로컬 변환. 일괄 품질 조절과 ZIP 묶음 다운로드를 지원합니다.",
-      "step1Title": "이미지 추가",
-      "step1Desc": "변환할 JPG, PNG, WebP 파일을 원하는 만큼 드롭하세요.",
+      "tagline": "HEIC, PNG, JPG, WebP 이미지를 브라우저에서 빠르게 변환하세요.",
+      "seoTitle": "HEIC, PNG, JPG, WebP 오프라인 변환",
+      "seoDescription": "iPhone HEIC/HEIF, PNG, JPG, WebP 이미지를 서버 업로드 없이 브라우저에서 100% 로컬로 변환합니다.",
+      "step1Title": "HEIC, JPG, PNG 또는 WebP 파일 추가",
+      "step1Desc": "원하는 만큼 사진을 놓으세요. iPhone HEIC/HEIF 이미지도 WebAssembly로 자동 디코딩됩니다.",
       "step2Title": "목표 포맷 선택",
       "step2Desc": "웹용 WebP, 호환성 높은 JPG, 무손실 투명 PNG 중 선택하세요.",
       "step3Title": "변환 및 일괄 저장",
@@ -349,8 +350,8 @@
       "a2": "검은색 대신 깨끗한 흰색으로 투명 영역이 채워집니다.",
       "q3": "PNG 변환은 무손실인가요?",
       "a3": "네, PNG는 무손실 RGBA 픽셀 데이터를 저장합니다.",
-      "q4": "여러 포맷을 섞어서 한 번에 변환할 수 있나요?",
-      "a4": "네, 대기열 전체를 선택한 대상 포맷으로 일괄 변환합니다."
+      "q4": "PNG, JPG, WebP와 함께 iPhone HEIC 사진도 변환할 수 있나요?",
+      "a4": "네. HEIC/HEIF, JPG, PNG, WebP 파일을 함께 넣으면 HEIC가 로컬 WebAssembly로 디코딩되어 JPG, PNG, WebP로 내보내집니다."
     },
     "trim-video": {
       "name": "비디오 자르기",
@@ -455,7 +456,7 @@
       "seoTitle": "사진 EXIF·GPS 메타데이터 오프라인 삭제",
       "seoDescription": "JPG, PNG, WebP 사진 속 숨겨진 EXIF, GPS 좌표, 카메라 모델, XMP, IPTC 태그를 브라우저에서 로컬 검사하고 삭제하세요.",
       "step1Title": "숨겨진 메타데이터 검사",
-      "step1Desc": "JPG, PNG, WebP 사진을 놓아 카메라, 촬영일, 소프트웨어, GPS 좌표를 확인하세요.",
+      "step1Desc": "JPG, PNG, WebP, HEIC 사진을 올려 카메라 모델, 촬영 일시, GPS 좌표를 로컬로 확인하세요.",
       "step2Title": "EXIF·XMP·IPTC 제거",
       "step2Desc": "메타데이터 세그먼트를 무손실 제거하거나 EXIF 회전 방향을 깔끔하게 고정합니다.",
       "step3Title": "검증 및 깨끗한 사진 저장",

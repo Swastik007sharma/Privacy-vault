@@ -55,13 +55,14 @@
     "resetFilters": "Aramayı ve filtreleri sıfırla",
     "dropRouter": {
       "prompt": "Doğru araca anında geçmek için herhangi bir dosyayı bırakın",
-      "microCopy": "PDF, Görsel, Video veya herhangi bir dosya • Yükleme yok • Yerel çalışır",
+      "microCopy": "PDF, Görsel (JPG/PNG/WebP/HEIC), Video veya herhangi bir dosya • Yükleme yok • Yerel",
       "browse": "Dosya seç",
       "filesReady": "{count} dosya hazır",
       "chooseTool": "Doğrudan aç:",
       "clearFiles": "Dosyaları temizle",
       "otherHint": "Her türlü dosya Web Crypto AES-256-GCM ile tarayıcıda yerel olarak şifrelenebilir veya çözülebilir.",
-      "mixedHint": "Karışık dosya türleri algılandı — tümünü yerel şifreleyin veya uyumlu PDF/görselleri açın."
+      "mixedHint": "Karışık dosya türleri algılandı — tümünü yerel şifreleyin veya uyumlu PDF/görselleri açın.",
+      "heicHint": "iPhone HEIC/HEIF fotoğrafları dönüştürme veya düzenleme öncesi tarayıcıda WebAssembly ile %100 yerel çözülür."
     }
   },
   "Offline": {
@@ -211,7 +212,7 @@
     "image-to-pdf": {
       "name": "Görselden PDF'ye",
       "shortTitle": "Görselden PDF'ye",
-      "tagline": "JPG, PNG ve WebP görsellerini temiz, çok sayfalı bir PDF'ye dönüştürün.",
+      "tagline": "Birden çok JPG, PNG, WebP veya HEIC görseli tek bir PDF'te birleştirin.",
       "seoTitle": "Çevrimdışı Görselden PDF Dönüştürücü — Ücretsiz",
       "seoDescription": "JPG, PNG ve WebP fotoğraflarını tarayıcınızda çevrimdışı olarak tek PDF'de birleştirin. Özel kenar boşluklarıyla A4 veya görsele sığdır boyutunu seçin.",
       "step1Title": "Görsellerinizi ekleyin",
@@ -259,11 +260,11 @@
     "compress-image": {
       "name": "Görsel Sıkıştır",
       "shortTitle": "Görsel Sıkıştır",
-      "tagline": "Anlık Önce ve Sonra tasarruf oranıyla JPG, PNG ve WebP boyutlarını küçültün.",
+      "tagline": "Canlı Önce/Sonra tasarruf oranıyla JPG, PNG, WebP ve HEIC boyutunu küçültün.",
       "seoTitle": "JPG, PNG ve WebP Görsellerini Çevrimdışı Sıkıştır",
       "seoDescription": "JPG, PNG ve WebP görsellerini tarayıcınızda toplu olarak sıkıştırın. Kaliteyi ayarlayın, çıktı biçimini dönüştürün ve boyut tasarrufunu anlık görün.",
       "step1Title": "Bir veya birden fazla görsel bırakın",
-      "step1Desc": "Anında boyut ve dosya ağırlığı bilgisiyle JPG, PNG veya WebP dosyalarını yerel sıraya ekleyin.",
+      "step1Desc": "JPG, PNG, WebP veya HEIC dosyalarını otomatik çözümleme ve anlık boyut bilgisiyle yerel ekleyin.",
       "step2Title": "Kaliteyi ve hedef biçimi ayarlayın",
       "step2Desc": "Kalite kaydırıcısını ayarlayın ve isterseniz çıktıları daha küçük WebP veya JPG dosyalarına dönüştürün.",
       "step3Title": "Tasarrufu karşılaştırın ve indirin",
@@ -285,7 +286,7 @@
       "shortTitle": "Boyutlandır",
       "tagline": "Görselleri tam genişlik/yükseklik pikseli veya %25, %50, %75 hazır oranlarla ölçekleyin.",
       "seoTitle": "Görselleri Çevrimdışı Boyutlandır — Tam Piksel ve %",
-      "seoDescription": "JPG, PNG ve WebP görsellerini tarayıcınızda yerel olarak boyutlandırın. Tam piksel için en-boy oranını kilitleyin veya %25, %50, %75 ölçek uygulayın.",
+      "seoDescription": "JPG, PNG, WebP ve HEIC görselleri tarayıcınızda çevrimdışı yeniden boyutlandırın.",
       "step1Title": "Boyutlandırılacak görselleri seçin",
       "step1Desc": "Orijinal piksel genişlik ve yüksekliğini otomatik görmek için bir veya daha fazla fotoğraf bırakın.",
       "step2Title": "Piksel veya yüzde hazır ayarı seçin",
@@ -311,7 +312,7 @@
       "seoTitle": "Görselleri Çevrimdışı Kırp, Döndür ve Çevir",
       "seoDescription": "Görselleri tarayıcınızda Serbest, 1:1, 16:9, 4:3 ve 9:16 en-boy oranları, akıcı döndürme ve yatay/dikey çevirme ile kırpın. Yükleme yok.",
       "step1Title": "Kırpıcıya bir görsel yükleyin",
-      "step1Desc": "Herhangi bir JPG, PNG veya WebP fotoğrafı doğrudan etkileşimli yerel kırpma çerçevesine ekleyin.",
+      "step1Desc": "Herhangi bir JPG, PNG, WebP veya HEIC fotoğrafını doğrudan etkileşimli yerel kırpma alanına yükleyin.",
       "step2Title": "Oran seçin, döndürün veya çevirin",
       "step2Desc": "Serbest, 1:1, 16:9, 4:3 veya 9:16 seçin, yakınlaştırın, 90° döndürün veya yatay/dikey yansıtın.",
       "step3Title": "Kırpmayı uygulayın ve indirin",
@@ -331,11 +332,11 @@
     "convert-image": {
       "name": "Görsel Dönüştür",
       "shortTitle": "Görsel Dönüştür",
-      "tagline": "PNG, JPG ve WebP arasında hızlı istemci taraflı biçim dönüştürücü.",
-      "seoTitle": "PNG, JPG ve WebP Çevrimdışı Dönüştür — Ücretsiz",
-      "seoDescription": "PNG, JPG ve WebP biçimleri arasında tarayıcınızda %100 yerel dönüştürün. Kalite kontrolü ve ZIP indirme ile birden fazla görseli toplu dönüştürün.",
-      "step1Title": "JPG, PNG veya WebP dosyaları ekleyin",
-      "step1Desc": "Birlikte dönüştürmek istediğiniz kadar görseli bırakın.",
+      "tagline": "HEIC, PNG, JPG ve WebP fotoğraflar için hızlı istemci taraflı dönüştürücü.",
+      "seoTitle": "HEIC, PNG, JPG & WebP Çevrimdışı Dönüştür",
+      "seoDescription": "iPhone HEIC/HEIF, PNG, JPG ve WebP görselleri yükleme olmadan %100 tarayıcınızda yerel olarak dönüştürün.",
+      "step1Title": "HEIC, JPG, PNG veya WebP dosyaları ekleyin",
+      "step1Desc": "İstediğiniz kadar fotoğraf bırakın; iPhone HEIC/HEIF görselleri tarayıcıda WebAssembly ile otomatik çözülür.",
       "step2Title": "Hedef çıktı biçimini seçin",
       "step2Desc": "Modern web sıkıştırması için WebP, evrensel uyumluluk için JPG veya kayıpsız alfa şeffaflığı için PNG seçin.",
       "step3Title": "Dönüştürün ve toplu indirin",
@@ -349,8 +350,8 @@
       "a2": "JPG şeffaflığı desteklemediği için LocalVault şeffaf alanları siyah yerine temiz beyazla doldurur.",
       "q3": "PNG dönüşümü kayıpsız mıdır?",
       "a3": "Evet. PNG dışa aktarımı kayıpsız RGBA piksel verisi kodlar.",
-      "q4": "Aynı toplu işlemde birden fazla biçimi dönüştürebilir miyim?",
-      "a4": "Evet. JPG, PNG ve WebP girdilerini karıştırıp tüm kuyruğu seçtiğiniz biçime dönüştürün."
+      "q4": "iPhone HEIC fotoğraflarını PNG, JPG ve WebP ile birlikte dönüştürebilir miyim?",
+      "a4": "Evet. HEIC/HEIF, JPG, PNG ve WebP görsellerini birlikte bırakın; HEIC fotoğraflar WebAssembly ile yerel olarak çözülüp JPG, PNG veya WebP olarak dışa aktarılır."
     },
     "trim-video": {
       "name": "Video Kırp",
@@ -455,7 +456,7 @@
       "seoTitle": "EXIF ve GPS Üst Verilerini Çevrimdışı Sil",
       "seoDescription": "JPG, PNG ve WebP görsellerindeki gizli EXIF, GPS konumu, kamera modeli, XMP ve IPTC etiketlerini sıfır yüklemeyle tarayıcınızda inceleyin ve temizleyin.",
       "step1Title": "Gizli fotoğraf üst verilerini inceleyin",
-      "step1Desc": "Kamera marka/modeli, çekim tarihi, yazılım ve gömülü GPS koordinatlarını yerel olarak görmek için JPG, PNG veya WebP bırakın.",
+      "step1Desc": "Kamera modeli, tarih, yazılım ve GPS verilerini yerel görmek için JPG, PNG, WebP veya HEIC fotoğrafları bırakın.",
       "step2Title": "EXIF, XMP ve IPTC etiketlerini temizleyin",
       "step2Desc": "APP1/APP13 üst veri segmentlerini kayıpsız kaldırmak (veya EXIF yönünü Canvas ile sabitlemek) için Üst Veriyi Temizle'ye tıklayın.",
       "step3Title": "Doğrulayın ve temiz fotoğrafları indirin",

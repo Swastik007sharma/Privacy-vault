@@ -14,10 +14,17 @@ import {
 import { DownloadCard } from "@/components/shared/DownloadCard";
 import { FileDropzone } from "@/components/shared/FileDropzone";
 import { FilePreviewModal } from "@/components/shared/FilePreviewModal";
+import { HeicDecodingBanner } from "@/components/tools/image/HeicDecodingBanner";
 import {
   cropAndRotateImage,
   flipImageBlob,
 } from "@/lib/image/cropImage";
+import {
+  decodeIncomingImageFiles,
+  IMAGE_ACCEPT_WITH_HEIC,
+  IMAGE_EXTENSIONS_WITH_HEIC,
+  isHeicFile,
+} from "@/lib/image/heicDecoder";
 import {
   getImageDimensions,
   normalizeImageMimeType,
@@ -43,6 +50,7 @@ export function CropImageTool() {
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
   const [outputFormat, setOutputFormat] = useState<ImageMimeType>("image/png");
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isDecodingHeic, setIsDecodingHeic] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [results, setResults] = useState<ProcessedFileResult[]>([]);
   const [previewTarget, setPreviewTarget] = useState<PreviewTarget | null>(null);
@@ -72,15 +80,23 @@ export function CropImageTool() {
   }, []);
 
   const handleFilesSelected = useCallback(async (files: File[]) => {
-    const file = files[0];
-    if (!file) return;
+    const rawFile = files[0];
+    if (!rawFile) return;
     setError(null);
     setResults((prev) => {
       revokeResults(prev);
       return [];
     });
 
+    if (isHeicFile(rawFile)) {
+      setIsDecodingHeic(true);
+    }
+
     try {
+      const [normalized] = await decodeIncomingImageFiles([rawFile], {
+        target: "png",
+      });
+      const file = normalized.file;
       const dims = await getImageDimensions(file);
       const ratio = dims.width / Math.max(1, dims.height);
       setNaturalAspect(ratio);
@@ -103,6 +119,8 @@ export function CropImageTool() {
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load image.");
+    } finally {
+      setIsDecodingHeic(false);
     }
   }, []);
 
@@ -188,14 +206,16 @@ export function CropImageTool() {
   return (
     <div className="space-y-6">
       <FileDropzone
-        accept="image/jpeg,image/png,image/webp"
-        acceptedExtensions={["jpg", "jpeg", "png", "webp"]}
+        accept={IMAGE_ACCEPT_WITH_HEIC}
+        acceptedExtensions={IMAGE_EXTENSIONS_WITH_HEIC}
         multiple={false}
-        title="Drop a JPG, PNG, or WebP image to crop"
+        title="Drop a JPG, PNG, WebP, or HEIC image to crop"
         subtitle="Pan, zoom, rotate, flip, and crop with aspect ratio presets"
-        disabled={isProcessing}
+        disabled={isProcessing || isDecodingHeic}
         onFilesSelected={handleFilesSelected}
       />
+
+      <HeicDecodingBanner visible={isDecodingHeic} />
 
       {imageUrl && originalFile ? (
         <div className="space-y-5">

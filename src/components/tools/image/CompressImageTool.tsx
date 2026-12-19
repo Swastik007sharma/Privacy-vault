@@ -8,10 +8,17 @@ import {
   FileQueueList,
   type QueuedFileItem,
 } from "@/components/shared/FileQueueList";
+import { HeicDecodingBanner } from "@/components/tools/image/HeicDecodingBanner";
 import {
   compressImageFile,
   type CompressTargetFormat,
 } from "@/lib/image/compressImage";
+import {
+  decodeIncomingImageFiles,
+  IMAGE_ACCEPT_WITH_HEIC,
+  IMAGE_EXTENSIONS_WITH_HEIC,
+  isHeicFile,
+} from "@/lib/image/heicDecoder";
 import { getImageDimensions } from "@/lib/image/utils";
 import type { ProcessedFileResult } from "@/types/tools";
 
@@ -22,6 +29,7 @@ export function CompressImageTool() {
     useState<CompressTargetFormat>("keep");
   const [progressText, setProgressText] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isDecodingHeic, setIsDecodingHeic] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [results, setResults] = useState<ProcessedFileResult[]>([]);
 
@@ -62,25 +70,46 @@ export function CompressImageTool() {
       return [];
     });
 
-    const added: QueuedFileItem[] = await Promise.all(
-      files.map(async (file) => {
-        let meta = file.type.replace("image/", "").toUpperCase();
-        try {
-          const dims = await getImageDimensions(file);
-          meta = `${dims.width}×${dims.height} • ${meta}`;
-        } catch {
-          // fallback to type only
-        }
-        return {
-          id: crypto.randomUUID(),
-          file,
-          meta,
-          previewUrl: URL.createObjectURL(file),
-        };
-      })
-    );
+    if (files.some((file) => isHeicFile(file))) {
+      setIsDecodingHeic(true);
+    }
 
-    setQueue((prev) => [...prev, ...added]);
+    try {
+      const normalized = await decodeIncomingImageFiles(files, {
+        target: "jpeg",
+        quality: 0.94,
+      });
+
+      const added: QueuedFileItem[] = await Promise.all(
+        normalized.map(async ({ file, wasHeic }) => {
+          let meta = wasHeic
+            ? "HEIC → JPEG"
+            : file.type.replace("image/", "").toUpperCase();
+          try {
+            const dims = await getImageDimensions(file);
+            meta = `${dims.width}×${dims.height} • ${meta}`;
+          } catch {
+            // fallback to type only
+          }
+          return {
+            id: crypto.randomUUID(),
+            file,
+            meta,
+            previewUrl: URL.createObjectURL(file),
+          };
+        })
+      );
+
+      setQueue((prev) => [...prev, ...added]);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to decode HEIC/HEIF image locally."
+      );
+    } finally {
+      setIsDecodingHeic(false);
+    }
   }, []);
 
   const handleRemove = useCallback((id: string) => {
@@ -146,14 +175,16 @@ export function CompressImageTool() {
   return (
     <div className="space-y-6">
       <FileDropzone
-        accept="image/jpeg,image/png,image/webp"
-        acceptedExtensions={["jpg", "jpeg", "png", "webp"]}
+        accept={IMAGE_ACCEPT_WITH_HEIC}
+        acceptedExtensions={IMAGE_EXTENSIONS_WITH_HEIC}
         multiple
-        title="Drop JPG, PNG, or WebP images to compress"
+        title="Drop JPG, PNG, WebP, or HEIC images to compress"
         subtitle="Batch compress inside a local Web Worker with live Before vs. After savings"
-        disabled={isProcessing}
+        disabled={isProcessing || isDecodingHeic}
         onFilesSelected={handleFilesSelected}
       />
+
+      <HeicDecodingBanner visible={isDecodingHeic} />
 
       <FileQueueList
         items={queue}

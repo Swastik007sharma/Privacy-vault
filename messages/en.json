@@ -55,13 +55,14 @@
     "resetFilters": "Reset search & filters",
     "dropRouter": {
       "prompt": "Drop any file to jump straight to the right tool",
-      "microCopy": "PDF, Image, Video, or any file • Zero uploads • Runs locally",
+      "microCopy": "PDF, Image (JPG/PNG/WebP/HEIC), Video, or any file • Zero uploads • Runs locally",
       "browse": "Choose files",
       "filesReady": "{count} file(s) ready",
       "chooseTool": "Jump straight to:",
       "clearFiles": "Clear files",
       "otherHint": "Any file type can be encrypted or decrypted locally using Web Crypto AES-256-GCM.",
-      "mixedHint": "Mixed file types detected — encrypt all locally or open matching PDFs or images."
+      "mixedHint": "Mixed file types detected — encrypt all locally or open matching PDFs or images.",
+      "heicHint": "iPhone HEIC/HEIF photos decode 100% locally via WebAssembly before converting or editing."
     }
   },
   "Offline": {
@@ -211,7 +212,7 @@
     "image-to-pdf": {
       "name": "Image to PDF",
       "shortTitle": "Image to PDF",
-      "tagline": "Turn JPG, PNG, and WebP images into a clean, multi-page PDF.",
+      "tagline": "Combine multiple JPG, PNG, WebP, or HEIC images into a single clean PDF.",
       "seoTitle": "Image to PDF Converter Offline — Free",
       "seoDescription": "Combine JPG, PNG, and WebP photos into a single PDF offline in your browser. Choose A4 or fit-to-image sizing with custom page margins.",
       "step1Title": "Add your images",
@@ -259,11 +260,11 @@
     "compress-image": {
       "name": "Compress Image",
       "shortTitle": "Compress Image",
-      "tagline": "Shrink JPG, PNG, and WebP sizes with live Before vs. After savings.",
+      "tagline": "Shrink JPG, PNG, WebP, and HEIC sizes with live Before vs. After savings.",
       "seoTitle": "Compress JPG, PNG & WebP Offline",
       "seoDescription": "Batch compress JPG, PNG, and WebP images locally in your browser. Adjust quality, convert output format, and inspect live file size savings.",
       "step1Title": "Drop one or multiple images",
-      "step1Desc": "Queue JPG, PNG, or WebP files locally with instant dimensions and file size readout.",
+      "step1Desc": "Queue JPG, PNG, WebP, or HEIC files locally with automatic decoding and instant size readout.",
       "step2Title": "Tune quality and target format",
       "step2Desc": "Slide the quality target and optionally convert outputs to smaller WebP or JPG files.",
       "step3Title": "Compare savings and download",
@@ -285,7 +286,7 @@
       "shortTitle": "Resize Image",
       "tagline": "Scale images by exact width/height pixels or 25%, 50%, 75% presets.",
       "seoTitle": "Resize Images Offline — Exact Pixels & %",
-      "seoDescription": "Resize JPG, PNG, and WebP images locally in your browser. Lock aspect ratio for exact pixel dimensions or apply instant 25%, 50%, and 75% scale presets.",
+      "seoDescription": "Resize JPG, PNG, WebP, and HEIC images locally in your browser. Lock aspect ratio or apply 25%, 50%, and 75% presets.",
       "step1Title": "Select image(s) to resize",
       "step1Desc": "Drop one or more photos to inspect their original pixel width and height automatically.",
       "step2Title": "Pick pixels or percentage preset",
@@ -311,7 +312,7 @@
       "seoTitle": "Crop, Rotate & Flip Images Offline",
       "seoDescription": "Crop images visually in your browser with Free, 1:1, 16:9, 4:3, and 9:16 aspect ratios, smooth rotation, and horizontal/vertical flip. Zero uploads.",
       "step1Title": "Load an image into the cropper",
-      "step1Desc": "Upload any JPG, PNG, or WebP photo directly into the interactive local crop frame.",
+      "step1Desc": "Upload any JPG, PNG, WebP, or HEIC photo directly into the interactive local crop frame.",
       "step2Title": "Choose aspect ratio, rotate, or flip",
       "step2Desc": "Pick Free, 1:1, 16:9, 4:3, or 9:16 presets, zoom in, rotate 90° steps, or mirror horizontally/vertically.",
       "step3Title": "Apply crop and download",
@@ -331,11 +332,11 @@
     "convert-image": {
       "name": "Convert Image",
       "shortTitle": "Convert Image",
-      "tagline": "Fast client-side format converter across PNG, JPG, and WebP.",
-      "seoTitle": "Convert PNG, JPG & WebP Offline — Free",
-      "seoDescription": "Convert between PNG, JPG, and WebP formats 100% locally in your browser. Batch convert multiple images with quality control and ZIP download.",
-      "step1Title": "Add JPG, PNG, or WebP files",
-      "step1Desc": "Drop as many images as you need to convert together.",
+      "tagline": "Fast client-side converter for HEIC, PNG, JPG, and WebP photos.",
+      "seoTitle": "Convert HEIC, PNG, JPG & WebP Offline",
+      "seoDescription": "Convert iPhone HEIC/HEIF, PNG, JPG, and WebP images 100% locally in your browser. Batch convert photos offline with zero server uploads.",
+      "step1Title": "Add HEIC, JPG, PNG, or WebP files",
+      "step1Desc": "Drop as many photos as you need—iPhone HEIC/HEIF images decode automatically inside browser WebAssembly.",
       "step2Title": "Select target output format",
       "step2Desc": "Convert to WebP for modern web compression, JPG for universal compatibility, or PNG for lossless alpha transparency.",
       "step3Title": "Convert & download batch",
@@ -349,8 +350,8 @@
       "a2": "Because JPG does not support transparency, LocalVault fills transparent regions cleanly with white instead of black.",
       "q3": "Is PNG conversion lossless?",
       "a3": "Yes. Exporting to PNG encodes lossless RGBA pixel data.",
-      "q4": "Can I convert multiple formats in the same batch?",
-      "a4": "Yes. Mix JPG, PNG, and WebP inputs together and convert the entire queue to your chosen format."
+      "q4": "Can I convert iPhone HEIC photos alongside PNG, JPG, and WebP?",
+      "a4": "Yes. Drop HEIC/HEIF, JPG, PNG, and WebP images together—HEIC photos decode client-side via WebAssembly and export cleanly to JPG, PNG, or WebP."
     },
     "trim-video": {
       "name": "Trim Video",
@@ -455,7 +456,7 @@
       "seoTitle": "Remove EXIF & GPS Metadata Offline",
       "seoDescription": "Inspect and strip hidden EXIF, GPS location, camera model, XMP, and IPTC tags from JPG, PNG, and WebP images locally in your browser with zero uploads.",
       "step1Title": "Inspect hidden photo metadata",
-      "step1Desc": "Drop JPG, PNG, or WebP photos to inspect camera make/model, capture date, software, and embedded GPS coordinates locally.",
+      "step1Desc": "Drop JPG, PNG, WebP, or HEIC photos to inspect camera make/model, capture date, software, and embedded GPS coordinates locally.",
       "step2Title": "Scrub EXIF, XMP & IPTC tags",
       "step2Desc": "Click Strip Metadata to remove APP1/APP13 metadata segments losslessly (or cleanly bake EXIF orientation via Canvas).",
       "step3Title": "Verify & download clean photos",

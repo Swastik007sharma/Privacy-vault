@@ -12,8 +12,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, "..");
 const publicDir = resolve(rootDir, "public");
 const ffmpegPublicDir = resolve(publicDir, "ffmpeg");
+const heicPublicDir = resolve(publicDir, "heic");
 
-for (const dir of [publicDir, ffmpegPublicDir]) {
+for (const dir of [publicDir, ffmpegPublicDir, heicPublicDir]) {
   if (!existsSync(dir)) {
     mkdirSync(dir, { recursive: true });
   }
@@ -48,6 +49,14 @@ const assetsToCopy = [
     ),
     dest: resolve(ffmpegPublicDir, "ffmpeg-core.wasm"),
     label: "ffmpeg-core WASM",
+  },
+  {
+    src: resolve(
+      rootDir,
+      "node_modules/@keeratita/heic-converter/dist/heic-decoder.wasm"
+    ),
+    dest: resolve(heicPublicDir, "heic-decoder.wasm"),
+    label: "heic-decoder WASM",
   },
 ];
 

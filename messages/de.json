@@ -55,13 +55,14 @@
     "resetFilters": "Filter zurücksetzen",
     "dropRouter": {
       "prompt": "Beliebige Datei ablegen und direkt zum passenden Tool springen",
-      "microCopy": "PDF, Bild, Video oder beliebige Datei • Keine Uploads • Läuft lokal",
+      "microCopy": "PDF, Bild (JPG/PNG/WebP/HEIC), Video oder beliebige Datei • Keine Uploads • Lokal",
       "browse": "Dateien wählen",
       "filesReady": "{count} Datei(en) bereit",
       "chooseTool": "Direkt öffnen mit:",
       "clearFiles": "Dateien leeren",
       "otherHint": "Jeder Dateityp lässt sich lokal mit Web Crypto AES-256-GCM verschlüsseln oder entschlüsseln.",
-      "mixedHint": "Gemischte Dateitypen erkannt — alle lokal verschlüsseln oder passende PDFs/Bilder öffnen."
+      "mixedHint": "Gemischte Dateitypen erkannt — alle lokal verschlüsseln oder passende PDFs/Bilder öffnen.",
+      "heicHint": "iPhone-HEIC/HEIF-Fotos werden vor der Konvertierung oder Bearbeitung lokal per WebAssembly dekodiert."
     }
   },
   "Offline": {
@@ -211,7 +212,7 @@
     "image-to-pdf": {
       "name": "Bild zu PDF",
       "shortTitle": "Bild zu PDF",
-      "tagline": "JPG-, PNG- und WebP-Bilder in ein sauberes mehrseitiges PDF umwandeln.",
+      "tagline": "Mehrere JPG-, PNG-, WebP- oder HEIC-Bilder zu einem PDF kombinieren.",
       "seoTitle": "Bilder in PDF Umwandeln Offline",
       "seoDescription": "JPG-, PNG- und WebP-Fotos offline im Browser zu einem PDF kombinieren – mit A4 oder Originalgröße sowie Seitenrändern.",
       "step1Title": "Bilder hinzufügen",
@@ -259,11 +260,11 @@
     "compress-image": {
       "name": "Bild Komprimieren",
       "shortTitle": "Komprimieren",
-      "tagline": "JPG-, PNG- und WebP-Größe mit Live-Vergleich Vorher vs. Nachher verkleinern.",
+      "tagline": "Verkleinere JPG, PNG, WebP und HEIC mit direkter Vorher-Nachher-Ersparnis.",
       "seoTitle": "JPG, PNG & WebP Komprimieren Offline",
       "seoDescription": "Stapelkomprimierung für JPG, PNG und WebP lokal im Browser mit Qualitätsregler, Formatwahl und Live-Ersparnis.",
       "step1Title": "Bilder hinzufügen",
-      "step1Desc": "JPG-, PNG- oder WebP-Dateien lokal mit direkter Größenanzeige laden.",
+      "step1Desc": "JPG-, PNG-, WebP- oder HEIC-Dateien lokal mit automatischer Dekodierung einreihen.",
       "step2Title": "Qualität & Zielformat wählen",
       "step2Desc": "Qualitätsregler einstellen oder direkt in kompaktes WebP bzw. JPG konvertieren.",
       "step3Title": "Ersparnis prüfen & laden",
@@ -285,7 +286,7 @@
       "shortTitle": "Größe ändern",
       "tagline": "Bilder exakt nach Pixeln oder mit 25 %-, 50 %- und 75 %-Vorgaben skalieren.",
       "seoTitle": "Bildgröße Ändern Offline — Pixel & %",
-      "seoDescription": "JPG, PNG und WebP lokal im Browser skalieren – mit Seitenverhältnis-Sperre für exakte Pixel oder schnellen Prozent-Presets.",
+      "seoDescription": "Skaliere JPG-, PNG-, WebP- und HEIC-Bilder lokal im Browser.",
       "step1Title": "Bilder auswählen",
       "step1Desc": "Fotos ablegen, um Originalbreite und -höhe anzuzeigen.",
       "step2Title": "Pixel oder Prozent festlegen",
@@ -311,7 +312,7 @@
       "seoTitle": "Bilder Zuschneiden & Drehen Offline",
       "seoDescription": "Bilder direkt im Browser zuschneiden (Frei, 1:1, 16:9, 4:3, 9:16), drehen und spiegeln – ohne Server-Uploads.",
       "step1Title": "Bild laden",
-      "step1Desc": "JPG-, PNG- oder WebP-Foto in den Zuschneider laden.",
+      "step1Desc": "Beliebiges JPG-, PNG-, WebP- oder HEIC-Foto direkt in den lokalen Zuschnittrahmen laden.",
       "step2Title": "Format, Drehung oder Spiegelung wählen",
       "step2Desc": "Frei, 1:1, 16:9, 4:3 oder 9:16 wählen, zoomen und in 90°-Schritten drehen.",
       "step3Title": "Zuschneiden & speichern",
@@ -331,11 +332,11 @@
     "convert-image": {
       "name": "Bild Konvertieren",
       "shortTitle": "Konvertieren",
-      "tagline": "Schneller lokaler Formatkonverter zwischen PNG, JPG und WebP.",
-      "seoTitle": "PNG, JPG & WebP Konvertieren Offline",
-      "seoDescription": "Bilder zu 100 % lokal zwischen PNG, JPG und WebP umwandeln – inkl. Stapelverarbeitung, Qualitätsregler und ZIP-Export.",
-      "step1Title": "Dateien hinzufügen",
-      "step1Desc": "Beliebig viele JPG-, PNG- oder WebP-Dateien ablegen.",
+      "tagline": "Schneller Client-Konverter für HEIC, PNG, JPG und WebP.",
+      "seoTitle": "HEIC, PNG, JPG & WebP offline konvertieren",
+      "seoDescription": "Konvertiere iPhone HEIC/HEIF-, PNG-, JPG- und WebP-Bilder 100 % lokal im Browser ohne Server-Uploads.",
+      "step1Title": "HEIC-, JPG-, PNG- oder WebP-Dateien hinzufügen",
+      "step1Desc": "Beliebig viele Fotos ablegen – HEIC/HEIF-Bilder werden automatisch lokal im Browser per WebAssembly dekodiert.",
       "step2Title": "Zielformat wählen",
       "step2Desc": "WebP für kompakte Webgrafiken, JPG für maximale Kompatibilität oder PNG für Transparenz.",
       "step3Title": "Konvertieren & laden",
@@ -349,8 +350,8 @@
       "a2": "Transparente Bereiche werden sauber weiß hinterlegt.",
       "q3": "Ist PNG verlustfrei?",
       "a3": "Ja, PNG speichert verlustfreie RGBA-Pixel.",
-      "q4": "Kann ich verschiedene Formate gleichzeitig konvertieren?",
-      "a4": "Ja, alle Dateien der Warteschlange werden ins gewählte Zielformat umgewandelt."
+      "q4": "Kann ich iPhone-HEIC-Fotos zusammen mit PNG, JPG und WebP konvertieren?",
+      "a4": "Ja. Mische HEIC/HEIF-, JPG-, PNG- und WebP-Dateien – HEIC-Fotos werden lokal per WebAssembly dekodiert und als JPG, PNG oder WebP exportiert."
     },
     "trim-video": {
       "name": "Video Schneiden",
@@ -455,7 +456,7 @@
       "seoTitle": "EXIF- & GPS-Daten aus Fotos Offline Löschen",
       "seoDescription": "Versteckte EXIF-, GPS-, Kamera-, XMP- und IPTC-Daten aus JPG, PNG und WebP lokal einsehen und restlos entfernen.",
       "step1Title": "Versteckte Metadaten prüfen",
-      "step1Desc": "JPG, PNG oder WebP ablegen, um Kamera, Datum, Software und GPS-Daten lokal anzuzeigen.",
+      "step1Desc": "JPG-, PNG-, WebP- oder HEIC-Fotos ablegen, um Kamera, Datum und GPS-Daten lokal zu prüfen.",
       "step2Title": "EXIF, XMP & IPTC bereinigen",
       "step2Desc": "Metadaten-Segmente verlustfrei entfernen oder EXIF-Ausrichtung sauber einbacken.",
       "step3Title": "Prüfen & saubere Fotos laden",

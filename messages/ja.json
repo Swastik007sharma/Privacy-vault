@@ -55,13 +55,14 @@
     "resetFilters": "検索とフィルターをリセット",
     "dropRouter": {
       "prompt": "ファイルをドロップして最適なツールへ直接移動",
-      "microCopy": "PDF・画像・動画・あらゆる形式に対応 • アップロードなし • ローカル処理",
+      "microCopy": "PDF・画像 (JPG/PNG/WebP/HEIC)・動画・あらゆる形式に対応 • アップロードなし • ローカル処理",
       "browse": "ファイルを選択",
       "filesReady": "{count} 件のファイル",
       "chooseTool": "使用するツールを選択:",
       "clearFiles": "クリア",
       "otherHint": "あらゆるファイルを Web Crypto AES-256-GCM でブラウザ内で暗号化・復号できます。",
-      "mixedHint": "異なる形式が混在しています。すべてを暗号化するか、対応する PDF・画像を開けます。"
+      "mixedHint": "異なる形式が混在しています。すべてを暗号化するか、対応する PDF・画像を開けます。",
+      "heicHint": "iPhone の HEIC/HEIF 写真は変換や編集の前にブラウザの WebAssembly で 100% ローカルデコードされます。"
     }
   },
   "Offline": {
@@ -211,7 +212,7 @@
     "image-to-pdf": {
       "name": "画像をPDFに変換",
       "shortTitle": "画像→PDF",
-      "tagline": "JPG、PNG、WebP画像を整った複数ページのPDFへ変換。",
+      "tagline": "複数の JPG・PNG・WebP・HEIC 画像を 1 つの PDF にまとめます。",
       "seoTitle": "JPG・PNG・WebPをPDFへオフライン変換",
       "seoDescription": "JPG・PNG・WebP写真をブラウザ内でオフライン結合。A4または画像サイズ合わせ、余白設定に対応。",
       "step1Title": "画像を追加",
@@ -259,11 +260,11 @@
     "compress-image": {
       "name": "画像圧縮",
       "shortTitle": "画像圧縮",
-      "tagline": "処理前後の削減率をリアルタイム表示しながらJPG・PNG・WebPを軽量化。",
+      "tagline": "JPG・PNG・WebP・HEIC を圧縮し、前後の削減率をリアルタイム表示。",
       "seoTitle": "JPG・PNG・WebPをオフライン画像圧縮",
       "seoDescription": "JPG・PNG・WebP画像をブラウザ内で一括圧縮。画質スライダー、WebP変換、削減バイト数のリアルタイム比較に対応。",
       "step1Title": "画像をドロップ",
-      "step1Desc": "JPG・PNG・WebPを追加すると解像度とサイズを即時表示します。",
+      "step1Desc": "JPG・PNG・WebP・HEIC ファイルをローカルで追加し、自動デコードしてサイズを確認します。",
       "step2Title": "画質と出力形式を調整",
       "step2Desc": "画質スライダーを調整し、必要に応じてWebPやJPGへ変換します。",
       "step3Title": "削減効果を比較して保存",
@@ -285,7 +286,7 @@
       "shortTitle": "リサイズ",
       "tagline": "正確なピクセル幅・高さ指定、または25%・50%・75%プリセットで拡大縮小。",
       "seoTitle": "画像をオフラインでリサイズ（px / %）",
-      "seoDescription": "縦横比固定でのピクセル指定や25%/50%/75%縮小でJPG・PNG・WebPをローカルリサイズ。",
+      "seoDescription": "JPG・PNG・WebP・HEIC 画像をブラウザ内でオフラインリサイズします。",
       "step1Title": "画像を選択",
       "step1Desc": "写真を追加して元のピクセル幅・高さを確認します。",
       "step2Title": "ピクセルまたは倍率を指定",
@@ -311,7 +312,7 @@
       "seoTitle": "画像をオフラインで切り抜き・回転・反転",
       "seoDescription": "フリー・1:1・16:9・4:3・9:16の比率指定や90°回転、左右/上下反転をブラウザ内でローカル実行。",
       "step1Title": "画像を読み込む",
-      "step1Desc": "JPG・PNG・WebP画像をインタラクティブな切り抜き枠に読み込みます。",
+      "step1Desc": "JPG・PNG・WebP・HEIC 写真をローカルのインタラクティブな切り抜き枠に読み込みます。",
       "step2Title": "比率・回転・反転を調整",
       "step2Desc": "比率プリセットやズーム、90°回転、左右/上下反転を行います。",
       "step3Title": "切り抜きを適用して保存",
@@ -331,11 +332,11 @@
     "convert-image": {
       "name": "画像形式変換",
       "shortTitle": "画像変換",
-      "tagline": "PNG・JPG・WebP間をブラウザ内で高速相互変換。",
-      "seoTitle": "PNG・JPG・WebPをオフライン相互変換",
-      "seoDescription": "PNG・JPG・WebPをブラウザ内で100%ローカル変換。品質調整や複数画像の一括ZIP保存に対応。",
-      "step1Title": "画像を追加",
-      "step1Desc": "変換したいJPG・PNG・WebPファイルをまとめてドロップします。",
+      "tagline": "HEIC・PNG・JPG・WebP を高速にローカル変換。",
+      "seoTitle": "HEIC・PNG・JPG・WebP をオフライン変換",
+      "seoDescription": "iPhone の HEIC/HEIF、PNG、JPG、WebP 画像をサーバーにアップロードせずブラウザ内で 100% ローカル変換できます。",
+      "step1Title": "HEIC・JPG・PNG・WebP ファイルを追加",
+      "step1Desc": "必要なだけ画像をドロップしてください。iPhone の HEIC/HEIF 画像も WebAssembly で自動デコードされます。",
       "step2Title": "変換先の形式を選択",
       "step2Desc": "Web向けWebP、汎用JPG、無劣化透過PNGから選びます。",
       "step3Title": "変換して一括保存",
@@ -349,8 +350,8 @@
       "a2": "黒くならずきれいな白背景で自動塗りつぶしされます。",
       "q3": "PNG変換は無劣化ですか？",
       "a3": "はい。PNGはRGBAピクセルデータを無劣化エンコードします。",
-      "q4": "異なる形式を混ぜて一括変換できますか？",
-      "a4": "はい。混在したキュー全体を希望形式へ変換します。"
+      "q4": "iPhone の HEIC 写真を PNG・JPG・WebP と一緒に変換できますか？",
+      "a4": "はい。HEIC/HEIF、JPG、PNG、WebP を混在させて追加でき、HEIC はローカルの WebAssembly でデコードして JPG・PNG・WebP に書き出せます。"
     },
     "trim-video": {
       "name": "動画トリミング",
@@ -455,7 +456,7 @@
       "seoTitle": "写真のEXIF・GPS情報をオフライン削除",
       "seoDescription": "JPG・PNG・WebP画像内のEXIF・GPS位置情報・カメラ機種・XMP・IPTCタグをブラウザ内で検査・完全削除。",
       "step1Title": "隠しメタデータを検査",
-      "step1Desc": "JPG・PNG・WebPをドロップするとカメラ・日時・ソフト・GPS情報をローカル表示。",
+      "step1Desc": "JPG・PNG・WebP・HEIC 写真をドロップし、カメラ機種・撮影日時・GPS 位置情報をローカルで確認します。",
       "step2Title": "EXIF・XMP・IPTCを消去",
       "step2Desc": "APP1/APP13メタデータ領域を無劣化除去（または向き情報をCanvasへ自動焼き込み）。",
       "step3Title": "検証してクリーンな写真を保存",

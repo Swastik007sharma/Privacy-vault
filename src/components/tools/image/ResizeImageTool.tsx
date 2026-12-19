@@ -8,6 +8,13 @@ import {
   FileQueueList,
   type QueuedFileItem,
 } from "@/components/shared/FileQueueList";
+import { HeicDecodingBanner } from "@/components/tools/image/HeicDecodingBanner";
+import {
+  decodeIncomingImageFiles,
+  IMAGE_ACCEPT_WITH_HEIC,
+  IMAGE_EXTENSIONS_WITH_HEIC,
+  isHeicFile,
+} from "@/lib/image/heicDecoder";
 import { resizeImageFile, type ResizeMode } from "@/lib/image/resizeImage";
 import { getImageDimensions } from "@/lib/image/utils";
 import type { ProcessedFileResult } from "@/types/tools";
@@ -21,6 +28,7 @@ export function ResizeImageTool() {
   const [lockAspect, setLockAspect] = useState(true);
   const [percentage, setPercentage] = useState<25 | 50 | 75>(50);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isDecodingHeic, setIsDecodingHeic] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [results, setResults] = useState<ProcessedFileResult[]>([]);
 
@@ -61,30 +69,48 @@ export function ResizeImageTool() {
       return [];
     });
 
-    const added: QueuedFileItem[] = [];
-    for (let i = 0; i < files.length; i += 1) {
-      const file = files[i];
-      let meta = "";
-      try {
-        const dims = await getImageDimensions(file);
-        meta = `${dims.width}×${dims.height} px`;
-        if (i === 0) {
-          setWidth(dims.width);
-          setHeight(dims.height);
-          setBaseAspect(dims.width / Math.max(1, dims.height));
-        }
-      } catch {
-        meta = "Image";
-      }
-      added.push({
-        id: crypto.randomUUID(),
-        file,
-        meta,
-        previewUrl: URL.createObjectURL(file),
-      });
+    if (files.some((file) => isHeicFile(file))) {
+      setIsDecodingHeic(true);
     }
 
-    setQueue((prev) => [...prev, ...added]);
+    try {
+      const normalized = await decodeIncomingImageFiles(files, {
+        target: "png",
+      });
+
+      const added: QueuedFileItem[] = [];
+      for (let i = 0; i < normalized.length; i += 1) {
+        const { file, wasHeic } = normalized[i];
+        let meta = "";
+        try {
+          const dims = await getImageDimensions(file);
+          meta = `${dims.width}×${dims.height} px${wasHeic ? " • HEIC" : ""}`;
+          if (i === 0) {
+            setWidth(dims.width);
+            setHeight(dims.height);
+            setBaseAspect(dims.width / Math.max(1, dims.height));
+          }
+        } catch {
+          meta = "Image";
+        }
+        added.push({
+          id: crypto.randomUUID(),
+          file,
+          meta,
+          previewUrl: URL.createObjectURL(file),
+        });
+      }
+
+      setQueue((prev) => [...prev, ...added]);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to decode HEIC/HEIF image locally."
+      );
+    } finally {
+      setIsDecodingHeic(false);
+    }
   }, []);
 
   const handleWidthChange = (nextWidth: number) => {
@@ -165,14 +191,16 @@ export function ResizeImageTool() {
   return (
     <div className="space-y-6">
       <FileDropzone
-        accept="image/jpeg,image/png,image/webp"
-        acceptedExtensions={["jpg", "jpeg", "png", "webp"]}
+        accept={IMAGE_ACCEPT_WITH_HEIC}
+        acceptedExtensions={IMAGE_EXTENSIONS_WITH_HEIC}
         multiple
-        title="Drop JPG, PNG, or WebP images to resize"
+        title="Drop JPG, PNG, WebP, or HEIC images to resize"
         subtitle="Scale by exact pixels (with aspect lock) or 25% / 50% / 75% presets"
-        disabled={isProcessing}
+        disabled={isProcessing || isDecodingHeic}
         onFilesSelected={handleFilesSelected}
       />
+
+      <HeicDecodingBanner visible={isDecodingHeic} />
 
       <FileQueueList
         items={queue}

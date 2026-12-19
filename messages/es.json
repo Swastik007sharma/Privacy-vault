@@ -55,13 +55,14 @@
     "resetFilters": "Restablecer filtros",
     "dropRouter": {
       "prompt": "Suelta cualquier archivo para ir directo a la herramienta adecuada",
-      "microCopy": "PDF, Imagen, Video o cualquier archivo • Cero subidas • Ejecución local",
+      "microCopy": "PDF, Imagen (JPG/PNG/WebP/HEIC), Video o cualquier archivo • Cero subidas • Local",
       "browse": "Elegir archivos",
       "filesReady": "{count} archivo(s) listo(s)",
       "chooseTool": "Abrir directamente con:",
       "clearFiles": "Limpiar archivos",
       "otherHint": "Cualquier tipo de archivo se puede cifrar o descifrar localmente con Web Crypto AES-256-GCM.",
-      "mixedHint": "Se detectaron tipos mixtos: cifra todo localmente o abre los PDF o imágenes compatibles."
+      "mixedHint": "Se detectaron tipos mixtos: cifra todo localmente o abre los PDF o imágenes compatibles.",
+      "heicHint": "Las fotos HEIC/HEIF de iPhone se decodifican 100% localmente con WebAssembly antes de convertir o editar."
     }
   },
   "Offline": {
@@ -211,7 +212,7 @@
     "image-to-pdf": {
       "name": "Imagen a PDF",
       "shortTitle": "Imagen a PDF",
-      "tagline": "Convierte imágenes JPG, PNG y WebP en un documento PDF limpio y multipágina.",
+      "tagline": "Combina varias imágenes JPG, PNG, WebP o HEIC en un solo PDF.",
       "seoTitle": "Convertir Imágenes a PDF Sin Conexión",
       "seoDescription": "Combina fotos JPG, PNG y WebP en un solo PDF sin conexión en tu navegador. Elige tamaño A4 o ajustado a la imagen con márgenes.",
       "step1Title": "Añade tus imágenes",
@@ -259,11 +260,11 @@
     "compress-image": {
       "name": "Comprimir Imagen",
       "shortTitle": "Comprimir Imagen",
-      "tagline": "Reduce el peso de archivos JPG, PNG y WebP con ahorro en vivo Antes vs. Después.",
+      "tagline": "Reduce el tamaño de JPG, PNG, WebP y HEIC con ahorro en vivo.",
       "seoTitle": "Comprimir JPG, PNG y WebP Sin Conexión",
       "seoDescription": "Comprime lotes de imágenes JPG, PNG y WebP localmente en tu navegador. Ajusta la calidad, cambia el formato y visualiza el ahorro.",
       "step1Title": "Suelta una o varias imágenes",
-      "step1Desc": "Añade archivos JPG, PNG o WebP con lectura instantánea de dimensiones y peso.",
+      "step1Desc": "Añade archivos JPG, PNG, WebP o HEIC localmente con decodificación automática.",
       "step2Title": "Ajusta calidad y formato",
       "step2Desc": "Desliza la calidad objetivo o convierte salidas a WebP o JPG más ligeros.",
       "step3Title": "Compara y descarga",
@@ -285,7 +286,7 @@
       "shortTitle": "Redimensionar",
       "tagline": "Escala imágenes por píxeles exactos o porcentajes rápidos de 25 %, 50 % y 75 %.",
       "seoTitle": "Redimensionar Imágenes Sin Conexión",
-      "seoDescription": "Cambia el tamaño de imágenes JPG, PNG y WebP en tu navegador con bloqueo de proporción en píxeles exactos o escalas 25 %, 50 % y 75 %.",
+      "seoDescription": "Redimensiona imágenes JPG, PNG, WebP y HEIC localmente en tu navegador.",
       "step1Title": "Selecciona imágenes",
       "step1Desc": "Suelta una o más fotos para leer sus dimensiones originales en píxeles.",
       "step2Title": "Elige píxeles o porcentaje",
@@ -311,7 +312,7 @@
       "seoTitle": "Recortar, Rotar y Voltear Imágenes Offline",
       "seoDescription": "Recorta imágenes visualmente en tu navegador con proporciones Libre, 1:1, 16:9, 4:3 y 9:16, rotación y volteo sin subir archivos.",
       "step1Title": "Carga una imagen",
-      "step1Desc": "Sube cualquier foto JPG, PNG o WebP en el área interactiva de recorte.",
+      "step1Desc": "Carga cualquier foto JPG, PNG, WebP o HEIC directamente en el recorte interactivo local.",
       "step2Title": "Elige proporción, rota o voltea",
       "step2Desc": "Selecciona Libre, 1:1, 16:9, 4:3 o 9:16, haz zoom, gira en pasos de 90° o invierte horizontal/verticalmente.",
       "step3Title": "Aplica el recorte y descarga",
@@ -331,11 +332,11 @@
     "convert-image": {
       "name": "Convertir Imagen",
       "shortTitle": "Convertir Imagen",
-      "tagline": "Conversor rápido en el navegador entre formatos PNG, JPG y WebP.",
-      "seoTitle": "Convertir PNG, JPG y WebP Sin Conexión",
-      "seoDescription": "Convierte imágenes entre PNG, JPG y WebP al 100 % en tu navegador. Conversión por lotes con control de calidad y descarga en ZIP.",
-      "step1Title": "Añade archivos JPG, PNG o WebP",
-      "step1Desc": "Suelta todas las imágenes que necesites convertir juntas.",
+      "tagline": "Conversor rápido en el navegador para fotos HEIC, PNG, JPG y WebP.",
+      "seoTitle": "Convertir HEIC, PNG, JPG y WebP Offline",
+      "seoDescription": "Convierte imágenes iPhone HEIC/HEIF, PNG, JPG y WebP 100% en tu navegador sin subir archivos.",
+      "step1Title": "Añade archivos HEIC, JPG, PNG o WebP",
+      "step1Desc": "Suelta todas las fotos que necesites: las imágenes HEIC/HEIF se decodifican automáticamente en WebAssembly.",
       "step2Title": "Elige el formato de destino",
       "step2Desc": "Convierte a WebP para web, JPG para compatibilidad universal o PNG para transparencia sin pérdida.",
       "step3Title": "Convierte y descarga",
@@ -349,8 +350,8 @@
       "a2": "Como JPG no admite transparencia, LocalVault rellena esas áreas de blanco limpio.",
       "q3": "¿La conversión a PNG es sin pérdida?",
       "a3": "Sí, PNG guarda datos RGBA sin pérdida.",
-      "q4": "¿Puedo mezclar varios formatos en un mismo lote?",
-      "a4": "Sí, puedes añadir JPG, PNG y WebP juntos y convertirlos todos al formato elegido."
+      "q4": "¿Puedo convertir fotos HEIC de iPhone junto con PNG, JPG y WebP?",
+      "a4": "Sí. Mezcla archivos HEIC/HEIF, JPG, PNG y WebP: las fotos HEIC se decodifican localmente con WebAssembly y se exportan a JPG, PNG o WebP."
     },
     "trim-video": {
       "name": "Recortar Video",
@@ -455,7 +456,7 @@
       "seoTitle": "Eliminar Metadatos EXIF y GPS Offline",
       "seoDescription": "Inspecciona y elimina etiquetas ocultas EXIF, ubicación GPS, cámara, XMP e IPTC de imágenes JPG, PNG y WebP localmente sin subir archivos.",
       "step1Title": "Inspecciona metadatos ocultos",
-      "step1Desc": "Suelta fotos JPG, PNG o WebP para ver fabricante, modelo, fecha, software y GPS incrustado.",
+      "step1Desc": "Suelta fotos JPG, PNG, WebP o HEIC para inspeccionar cámara, fecha y GPS localmente.",
       "step2Title": "Limpia etiquetas EXIF, XMP e IPTC",
       "step2Desc": "Pulsa Limpiar Metadatos para eliminar los segmentos APP1/APP13 sin pérdida o fijar la orientación.",
       "step3Title": "Verifica y descarga fotos limpias",

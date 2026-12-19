@@ -1,3 +1,4 @@
+import { isHeicFile } from "@/lib/image/heicDecoder";
 import type { ToolSlug } from "@/types/tools";
 
 export const SHARE_HANDOFF_DB_NAME = "localvault-shared-files";
@@ -81,7 +82,7 @@ export function detectSharedFileKind(file: File): SharedFileKind {
   }
   if (
     mime.startsWith("image/") ||
-    /\.(png|jpg|jpeg|webp|gif|bmp|avif)$/.test(name)
+    /\.(png|jpg|jpeg|webp|heic|heif|gif|bmp|avif)$/.test(name)
   ) {
     return "image";
   }
@@ -113,6 +114,17 @@ export function getToolChoicesForSharedFiles(files: File[]): ToolSlug[] {
               "encrypt-file",
             ];
       case "image":
+        if (files.some((file) => isHeicFile(file))) {
+          return [
+            "convert-image",
+            "compress-image",
+            "resize-image",
+            ...(files.length === 1 ? (["crop-image"] as const) : []),
+            "remove-exif",
+            "image-to-pdf",
+            "encrypt-file",
+          ];
+        }
         return files.length > 1
           ? [
               "compress-image",

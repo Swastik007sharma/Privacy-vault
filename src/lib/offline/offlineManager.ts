@@ -9,7 +9,11 @@ export const OFFLINE_STORAGE_KEY = "localvault:offline-tools:v1";
 const OFFLINE_EVENT_NAME = "localvault-offline-tools-changed";
 
 const PDF_ENGINE_ASSETS = ["/pdf.worker.min.mjs"] as const;
-const IMAGE_COMPRESS_ENGINE_ASSETS = ["/browser-image-compression.js"] as const;
+const IMAGE_COMPRESS_ENGINE_ASSETS = [
+  "/browser-image-compression.js",
+  "/heic/heic-decoder.wasm",
+] as const;
+const IMAGE_HEIC_ENGINE_ASSETS = ["/heic/heic-decoder.wasm"] as const;
 const VIDEO_ENGINE_ASSETS = [
   "/ffmpeg/ffmpeg-core.js",
   "/ffmpeg/ffmpeg-core.wasm",
@@ -51,6 +55,13 @@ export function getEngineAssetsForSlug(slug: ToolSlug): readonly string[] {
   }
   if (slug === "compress-image") {
     return IMAGE_COMPRESS_ENGINE_ASSETS;
+  }
+  if (
+    tool.category === "image" ||
+    slug === "image-to-pdf" ||
+    slug === "remove-exif"
+  ) {
+    return IMAGE_HEIC_ENGINE_ASSETS;
   }
   return [];
 }

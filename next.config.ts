@@ -112,14 +112,21 @@ const nextConfig: NextConfig = {
     },
     resolveAlias: {
       canvas: false,
+      module: false,
     },
   },
-  webpack: (config) => {
+  webpack: (config, { isServer }) => {
     config.resolve = config.resolve ?? {};
     config.resolve.alias = {
       ...(config.resolve.alias ?? {}),
       canvas: false,
     };
+    if (!isServer) {
+      config.resolve.fallback = {
+        ...(config.resolve.fallback ?? {}),
+        module: false,
+      };
+    }
     return config;
   },
 };

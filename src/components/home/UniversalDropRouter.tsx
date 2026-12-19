@@ -18,6 +18,7 @@ import { getToolBySlug } from "@/config/tools";
 import { useRouter } from "@/i18n/navigation";
 import { setChainedFiles } from "@/lib/chaining/fileTransferStore";
 import { formatBytes } from "@/lib/format";
+import { isHeicFile } from "@/lib/image/heicDecoder";
 import {
   detectSharedFileKind,
   type SharedFileKind,
@@ -27,6 +28,7 @@ import type { ToolSlug } from "@/types/tools";
 interface DropAnalysis {
   totalSize: number;
   dominantKind: SharedFileKind;
+  hasHeic: boolean;
   isMixed: boolean;
   primarySlug: ToolSlug | null;
   suggestedSlugs: ToolSlug[];
@@ -35,6 +37,7 @@ interface DropAnalysis {
 function analyzeDroppedFiles(files: File[]): DropAnalysis {
   let pdfCount = 0;
   let imageCount = 0;
+  let heicCount = 0;
   let videoCount = 0;
   let vaultCount = 0;
   let otherCount = 0;
@@ -42,6 +45,9 @@ function analyzeDroppedFiles(files: File[]): DropAnalysis {
 
   for (const file of files) {
     totalSize += file.size;
+    if (isHeicFile(file)) {
+      heicCount += 1;
+    }
     const kind = detectSharedFileKind(file);
     switch (kind) {
       case "pdf":
@@ -62,6 +68,7 @@ function analyzeDroppedFiles(files: File[]): DropAnalysis {
     }
   }
 
+  const hasHeic = heicCount > 0;
   const nonZeroCategories = [
     pdfCount > 0,
     imageCount > 0,
@@ -80,6 +87,7 @@ function analyzeDroppedFiles(files: File[]): DropAnalysis {
     return {
       totalSize,
       dominantKind: "pdf",
+      hasHeic: false,
       isMixed: false,
       primarySlug: null,
       suggestedSlugs: [
@@ -101,6 +109,7 @@ function analyzeDroppedFiles(files: File[]): DropAnalysis {
     return {
       totalSize,
       dominantKind: "pdf",
+      hasHeic,
       isMixed: imageCount > 0,
       primarySlug: "merge-pdf",
       suggestedSlugs:
@@ -120,6 +129,7 @@ function analyzeDroppedFiles(files: File[]): DropAnalysis {
     return {
       totalSize,
       dominantKind: "other",
+      hasHeic,
       isMixed: true,
       primarySlug: "encrypt-file",
       suggestedSlugs: ["encrypt-file", "image-to-pdf"],
@@ -136,16 +146,26 @@ function analyzeDroppedFiles(files: File[]): DropAnalysis {
     return {
       totalSize,
       dominantKind: "image",
+      hasHeic,
       isMixed: false,
-      primarySlug: null,
-      suggestedSlugs: [
-        "compress-image",
-        "resize-image",
-        "crop-image",
-        "convert-image",
-        "remove-exif",
-        "image-to-pdf",
-      ],
+      primarySlug: hasHeic ? "convert-image" : null,
+      suggestedSlugs: hasHeic
+        ? [
+            "convert-image",
+            "compress-image",
+            "resize-image",
+            "crop-image",
+            "remove-exif",
+            "image-to-pdf",
+          ]
+        : [
+            "compress-image",
+            "resize-image",
+            "crop-image",
+            "convert-image",
+            "remove-exif",
+            "image-to-pdf",
+          ],
     };
   }
 
@@ -159,6 +179,7 @@ function analyzeDroppedFiles(files: File[]): DropAnalysis {
     return {
       totalSize,
       dominantKind: "video",
+      hasHeic: false,
       isMixed: false,
       primarySlug: null,
       suggestedSlugs: [
@@ -176,6 +197,7 @@ function analyzeDroppedFiles(files: File[]): DropAnalysis {
     totalSize,
     dominantKind:
       vaultCount > 0 && otherCount === 0 && !isMixed ? "vault" : "other",
+    hasHeic,
     isMixed,
     primarySlug: "encrypt-file",
     suggestedSlugs: ["encrypt-file"],
@@ -427,10 +449,12 @@ export function UniversalDropRouter() {
               <span className="text-xs text-slate-500 dark:text-slate-400">
                 {analysis.isMixed
                   ? t("mixedHint")
-                  : analysis.dominantKind === "other" ||
-                      analysis.dominantKind === "vault"
-                    ? t("otherHint")
-                    : t("microCopy")}
+                  : analysis.hasHeic
+                    ? t("heicHint")
+                    : analysis.dominantKind === "other" ||
+                        analysis.dominantKind === "vault"
+                      ? t("otherHint")
+                      : t("microCopy")}
               </span>
             </div>
 

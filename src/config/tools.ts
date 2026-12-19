@@ -213,7 +213,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     tagline: "Turn JPG, PNG, and WebP images into a clean, multi-page PDF.",
     category: "pdf",
     icon: "image-plus",
-    acceptedTypesLabel: "JPG, PNG, WebP",
+    acceptedTypesLabel: "JPG, PNG, WebP, HEIC",
     seo: {
       title: "Image to PDF Converter Offline — Free",
       description:
@@ -346,7 +346,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     tagline: "Shrink JPG, PNG, and WebP sizes with live Before vs. After savings.",
     category: "image",
     icon: "minimize-2",
-    acceptedTypesLabel: "JPG, PNG, WebP",
+    acceptedTypesLabel: "JPG, PNG, WebP, HEIC",
     seo: {
       title: "Compress JPG, PNG & WebP Offline",
       description:
@@ -412,7 +412,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     tagline: "Scale images by exact pixel dimensions or quick percentage presets.",
     category: "image",
     icon: "maximize-2",
-    acceptedTypesLabel: "JPG, PNG, WebP",
+    acceptedTypesLabel: "JPG, PNG, WebP, HEIC",
     seo: {
       title: "Resize Image Dimensions Offline — Free",
       description:
@@ -478,7 +478,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     tagline: "Interactive cropper with aspect presets, rotation, and flip controls.",
     category: "image",
     icon: "crop",
-    acceptedTypesLabel: "JPG, PNG, WebP",
+    acceptedTypesLabel: "JPG, PNG, WebP, HEIC",
     seo: {
       title: "Crop & Rotate Image Offline — Free",
       description:
@@ -544,12 +544,14 @@ export const TOOLS: readonly ToolDefinition[] = [
     tagline: "Convert between PNG, JPG, and WebP formats in batches locally.",
     category: "image",
     icon: "refresh-cw",
-    acceptedTypesLabel: "PNG, JPG, WebP",
+    acceptedTypesLabel: "PNG, JPG, WebP, HEIC",
     seo: {
-      title: "Convert PNG, JPG & WebP Offline — Free",
+      title: "Convert HEIC, PNG, JPG & WebP Offline",
       description:
-        "Fast client-side image format converter for PNG, JPG, and WebP. Batch convert files offline in your browser with quality and background options.",
+        "Fast client-side image format converter for iPhone HEIC/HEIF, PNG, JPG, and WebP. Batch convert files offline in your browser with zero uploads.",
       keywords: [
+        "heic to jpg offline",
+        "heic to png converter browser",
         "convert png to jpg offline",
         "webp to png converter browser",
         "jpg to webp client side",
@@ -1009,7 +1011,7 @@ export const TOOLS: readonly ToolDefinition[] = [
       "Inspect and permanently strip hidden GPS coordinates, camera model, and EXIF metadata from photos.",
     category: "privacy",
     icon: "shield-off",
-    acceptedTypesLabel: "JPG, PNG, WebP",
+    acceptedTypesLabel: "JPG, PNG, WebP, HEIC",
     seo: {
       title: "Remove EXIF & GPS Metadata Offline",
       description:
