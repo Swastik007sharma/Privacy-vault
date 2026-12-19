@@ -52,7 +52,17 @@
     "offlineToolCount": "{count} araç",
     "openTool": "Aracı aç",
     "noMatches": "\"{query}\" ile eşleşen araç bulunamadı.",
-    "resetFilters": "Aramayı ve filtreleri sıfırla"
+    "resetFilters": "Aramayı ve filtreleri sıfırla",
+    "dropRouter": {
+      "prompt": "Doğru araca anında geçmek için herhangi bir dosyayı bırakın",
+      "microCopy": "PDF, Görsel, Video veya herhangi bir dosya • Yükleme yok • Yerel çalışır",
+      "browse": "Dosya seç",
+      "filesReady": "{count} dosya hazır",
+      "chooseTool": "Doğrudan aç:",
+      "clearFiles": "Dosyaları temizle",
+      "otherHint": "Her türlü dosya Web Crypto AES-256-GCM ile tarayıcıda yerel olarak şifrelenebilir veya çözülebilir.",
+      "mixedHint": "Karışık dosya türleri algılandı — tümünü yerel şifreleyin veya uyumlu PDF/görselleri açın."
+    }
   },
   "Offline": {
     "saveOffline": "Çevrimdışı Kaydet",

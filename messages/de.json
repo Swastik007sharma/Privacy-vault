@@ -52,7 +52,17 @@
     "offlineToolCount": "{count} Tools",
     "openTool": "Tool öffnen",
     "noMatches": "Keine Tools für „{query}“ gefunden.",
-    "resetFilters": "Filter zurücksetzen"
+    "resetFilters": "Filter zurücksetzen",
+    "dropRouter": {
+      "prompt": "Beliebige Datei ablegen und direkt zum passenden Tool springen",
+      "microCopy": "PDF, Bild, Video oder beliebige Datei • Keine Uploads • Läuft lokal",
+      "browse": "Dateien wählen",
+      "filesReady": "{count} Datei(en) bereit",
+      "chooseTool": "Direkt öffnen mit:",
+      "clearFiles": "Dateien leeren",
+      "otherHint": "Jeder Dateityp lässt sich lokal mit Web Crypto AES-256-GCM verschlüsseln oder entschlüsseln.",
+      "mixedHint": "Gemischte Dateitypen erkannt — alle lokal verschlüsseln oder passende PDFs/Bilder öffnen."
+    }
   },
   "Offline": {
     "saveOffline": "Offline speichern",

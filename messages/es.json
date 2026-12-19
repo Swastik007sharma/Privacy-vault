@@ -52,7 +52,17 @@
     "offlineToolCount": "{count} herramientas",
     "openTool": "Abrir herramienta",
     "noMatches": "No se encontraron herramientas para \"{query}\".",
-    "resetFilters": "Restablecer filtros"
+    "resetFilters": "Restablecer filtros",
+    "dropRouter": {
+      "prompt": "Suelta cualquier archivo para ir directo a la herramienta adecuada",
+      "microCopy": "PDF, Imagen, Video o cualquier archivo • Cero subidas • Ejecución local",
+      "browse": "Elegir archivos",
+      "filesReady": "{count} archivo(s) listo(s)",
+      "chooseTool": "Abrir directamente con:",
+      "clearFiles": "Limpiar archivos",
+      "otherHint": "Cualquier tipo de archivo se puede cifrar o descifrar localmente con Web Crypto AES-256-GCM.",
+      "mixedHint": "Se detectaron tipos mixtos: cifra todo localmente o abre los PDF o imágenes compatibles."
+    }
   },
   "Offline": {
     "saveOffline": "Guardar sin conexión",

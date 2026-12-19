@@ -52,7 +52,17 @@
     "offlineToolCount": "{count} outils",
     "openTool": "Ouvrir l'outil",
     "noMatches": "Aucun outil trouvé pour « {query} ».",
-    "resetFilters": "Réinitialiser les filtres"
+    "resetFilters": "Réinitialiser les filtres",
+    "dropRouter": {
+      "prompt": "Déposez n'importe quel fichier pour accéder directement au bon outil",
+      "microCopy": "PDF, Image, Vidéo ou tout fichier • Zéro envoi • Exécution locale",
+      "browse": "Choisir des fichiers",
+      "filesReady": "{count} fichier(s) prêt(s)",
+      "chooseTool": "Ouvrir directement avec :",
+      "clearFiles": "Effacer les fichiers",
+      "otherHint": "Tout type de fichier peut être chiffré ou déchiffré localement via Web Crypto AES-256-GCM.",
+      "mixedHint": "Types de fichiers mixtes détectés — chiffrez tout localement ou ouvrez les PDF/images compatibles."
+    }
   },
   "Offline": {
     "saveOffline": "Hors ligne",

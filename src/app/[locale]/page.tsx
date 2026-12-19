@@ -2,6 +2,7 @@ import { Cpu, HardDrive, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { UniversalDropRouter } from "@/components/home/UniversalDropRouter";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { PrivacyBadge } from "@/components/shared/PrivacyBadge";
 import { ToolCatalog } from "@/components/shared/ToolCatalog";
@@ -60,6 +61,8 @@ export default async function HomePage({
               {t("heroSubtitle")}
             </p>
           </div>
+
+          <UniversalDropRouter />
 
           <div className="mt-8 grid gap-4 border-t border-slate-100 pt-6 sm:grid-cols-3 dark:border-slate-800">
             <div className="flex items-start gap-3">

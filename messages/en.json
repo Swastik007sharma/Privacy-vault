@@ -52,7 +52,17 @@
     "offlineToolCount": "{count} tools",
     "openTool": "Open tool",
     "noMatches": "No tools matched \"{query}\".",
-    "resetFilters": "Reset search & filters"
+    "resetFilters": "Reset search & filters",
+    "dropRouter": {
+      "prompt": "Drop any file to jump straight to the right tool",
+      "microCopy": "PDF, Image, Video, or any file • Zero uploads • Runs locally",
+      "browse": "Choose files",
+      "filesReady": "{count} file(s) ready",
+      "chooseTool": "Jump straight to:",
+      "clearFiles": "Clear files",
+      "otherHint": "Any file type can be encrypted or decrypted locally using Web Crypto AES-256-GCM.",
+      "mixedHint": "Mixed file types detected — encrypt all locally or open matching PDFs or images."
+    }
   },
   "Offline": {
     "saveOffline": "Save Offline",

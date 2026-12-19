@@ -52,7 +52,17 @@
     "offlineToolCount": "{count}個のツール",
     "openTool": "ツールを開く",
     "noMatches": "「{query}」に一致するツールはありません。",
-    "resetFilters": "検索とフィルターをリセット"
+    "resetFilters": "検索とフィルターをリセット",
+    "dropRouter": {
+      "prompt": "ファイルをドロップして最適なツールへ直接移動",
+      "microCopy": "PDF・画像・動画・あらゆる形式に対応 • アップロードなし • ローカル処理",
+      "browse": "ファイルを選択",
+      "filesReady": "{count} 件のファイル",
+      "chooseTool": "使用するツールを選択:",
+      "clearFiles": "クリア",
+      "otherHint": "あらゆるファイルを Web Crypto AES-256-GCM でブラウザ内で暗号化・復号できます。",
+      "mixedHint": "異なる形式が混在しています。すべてを暗号化するか、対応する PDF・画像を開けます。"
+    }
   },
   "Offline": {
     "saveOffline": "オフライン保存",

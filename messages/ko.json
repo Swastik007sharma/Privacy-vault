@@ -52,7 +52,17 @@
     "offlineToolCount": "{count}개 도구",
     "openTool": "열기",
     "noMatches": "\"{query}\"와 일치하는 도구가 없습니다.",
-    "resetFilters": "검색 및 필터 초기화"
+    "resetFilters": "검색 및 필터 초기화",
+    "dropRouter": {
+      "prompt": "파일을 끌어다 놓으면 알맞은 도구로 바로 이동합니다",
+      "microCopy": "PDF, 이미지, 동영상, 모든 파일 • 서버 업로드 없음 • 로컬 실행",
+      "browse": "파일 선택",
+      "filesReady": "{count}개 파일 준비됨",
+      "chooseTool": "바로 열기:",
+      "clearFiles": "파일 지우기",
+      "otherHint": "모든 파일 형식을 Web Crypto AES-256-GCM으로 브라우저에서 로컬 암호화·복호화할 수 있습니다.",
+      "mixedHint": "여러 파일 형식이 섞여 있습니다. 모두 암호화하거나 일치하는 PDF·이미지를 여세요."
+    }
   },
   "Offline": {
     "saveOffline": "오프라인 저장",
