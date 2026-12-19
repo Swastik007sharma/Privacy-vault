@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "LocalVault — Local PDF, Image & Video Tools",
   "version": "1.0.0",
-  "description": "Open LocalVault's privacy-first, zero-upload PDF, Image, Video, and Security tools in a persistent browser side panel or right-click menu.",
+  "description": "Open LocalVault's privacy-first, zero-upload PDF, Image, Video & Security tools in a side panel or right-click menu.",
   "permissions": [
     "sidePanel",
     "contextMenus"
